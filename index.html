@@ -2174,6 +2174,10 @@
         }
       } catch (e) { /* fallback to Sign In */ }
       window.currentAuthUser = null;
+      if (sessionStorage.getItem('JANSETU_GUEST_DEFERRED') !== '1') {
+        window.location.replace('login.html');
+        return;
+      }
       slot.innerHTML = `
         <a href="login.html" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-blue-700 text-white text-[10px] font-bold transition-colors flex items-center gap-1">
           <span>Sign In / Officer SSO</span>
