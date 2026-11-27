@@ -81,6 +81,14 @@ def init_db():
         file_size INTEGER,
         FOREIGN KEY(request_id) REFERENCES service_requests(request_id)
     );
+
+    CREATE TABLE IF NOT EXISTS auth_sessions (
+        token TEXT PRIMARY KEY,
+        email TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        expires_at TIMESTAMP NOT NULL,
+        FOREIGN KEY(email) REFERENCES users(email)
+    );
     """)
 
     # Safe schema migrations for persistent fields
@@ -265,6 +273,56 @@ def register_user(email, password, full_name, role, department=None):
     except sqlite3.IntegrityError:
         conn.close()
         return False
+
+def create_session(email, days_valid=7):
+    import secrets
+    token = secrets.token_urlsafe(32)
+    conn = get_conn()
+    now = datetime.now()
+    expires = (now + timedelta(days=days_valid)).isoformat()
+    conn.execute(
+        "INSERT INTO auth_sessions (token, email, created_at, expires_at) VALUES (?,?,?,?)",
+        (token, email, now.isoformat(), expires)
+    )
+    conn.commit()
+    conn.close()
+    return token
+
+def get_session_user(token):
+    if not token:
+        return None
+    conn = get_conn()
+    row = conn.execute(
+        """SELECT u.email, u.full_name, u.role, u.department, s.expires_at
+           FROM auth_sessions s
+           JOIN users u ON u.email = s.email
+           WHERE s.token = ?""",
+        (token,)
+    ).fetchone()
+    conn.close()
+    if not row:
+        return None
+    data = dict(row)
+    try:
+        if datetime.fromisoformat(data["expires_at"]) < datetime.now():
+            delete_session(token)
+            return None
+    except Exception:
+        pass
+    return {
+        "email": data["email"],
+        "full_name": data["full_name"],
+        "role": data["role"],
+        "department": data["department"]
+    }
+
+def delete_session(token):
+    if not token:
+        return
+    conn = get_conn()
+    conn.execute("DELETE FROM auth_sessions WHERE token = ?", (token,))
+    conn.commit()
+    conn.close()
 
 def create_request(request_id, citizen_name, citizen_email, service_type, location, departments, sla_days=5, pin='1234', citizen_phone='', description='', coords='', photo=''):
     conn = get_conn()

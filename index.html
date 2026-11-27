@@ -306,6 +306,13 @@
           <i data-lucide="phone-call" class="w-2.5 h-2.5 text-rose-600 animate-pulse"></i>
           <span>1930 | 181</span>
         </div>
+
+        <!-- Official Auth Session Slot -->
+        <div id="auth-header-slot" class="flex items-center gap-1.5">
+          <a href="login.html" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-blue-700 text-white text-[10px] font-bold transition-colors flex items-center gap-1">
+            <span>Sign In / Officer SSO</span>
+          </a>
+        </div>
       </div>
     </div>
     </header>
@@ -1958,12 +1965,58 @@
       }, 3500);
     }
 
+    async function syncAuthSession() {
+      const slot = document.getElementById('auth-header-slot');
+      if (!slot) return;
+      try {
+        const token = localStorage.getItem('JANSETU_AUTH_TOKEN');
+        const headers = token ? { 'Authorization': `Bearer ${token}` } : {};
+        const resp = await fetch('/api/me', { headers });
+        const data = await resp.json();
+        if (data.authenticated && data.user) {
+          const u = data.user;
+          const roleTag = u.role === 'Government Officer' ? 'Officer' : 'Citizen';
+          const nameInput = document.getElementById('form-name');
+          if (nameInput && u.full_name) nameInput.value = u.full_name;
+          slot.innerHTML = `
+            <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-bold">
+              ${esc(u.full_name)} • ${roleTag}
+            </span>
+            <button onclick="logoutUser()" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 border border-slate-200 text-[10px] font-bold cursor-pointer">
+              Sign Out
+            </button>
+          `;
+          return;
+        }
+      } catch (e) { /* fallback to Sign In */ }
+      slot.innerHTML = `
+        <a href="login.html" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-blue-700 text-white text-[10px] font-bold transition-colors flex items-center gap-1">
+          <span>Sign In / Officer SSO</span>
+        </a>
+      `;
+    }
+
+    async function logoutUser() {
+      try {
+        const token = localStorage.getItem('JANSETU_AUTH_TOKEN');
+        await fetch('/api/logout', {
+          method: 'POST',
+          headers: token ? { 'Authorization': `Bearer ${token}` } : {}
+        });
+      } catch (e) {}
+      localStorage.removeItem('JANSETU_AUTH_USER');
+      localStorage.removeItem('JANSETU_AUTH_TOKEN');
+      showToast('Signed out successfully');
+      syncAuthSession();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
       const savedLang = localStorage.getItem('JANSETU_LANG') || 'en';
       if (savedLang === 'hi') {
         setLang('hi', true);
       }
+      syncAuthSession();
       loadLiveComplaints();
     });
   </script>

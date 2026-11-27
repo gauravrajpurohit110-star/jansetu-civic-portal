@@ -478,6 +478,8 @@ class JanSetuHandler(http.server.SimpleHTTPRequestHandler):
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path in ["/api/requests", "/api/request"]:
             self.handle_get_all_requests()
+        elif parsed.path == "/api/me":
+            self.handle_get_me()
         elif parsed.path == "/api/health":
             self.send_json({"status": "healthy", "service": "JanSetu GIGW 3.0 Agentic Engine", "port": PORT})
         else:
@@ -495,6 +497,12 @@ class JanSetuHandler(http.server.SimpleHTTPRequestHandler):
 
         if parsed.path == "/api/chat":
             self.handle_agent_chat(data)
+        elif parsed.path == "/api/login":
+            self.handle_login(data)
+        elif parsed.path == "/api/register":
+            self.handle_register(data)
+        elif parsed.path == "/api/logout":
+            self.handle_logout()
         elif parsed.path in ["/api/request", "/api/requests"]:
             self.handle_create_request(data)
         elif parsed.path == "/api/verify-pin":
@@ -504,16 +512,100 @@ class JanSetuHandler(http.server.SimpleHTTPRequestHandler):
         else:
             self.send_error(404, "API endpoint not found")
 
-    def send_json(self, data, status=200):
+    def send_json(self, data, status=200, extra_headers=None):
         resp = json.dumps(data, default=str).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+        if extra_headers:
+            for k, v in extra_headers:
+                self.send_header(k, v)
         self.send_header("Content-Length", str(len(resp)))
         self.end_headers()
         self.wfile.write(resp)
+
+    def _extract_session_token(self):
+        auth_header = self.headers.get("Authorization", "")
+        if auth_header.startswith("Bearer "):
+            return auth_header[7:].strip()
+        cookie_header = self.headers.get("Cookie", "")
+        for part in cookie_header.split(";"):
+            part = part.strip()
+            if part.startswith("jansetu_session="):
+                return part.split("=", 1)[1].strip()
+        return None
+
+    def handle_get_me(self):
+        token = self._extract_session_token()
+        user = db.get_session_user(token)
+        if user:
+            self.send_json({"authenticated": True, "user": user})
+        else:
+            self.send_json({"authenticated": False, "user": None})
+
+    def handle_login(self, data):
+        email = (data.get("email") or "").strip().lower()
+        password = data.get("password") or ""
+        expected_role = data.get("expected_role")  # optional: 'Citizen' or 'Government Officer'
+        if not email or not password:
+            self.send_json({"success": False, "message": "Email and password are required."}, status=400)
+            return
+
+        user = db.authenticate(email, password)
+        if not user:
+            self.send_json({"success": False, "message": "Invalid credentials. Please check your email and password."}, status=401)
+            return
+
+        if expected_role and user.get("role") != expected_role:
+            self.send_json({
+                "success": False,
+                "message": f"This account is registered as '{user.get('role')}'. Please use the {user.get('role')} login tab."
+            }, status=403)
+            return
+
+        token = db.create_session(user["email"])
+        safe_user = {
+            "email": user["email"],
+            "full_name": user["full_name"],
+            "role": user["role"],
+            "department": user.get("department")
+        }
+        cookie = f"jansetu_session={token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=604800"
+        self.send_json({"success": True, "token": token, "user": safe_user}, extra_headers=[("Set-Cookie", cookie)])
+
+    def handle_register(self, data):
+        full_name = (data.get("full_name") or "").strip()
+        email = (data.get("email") or "").strip().lower()
+        password = data.get("password") or ""
+        role = data.get("role") or "Citizen"
+        department = (data.get("department") or "").strip() or None
+
+        if not full_name or not email or len(password) < 4:
+            self.send_json({"success": False, "message": "Please enter full name, valid email, and password (min 4 chars)."}, status=400)
+            return
+        if role not in ("Citizen", "Government Officer"):
+            role = "Citizen"
+        if role == "Citizen":
+            department = None
+
+        created = db.register_user(email, password, full_name, role, department)
+        if not created:
+            self.send_json({"success": False, "message": "An account with this email already exists. Please sign in."}, status=409)
+            return
+
+        token = db.create_session(email)
+        safe_user = {"email": email, "full_name": full_name, "role": role, "department": department}
+        cookie = f"jansetu_session={token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=604800"
+        self.send_json({"success": True, "token": token, "user": safe_user}, status=201, extra_headers=[("Set-Cookie", cookie)])
+
+    def handle_logout(self):
+        token = self._extract_session_token()
+        if token:
+            db.delete_session(token)
+        cookie = "jansetu_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0"
+        self.send_json({"success": True, "message": "Signed out successfully."}, extra_headers=[("Set-Cookie", cookie)])
 
     def do_OPTIONS(self):
         self.send_response(200)
