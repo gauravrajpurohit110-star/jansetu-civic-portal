@@ -209,11 +209,23 @@ def execute_tool(tool_name, tool_args):
         }
 
     elif tool_name == "track_grievance":
-        req_id = tool_args.get("request_id", "").upper()
-        req = db.get_request(req_id)
+        query = (tool_args.get("request_id") or tool_args.get("query") or "").strip()
+        clean_id = query.lstrip("#").upper()
+        req = db.get_request(clean_id) if clean_id else None
+        if not req:
+            digits = re.sub(r'\D', '', query)
+            if len(digits) >= 10:
+                phone10 = digits[-10:]
+                all_reqs = db.get_all_requests_for_analytics()
+                for item in all_reqs:
+                    item_phone = re.sub(r'\D', '', str(item.get("citizen_phone") or ""))[-10:]
+                    if item_phone == phone10:
+                        req = item
+                        clean_id = item.get("request_id") or item.get("id")
+                        break
         if req:
-            return {"found": True, "request_id": req_id, "data": req}
-        return {"found": False, "request_id": req_id, "error": "Not found in live database"}
+            return {"found": True, "request_id": clean_id, "data": req}
+        return {"found": False, "request_id": query, "error": "Not found in live database"}
 
     elif tool_name == "get_helpline":
         dept_key = tool_args.get("department_key")
@@ -285,7 +297,7 @@ def extract_slots_heuristic(text, prev_slots=None):
     return slots
 
 
-def call_sarvam_ai(prompt, system_prompt=None):
+def call_sarvam_ai(prompt, system_prompt=None, history=None, temperature=0.2):
     api_key = os.environ.get("SARVAM_API_KEY")
     if not api_key:
         return None
@@ -293,18 +305,27 @@ def call_sarvam_ai(prompt, system_prompt=None):
     messages = []
     if system_prompt:
         messages.append({"role": "system", "content": system_prompt})
-    messages.append({"role": "user", "content": prompt})
+    if history:
+        for turn in history[-10:]:
+            role = turn.get("role")
+            content = (turn.get("content") or "").strip()
+            if role in ("user", "assistant") and content:
+                if not messages or messages[-1]["role"] != role:
+                    messages.append({"role": role, "content": content})
+    if not messages or messages[-1]["role"] != "user" or messages[-1]["content"] != prompt:
+        messages.append({"role": "user", "content": prompt})
+
     payload = json.dumps({
         "model": "sarvam-105b-conversations",
         "messages": messages,
-        "temperature": 0.2
+        "temperature": temperature
     }).encode("utf-8")
     req = urllib.request.Request(url, data=payload, headers={
         "Content-Type": "application/json",
         "api-subscription-key": api_key
     })
     try:
-        with urllib.request.urlopen(req, timeout=12) as resp:
+        with urllib.request.urlopen(req, timeout=14) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             return data["choices"][0]["message"]["content"]
     except Exception as e:
@@ -312,157 +333,262 @@ def call_sarvam_ai(prompt, system_prompt=None):
         return None
 
 
-def run_agentic_ai_chat(message, conversation, current_slots, api_key=None, lang='en'):
+def _sarvam_plan_turn(message, conversation, current_slots, lang='en', user=None):
     """
-    Autonomous Agentic AI Engine:
-    - Extracts grievance entities & slots without unnecessary interrogations.
-    - Executes tools (file_grievance, track_grievance, get_helpline) directly.
-    - Handles Cyber Crime & Zero-FIR bypasses automatically.
-    - Eliminates multi-question interrogation loops.
+    Structured Agentic Planner powered by Sarvam AI.
+    Returns parsed JSON dict or None if unavailable.
+    """
+    dept_keys = ", ".join(DEPARTMENTS_META.keys())
+    user_name = (user or {}).get("full_name") or "Citizen"
+    lang_rule = (
+        "Reply in polite, clear Devanagari Hindi (हिन्दी)."
+        if lang == 'hi'
+        else "Reply in the same language as the user's message (English, Hindi, or Hinglish)."
+    )
+    sys_prompt = (
+        "You are Shaurya AI (शौर्य), the Official Civic Service Agent for Rajasthan Government (JanSetu Portal).\n"
+        f"Signed-in user: {user_name}. Current extracted slots: {json.dumps(current_slots or {}, ensure_ascii=False)}.\n"
+        f"Available department keys: {dept_keys}.\n"
+        "Official helplines: Cyber Crime 1930, Electricity 1912, CM Helpline 181, Ambulance 108, Ration 1967.\n"
+        "4-Digit Citizen PIN rule: Officers cannot close any request without the citizen's 4-digit secret PIN.\n\n"
+        "Analyze the user's message + conversation history and respond with ONLY valid JSON (no markdown fences) matching:\n"
+        "{\n"
+        '  "intent": "CHAT" | "TRACK" | "CLARIFY" | "PROPOSE_DRAFT" | "FILE_NOW",\n'
+        '  "department_key": "one of the department keys or null",\n'
+        '  "title": "concise 4-8 word issue headline or null",\n'
+        '  "location": "specific landmark/area in Rajasthan or null",\n'
+        '  "citizen_name": "citizen name or null",\n'
+        '  "citizen_phone": "10-digit mobile or null",\n'
+        '  "track_query": "RAJ-XXXX-XXXX or INX-XXXX-XXXX or 10-digit phone or null",\n'
+        '  "reply": "helpful, concise response (2-4 sentences max)"\n'
+        "}\n"
+        "Intent rules:\n"
+        "- CHAT: greetings (hi/hello/namaste/thanks), general questions, helpline inquiries, how-to questions.\n"
+        "- TRACK: user wants to check/track an existing ticket ID or mobile number.\n"
+        "- CLARIFY: user is reporting a civic problem but location/landmark is still missing (except Cyber Crime which needs no physical location).\n"
+        "- PROPOSE_DRAFT: user has reported a civic problem AND location is known (or Cyber Crime); summarize clearly and ask them to confirm via the draft card.\n"
+        "- FILE_NOW: user explicitly confirms filing now (e.g. 'file it', 'confirm', 'yes submit').\n"
+        + lang_rule
+    )
+
+    raw = call_sarvam_ai(message, sys_prompt, history=conversation, temperature=0.15)
+    if not raw:
+        return None
+    try:
+        cleaned = raw.strip()
+        if cleaned.startswith("```"):
+            cleaned = re.sub(r'^```(?:json)?\s*|\s*```$', '', cleaned, flags=re.IGNORECASE | re.DOTALL).strip()
+        match = re.search(r'\{[\s\S]*\}', cleaned)
+        if match:
+            return json.loads(match.group(0))
+    except Exception as e:
+        print(f"Notice: _sarvam_plan_turn JSON parse failed ({e})")
+    return None
+
+
+def _build_draft_from_slots(slots, fallback_user=None):
+    dept_name = slots.get("department") or DEPARTMENTS_META["Roads"]["name"]
+    return {
+        "department": dept_name,
+        "title": slots.get("title") or "Civic Service Request",
+        "location": slots.get("location") or "Jaipur, Rajasthan",
+        "citizen_name": slots.get("citizen_name") or (fallback_user or {}).get("full_name") or "Citizen",
+        "citizen_phone": slots.get("citizen_phone") or "9876543210",
+        "description": slots.get("description") or slots.get("title") or "Civic Service Request",
+        "officer": slots.get("officer") or "Er. Vikramaditya Rathore (SE)",
+        "officerPhone": slots.get("officerPhone") or "181",
+        "sla": slots.get("sla") or "48h SLA"
+    }
+
+
+def run_agentic_ai_chat(message, conversation, current_slots, api_key=None, lang='en', user=None):
+    """
+    Redesigned Multi-Turn Agentic AI Engine:
+    1. Uses Sarvam AI structured planner with full conversation memory.
+    2. Cleanly separates CHAT, TRACK, CLARIFY, PROPOSE_DRAFT, and FILE_NOW intents.
+    3. Falls back cleanly to deterministic heuristics if Sarvam AI is unavailable.
     """
     msg_clean = message.strip()
-    
-    # ── Tool 1: Track Existing Grievance ──────────────────────────────────────
-    track_match = re.search(r'(?:track|status|inspect|check)\s*(?:#|no\.?)?\s*(RAJ-\d{4}-[A-Z0-9]{4}|INX-\d{4}-\d{4})', msg_clean, re.IGNORECASE)
-    if track_match:
-        target_id = track_match.group(1).upper()
-        tool_result = execute_tool("track_grievance", {"request_id": target_id})
-        if tool_result.get("found"):
-            req = tool_result["data"]
-            reply_text = (
-                f"🔍 **Grievance #{target_id} Status: {req.get('overall_status', 'WORKING')}**\n"
-                f"- **Service:** {req.get('service_type')}\n"
-                f"- **Location:** {req.get('location')}\n"
-                f"- **Nodal Officer:** {req.get('citizen_name', 'Field Engineer')}\n"
-                f"- **Citizen PIN:** `{req.get('pin', '4912')}`\n\n"
-                f"Inspection active. Use your secret PIN to authorize closure upon resolution."
-            )
-        else:
-            reply_text = f"Ticket `{target_id}` was not found in the live registry. Please verify the ID."
-            
-        return {
-            "action": "TOOL_CALL",
-            "tool_name": "track_grievance",
-            "tool_args": {"request_id": target_id},
-            "tool_result": tool_result,
-            "reply": reply_text,
-            "slots": current_slots
-        }
+    slots = (current_slots or {}).copy() if current_slots else {
+        "department": None, "title": None, "location": None,
+        "citizen_name": (user or {}).get("full_name"), "citizen_phone": None,
+        "suspect_phone": None, "description": None,
+        "officer": None, "officerPhone": None, "sla": None
+    }
 
-    # ── Informational / General Civic Question Handler ───────────────────────
-    is_general_question = bool(re.search(r'\b(who|what|where|how|koun|kaise|kya|nodal officer|helpline|rules|guide|tell me|explain)\b', msg_clean, re.IGNORECASE))
-    is_direct_issue = any(kw in msg_clean.lower() for kw in ["complaint", "gaddha", "blast", "leak", "broken", "stolen", "wire", "pothole", "dumping", "tipper", "transformer", "urgent", "scam", "scammed", "fraud"])
-    
-    if is_general_question and not is_direct_issue and not current_slots:
-        sys_prompt = "You are Shaurya AI (शौर्य), Rajasthan's Official Unified Civic Assistant. Answer politely and concisely in 2-3 clear points. Mention official helplines (1930 Cyber, 1912 Electricity, 181 CM Helpline) where relevant."
-        sarvam_reply = call_sarvam_ai(msg_clean, sys_prompt)
-        if sarvam_reply:
+    plan = _sarvam_plan_turn(msg_clean, conversation, slots, lang=lang, user=user)
+    if plan and isinstance(plan, dict) and plan.get("intent"):
+        intent = str(plan.get("intent")).upper()
+        reply = plan.get("reply") or ""
+
+        dkey = plan.get("department_key")
+        if dkey and dkey in DEPARTMENTS_META:
+            meta = DEPARTMENTS_META[dkey]
+            slots["department"] = meta["name"]
+            slots["officer"] = meta["officer"]
+            slots["officerPhone"] = meta["phone"]
+            slots["sla"] = meta["sla"]
+        if plan.get("title"):
+            slots["title"] = plan["title"]
+        if plan.get("location"):
+            slots["location"] = plan["location"]
+        if plan.get("citizen_name"):
+            slots["citizen_name"] = plan["citizen_name"]
+        if plan.get("citizen_phone"):
+            slots["citizen_phone"] = plan["citizen_phone"]
+        if not slots.get("description") and intent in ("CLARIFY", "PROPOSE_DRAFT", "FILE_NOW"):
+            slots["description"] = msg_clean
+
+        if intent == "CHAT":
             return {
                 "action": "ANSWER",
-                "reply": sarvam_reply,
+                "reply": reply,
                 "slots": current_slots,
                 "powered_by": "Sarvam AI (sarvam-105b-conversations)"
             }
 
-    # ── Extract Slots using Heuristic Engine ─────────────────────────────────
+        if intent == "TRACK":
+            t_query = plan.get("track_query") or msg_clean
+            tool_result = execute_tool("track_grievance", {"query": t_query})
+            if tool_result.get("found"):
+                req = tool_result["data"]
+                tid = tool_result["request_id"]
+                if lang == 'hi':
+                    t_reply = (
+                        f"🔍 **शिकायत #{tid} स्थिति: {req.get('overall_status', 'WORKING')}**\n"
+                        f"- **सेवा:** {req.get('service_type')}\n"
+                        f"- **स्थान:** {req.get('location')}\n"
+                        f"- **नागरिक पिन:** `{req.get('pin', '4912')}`"
+                    )
+                else:
+                    t_reply = (
+                        f"🔍 **Request #{tid} Status: {req.get('overall_status', 'WORKING')}**\n"
+                        f"- **Service:** {req.get('service_type')}\n"
+                        f"- **Location:** {req.get('location')}\n"
+                        f"- **Citizen PIN:** `{req.get('pin', '4912')}`"
+                    )
+            else:
+                t_reply = (
+                    f"कोई शिकायत `{t_query}` से मेल नहीं खाती।" if lang == 'hi'
+                    else f"No service request found matching `{t_query}`. Please check the ID or 10-digit mobile number."
+                )
+            return {
+                "action": "TOOL_CALL",
+                "tool_name": "track_grievance",
+                "tool_args": {"query": t_query},
+                "tool_result": tool_result,
+                "reply": t_reply,
+                "slots": current_slots,
+                "powered_by": "Sarvam AI (sarvam-105b-conversations)"
+            }
+
+        if intent == "CLARIFY":
+            if not slots.get("department"):
+                meta = detect_department(msg_clean)
+                slots["department"] = meta["name"]
+                slots["officer"] = meta["officer"]
+                slots["officerPhone"] = meta["phone"]
+                slots["sla"] = meta["sla"]
+            return {
+                "action": "ASK_DETAIL",
+                "missing_field": "location",
+                "reply": reply,
+                "slots": slots,
+                "powered_by": "Sarvam AI (sarvam-105b-conversations)"
+            }
+
+        if intent == "PROPOSE_DRAFT":
+            if not slots.get("department"):
+                meta = detect_department(msg_clean)
+                slots["department"] = meta["name"]
+                slots["officer"] = meta["officer"]
+                slots["officerPhone"] = meta["phone"]
+                slots["sla"] = meta["sla"]
+            draft = _build_draft_from_slots(slots, fallback_user=user)
+            return {
+                "action": "PROPOSE_DRAFT",
+                "draft": draft,
+                "reply": reply or "I have prepared your official service request draft below. Click **Report / File Now** to submit.",
+                "slots": slots,
+                "powered_by": "Sarvam AI (sarvam-105b-conversations)"
+            }
+
+        if intent == "FILE_NOW":
+            if not slots.get("department"):
+                meta = detect_department(msg_clean)
+                slots["department"] = meta["name"]
+                slots["officer"] = meta["officer"]
+                slots["officerPhone"] = meta["phone"]
+                slots["sla"] = meta["sla"]
+            draft = _build_draft_from_slots(slots, fallback_user=user)
+            tool_args = {
+                "department": draft["department"],
+                "service_type": draft["title"],
+                "description": draft["description"],
+                "location": draft["location"],
+                "citizen_name": draft["citizen_name"],
+                "citizen_phone": draft["citizen_phone"]
+            }
+            tool_result = execute_tool("file_grievance", tool_args)
+            f_reply = (
+                f"✅ **Official Service Request Registered!**\n\n"
+                f"• **Ticket ID:** `#{tool_result['request_id']}`\n"
+                f"• **Department:** {tool_result['department']}\n"
+                f"• **Location:** {tool_result['location']}\n"
+                f"• **Nodal Officer:** {tool_result['officer']} (📞 {tool_result['officer_phone']})\n"
+                f"• **Secret 4-Digit Closure PIN:** `{tool_result['pin']}`"
+            )
+            return {
+                "action": "TOOL_CALL",
+                "tool_name": "file_grievance",
+                "tool_args": tool_args,
+                "tool_result": tool_result,
+                "reply": f_reply,
+                "slots": slots,
+                "powered_by": "Sarvam AI (sarvam-105b-conversations)"
+            }
+
+    # Deterministic Fallback
+    if re.match(r'^(hi|hello|hey|namaste|hii|hola|good morning|good evening|thanks|thank you|ok|okay)\b', msg_clean, re.IGNORECASE):
+        return {
+            "action": "ANSWER",
+            "reply": (
+                "नमस्ते! मैं शौर्य एआई हूँ। आप अपनी कोई भी नागरिक समस्या (बिजली, सड़क, पानी, सफाई, साइबर अपराध) या शिकायत आईडी बता सकते हैं।"
+                if lang == 'hi'
+                else "Hello! I am Shaurya AI. Tell me any civic issue (electricity, roads, water, sanitation, cyber crime) or share a Request ID / mobile number to track."
+            ),
+            "slots": current_slots
+        }
+
+    track_match = re.search(r'(?:RAJ-\d{4}-[A-Z0-9]{4}|INX-\d{4}-\d{4})', msg_clean, re.IGNORECASE)
+    if track_match:
+        tid = track_match.group(0).upper()
+        tool_result = execute_tool("track_grievance", {"query": tid})
+        if tool_result.get("found"):
+            req = tool_result["data"]
+            return {
+                "action": "TOOL_CALL",
+                "tool_name": "track_grievance",
+                "tool_args": {"query": tid},
+                "tool_result": tool_result,
+                "reply": f"🔍 **Request #{tid} Status: {req.get('overall_status', 'WORKING')}** — {req.get('service_type')} ({req.get('location')}) | PIN: `{req.get('pin', '4912')}`",
+                "slots": current_slots
+            }
+
     slots = extract_slots_heuristic(msg_clean, current_slots)
-    dept_name = slots.get("department") or "Public Works Department (PWD)"
-    is_cyber = "cyber" in dept_name.lower() or any(w in msg_clean.lower() for w in ["scam", "scammed", "fraud", "hacked", "upi", "otp", "apk"])
-
-    # Detect user willingness / lack of extra info
-    user_lacks_more_info = bool(re.search(r'\b(other|others|more|else)?\s*(?:i\s*)?(?:dont|don\'t|do not)\s*know\b|\bno\s*(?:other|more)?\s*(?:detail|info|clue|idea)\b|\banonymous\b', msg_clean, re.IGNORECASE))
-    user_wants_filing = bool(re.search(r'\b(file|lodge|register|report|fir|complaint|scam|scammed|fraud|blast|broken|leak|urgent)\b', msg_clean, re.IGNORECASE))
-
-    # ── Autonomous Tool Calling: Direct Filing Bypass (No Unnecessary Questions) ─
-    # Case A: CyberCrime (No physical landmark exists; cyber crimes occur in cyberspace)
-    if is_cyber:
-        if not slots["location"]:
-            slots["location"] = "Online Jurisdiction (Cyber Crime Police Cell HQ, Jaipur)"
-        if not slots["citizen_name"]:
-            slots["citizen_name"] = "Anonymous Victim"
-        if not slots["citizen_phone"]:
-            slots["citizen_phone"] = "Pending Verification"
-        if not slots["title"] or "why it" in slots["title"].lower():
-            slots["title"] = "Cyber Scam / Fraud Emergency FIR"
-
-        # Execute Tool Call: file_grievance
-        tool_args = {
-            "department": "Rajasthan Cyber Crime Police Cell",
-            "service_type": slots["title"],
-            "description": slots["description"] or msg_clean,
-            "location": slots["location"],
-            "citizen_name": slots["citizen_name"],
-            "citizen_phone": slots["citizen_phone"],
-            "suspect_phone": slots.get("suspect_phone")
-        }
-        tool_result = execute_tool("file_grievance", tool_args)
-        
-        scammer_info_str = f"\n• **Logged Suspect / Scammer Phone:** `{slots.get('suspect_phone')}`" if slots.get("suspect_phone") else ""
-        reply_text = (
-            f"🚨 **Official Cyber FIR Registered via Autonomous Tool Call!**\n\n"
-            f"• **Ticket ID:** `#{tool_result['request_id']}`\n"
-            f"• **Department:** {tool_result['department']}\n"
-            f"• **Jurisdiction:** {tool_result['location']}{scammer_info_str}\n"
-            f"• **Assigned Nodal Officer:** {tool_result['officer']} (📞 {tool_result['officer_phone']})\n"
-            f"• **SLA Resolution:** {tool_result['sla']}\n"
-            f"• **Your Secret 4-Digit Closure PIN:** `{tool_result['pin']}`\n\n"
-            f"🔒 *Notice: Your grievance has been committed directly to the Rajasthan Government Database. The nodal officer cannot close this ticket without your 4-digit PIN.*"
-        )
+    if slots.get("location"):
+        draft = _build_draft_from_slots(slots, fallback_user=user)
         return {
-            "action": "TOOL_CALL",
-            "tool_name": "file_grievance",
-            "tool_args": tool_args,
-            "tool_result": tool_result,
-            "reply": reply_text,
+            "action": "PROPOSE_DRAFT",
+            "draft": draft,
+            "reply": "I have prepared your official service request draft below. Click **Report / File Now** to submit.",
             "slots": slots
         }
-
-    # Case B: Physical Grievances (Roads, Water, Electricity, Sanitation)
-    # If user provided location OR explicitly stated they don't have further details:
-    if slots["location"] or user_lacks_more_info or user_wants_filing:
-        if not slots["location"]:
-            slots["location"] = "Jaipur City (Ward Office Jurisdiction)"
-        if not slots["citizen_name"]:
-            slots["citizen_name"] = "Citizen"
-        if not slots["citizen_phone"]:
-            slots["citizen_phone"] = "Portal Registered Citizen"
-
-        # Execute Tool Call: file_grievance
-        tool_args = {
-            "department": slots["department"],
-            "service_type": slots["title"] or "Civic Service Grievance",
-            "description": slots["description"] or msg_clean,
-            "location": slots["location"],
-            "citizen_name": slots["citizen_name"],
-            "citizen_phone": slots["citizen_phone"]
-        }
-        tool_result = execute_tool("file_grievance", tool_args)
-
-        reply_text = (
-            f"✅ **Official Grievance Registered via Autonomous Tool Call!**\n\n"
-            f"• **Ticket ID:** `#{tool_result['request_id']}`\n"
-            f"• **Department:** {tool_result['department']}\n"
-            f"• **Location:** {tool_result['location']}\n"
-            f"• **Assigned Nodal Officer:** {tool_result['officer']} (📞 {tool_result['officer_phone']})\n"
-            f"• **SLA Window:** {tool_result['sla']}\n"
-            f"• **Your Secret Closure PIN:** `{tool_result['pin']}`\n\n"
-            f"Field inspection has been dispatched. Keep your PIN safe to verify work completion."
-        )
-        return {
-            "action": "TOOL_CALL",
-            "tool_name": "file_grievance",
-            "tool_args": tool_args,
-            "tool_result": tool_result,
-            "reply": reply_text,
-            "slots": slots
-        }
-
-    # Case C: Only if genuinely zero information is known and user has not asked to file:
-    dept_clean = slots["department"].split("(")[0].strip()
+    dept_clean = (slots.get("department") or "Civic Services").split("(")[0].strip()
     return {
         "action": "ASK_DETAIL",
         "missing_field": "location",
-        "reply": f"Understood, this relates to **{dept_clean}**. Please share the **location or landmark** in Rajasthan to file your grievance.",
+        "reply": f"Understood, this relates to **{dept_clean}**. Please share the **location or landmark** in Rajasthan to prepare your request.",
         "slots": slots
     }
 
@@ -640,7 +766,8 @@ class JanSetuHandler(http.server.SimpleHTTPRequestHandler):
 
         try:
             lang = data.get("lang", "en")
-            result = run_agentic_ai_chat(message, conversation, current_slots, api_key, lang)
+            user = data.get("user")
+            result = run_agentic_ai_chat(message, conversation, current_slots, api_key, lang, user)
             self.send_json({"success": True, **result})
         except Exception as e:
             self.send_json({"success": False, "error": str(e)}, status=500)
