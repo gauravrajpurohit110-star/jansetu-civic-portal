@@ -161,7 +161,7 @@ def seed_if_empty():
          "Rejected", 1),
     ]
     cur.executemany(
-        "INSERT INTO service_requests VALUES (?,?,?,?,?,?,?,?,?)", requests
+        "INSERT INTO service_requests (request_id, citizen_name, citizen_email, service_type, location, created_at, sla_deadline, overall_status, is_closed) VALUES (?,?,?,?,?,?,?,?,?)", requests
     )
 
     # --- Department Clearances ---
