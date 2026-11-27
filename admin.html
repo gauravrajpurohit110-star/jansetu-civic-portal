@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JanSetu Admin — Official Government Officer Command Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans Devanagari', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- TOP OFFICIAL ADMIN UTILITY BAR -->
+  <div class="bg-[#0f2942] text-white text-xs border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-semibold tracking-wide">Government of Rajasthan • Nodal Officer &amp; Admin Command Portal</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="admin-user-badge" class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-amber-300 font-semibold">Verifying session...</span>
+        <a href="index.html" class="text-slate-200 hover:text-white font-semibold underline-offset-2 hover:underline">Citizen Portal ↗</a>
+        <button onclick="adminLogout()" class="px-2.5 py-1 rounded bg-rose-600/90 hover:bg-rose-600 text-white font-bold cursor-pointer">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFICIAL HEADER & ADMIN NAVIGATION -->
+  <header class="bg-white border-b border-slate-200 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#0f2942] text-amber-300 flex items-center justify-center border-b-4 border-amber-500">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-extrabold text-[#0f2942] tracking-tight">JanSetu Command Desk</h1>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">OFFICER SSO</span>
+          </div>
+          <p id="admin-dept-subtitle" class="text-xs text-slate-500">Cross-Departmental Grievance Oversight &amp; PIN Resolution</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+        <button onclick="switchAdminTab('queue')" data-admintab="queue" class="admin-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-[#0f2942] shadow-2xs cursor-pointer">Service Requests</button>
+        <button onclick="switchAdminTab('analytics')" data-admintab="analytics" class="admin-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Department SLA</button>
+        <button onclick="switchAdminTab('users')" data-admintab="users" class="admin-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Officers &amp; Users</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN ADMIN WORKSPACE -->
+  <main id="admin-main" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- KPI SUMMARY ROW -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white p-4 rounded-xl border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500">Total Logged Requests</div>
+        <div id="kpi-total" class="text-2xl font-extrabold text-slate-900 font-mono tabular-nums mt-1">0</div>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500">Active / Pending Action</div>
+        <div id="kpi-active" class="text-2xl font-extrabold text-amber-600 font-mono tabular-nums mt-1">0</div>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500">PIN-Verified Resolved</div>
+        <div id="kpi-resolved" class="text-2xl font-extrabold text-emerald-600 font-mono tabular-nums mt-1">0</div>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200">
+        <div class="text-xs font-semibold text-slate-500">Resolution Rate</div>
+        <div id="kpi-rate" class="text-2xl font-extrabold text-blue-700 font-mono tabular-nums mt-1">0%</div>
+      </div>
+    </div>
+
+    <!-- TAB 1: SERVICE REQUESTS QUEUE -->
+    <section id="tab-panel-queue" class="space-y-4">
+      <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg">
+          <button onclick="setAdminFilter('ALL')" data-filter="ALL" class="admin-filter px-3 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-2xs cursor-pointer">All</button>
+          <button onclick="setAdminFilter('ACTIVE')" data-filter="ACTIVE" class="admin-filter px-3 py-1 rounded-md text-xs font-semibold text-slate-600 cursor-pointer">Active</button>
+          <button onclick="setAdminFilter('RESOLVED')" data-filter="RESOLVED" class="admin-filter px-3 py-1 rounded-md text-xs font-semibold text-slate-600 cursor-pointer">Resolved</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="admin-search" oninput="renderQueueTable()" type="text" placeholder="Search ID, citizen, location, phone..." class="px-3.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:bg-white focus:border-blue-600 outline-none w-64" />
+          <button onclick="loadAdminData()" class="px-3 py-1.5 bg-slate-900 hover:bg-blue-700 text-white rounded-lg text-xs font-bold cursor-pointer">Refresh</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4">Request ID</th>
+                <th class="py-3 px-4">Citizen</th>
+                <th class="py-3 px-4">Service / Subject</th>
+                <th class="py-3 px-4">Department</th>
+                <th class="py-3 px-4">Location</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Officer Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-queue-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DEPARTMENT SLA ANALYTICS -->
+    <section id="tab-panel-analytics" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white p-6 rounded-xl border border-slate-200">
+        <h2 class="text-sm font-bold text-[#0f2942] mb-4">Department Workload Distribution</h2>
+        <div id="analytics-dept-bars" class="space-y-3"></div>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200">
+        <h2 class="text-sm font-bold text-[#0f2942] mb-4">Citizen PIN Verification Compliance</h2>
+        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+          JanSetu enforces Citizen-Locked Closure. Officers must verify the citizen's 4-digit PIN on-site to transition a ticket to <span class="font-bold text-emerald-700">RESOLVED</span>.
+        </p>
+        <div id="analytics-status-bars" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: REGISTERED OFFICERS & CITIZENS DIRECTORY -->
+    <section id="tab-panel-users" class="hidden space-y-4">
+      <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+        <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+          <h2 class="text-sm font-bold text-[#0f2942]">Registered Government Officers &amp; Citizens (SQLite)</h2>
+          <span id="users-count-badge" class="text-xs font-mono font-bold text-slate-600">0 accounts</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4">Full Name</th>
+                <th class="py-3 px-4">Email</th>
+                <th class="py-3 px-4">Role</th>
+                <th class="py-3 px-4">Assigned Department</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- OFFICER ACTION SLIDE-OVER DRAWER -->
+  <div id="officer-drawer-overlay" onclick="closeOfficerDrawer()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 hidden">
+    <div onclick="event.stopPropagation()" class="fixed top-0 right-0 h-full w-full max-w-md bg-white border-l border-slate-200 shadow-2xl flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <span id="drawer-id" class="font-mono text-xs font-bold text-blue-700">#RAJ-2026-0000</span>
+          <h3 class="text-sm font-bold text-slate-900">Officer Inspection &amp; Closure</h3>
+        </div>
+        <button onclick="closeOfficerDrawer()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="drawer-content" class="flex-1 overflow-y-auto p-5 space-y-4 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="admin-toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#0f2942] text-white px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 text-xs font-semibold"></div>
+
+  <script>
+    let allRequests = [];
+    let allUsers = [];
+    let currentFilter = 'ALL';
+
+    function esc(s) {
+      if (s === null || s === undefined) return '';
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function showAdminToast(msg) {
+      const t = document.getElementById('admin-toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function authHeaders() {
+      const tok = localStorage.getItem('JANSETU_AUTH_TOKEN');
+      return tok ? { 'Authorization': `Bearer ${tok}` } : {};
+    }
+
+    async function verifyOfficerSession() {
+      try {
+        const resp = await fetch('/api/me', { headers: authHeaders() });
+        const data = await resp.json();
+        if (!data.authenticated || !data.user || data.user.role !== 'Government Officer') {
+          window.location.href = 'login.html?tab=officer';
+          return false;
+        }
+        const u = data.user;
+        document.getElementById('admin-user-badge').textContent = `${u.full_name} • ${u.department || 'Officer'}`;
+        document.getElementById('admin-dept-subtitle').textContent = `Signed in as ${u.full_name} (${u.email}) — ${u.department || 'All Departments'}`;
+        document.getElementById('admin-main').classList.remove('hidden');
+        return true;
+      } catch (e) {
+        window.location.href = 'login.html?tab=officer';
+        return false;
+      }
+    }
+
+    async function adminLogout() {
+      try {
+        await fetch('/api/logout', { method: 'POST', headers: authHeaders() });
+      } catch (e) {}
+      localStorage.removeItem('JANSETU_AUTH_USER');
+      localStorage.removeItem('JANSETU_AUTH_TOKEN');
+      window.location.href = 'login.html?tab=officer';
+    }
+
+    async function loadAdminData() {
+      const [reqResp, usrResp] = await Promise.all([
+        fetch('/api/requests'),
+        fetch('/api/users', { headers: authHeaders() })
+      ]);
+      const reqJson = await reqResp.json();
+      allRequests = Array.isArray(reqJson.data) ? reqJson.data : [];
+      if (usrResp.ok) {
+        const usrJson = await usrResp.json();
+        allUsers = Array.isArray(usrJson.data) ? usrJson.data : [];
+      }
+      renderKPIs();
+      renderQueueTable();
+      renderAnalytics();
+      renderUsersTable();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    }
+
+    function renderKPIs() {
+      const total = allRequests.length;
+      const resolved = allRequests.filter(r => r.is_closed || String(r.overall_status || r.status).toUpperCase() === 'RESOLVED').length;
+      const active = total - resolved;
+      const rate = total ? Math.round((resolved / total) * 100) : 0;
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-active').textContent = active;
+      document.getElementById('kpi-resolved').textContent = resolved;
+      document.getElementById('kpi-rate').textContent = `${rate}%`;
+    }
+
+    function switchAdminTab(tab) {
+      ['queue', 'analytics', 'users'].forEach(k => {
+        document.getElementById(`tab-panel-${k}`).classList.toggle('hidden', k !== tab);
+      });
+      document.querySelectorAll('.admin-tab').forEach(btn => {
+        const active = btn.getAttribute('data-admintab') === tab;
+        btn.className = active
+          ? 'admin-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-[#0f2942] shadow-2xs cursor-pointer'
+          : 'admin-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
+      });
+    }
+
+    function setAdminFilter(f) {
+      currentFilter = f;
+      document.querySelectorAll('.admin-filter').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === f;
+        btn.className = active
+          ? 'admin-filter px-3 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-2xs cursor-pointer'
+          : 'admin-filter px-3 py-1 rounded-md text-xs font-semibold text-slate-600 cursor-pointer';
+      });
+      renderQueueTable();
+    }
+
+    function renderQueueTable() {
+      const tbody = document.getElementById('admin-queue-tbody');
+      const q = (document.getElementById('admin-search').value || '').toLowerCase().trim();
+      const rows = allRequests.filter(r => {
+        const resolved = r.is_closed || String(r.overall_status || r.status).toUpperCase() === 'RESOLVED';
+        if (currentFilter === 'ACTIVE' && resolved) return false;
+        if (currentFilter === 'RESOLVED' && !resolved) return false;
+        if (q) {
+          const hay = `${r.request_id || ''} ${r.citizen_name || ''} ${r.service_type || ''} ${r.location || ''} ${r.citizen_phone || ''} ${r.department || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-500">No matching requests found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => {
+        const id = r.request_id || r.id;
+        const resolved = r.is_closed || String(r.overall_status || r.status).toUpperCase() === 'RESOLVED';
+        const pill = resolved
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">RESOLVED</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">${esc(r.overall_status || 'WORKING')}</span>`;
+        return `
+          <tr onclick="openOfficerDrawer('${esc(id)}')" class="hover:bg-slate-50 cursor-pointer">
+            <td class="py-3 px-4 font-mono font-bold text-[#0f2942] whitespace-nowrap">#${esc(id)}</td>
+            <td class="py-3 px-4 font-medium text-slate-800">${esc(r.citizen_name || 'Citizen')}</td>
+            <td class="py-3 px-4 font-medium text-slate-900 max-w-[200px] truncate">${esc(r.service_type || r.title)}</td>
+            <td class="py-3 px-4 text-slate-600 max-w-[160px] truncate">${esc(r.department || r.departments_list || 'PWD')}</td>
+            <td class="py-3 px-4 text-slate-600 max-w-[160px] truncate">${esc(r.location)}</td>
+            <td class="py-3 px-4">${pill}</td>
+            <td class="py-3 px-4 text-right">
+              <button onclick="event.stopPropagation(); openOfficerDrawer('${esc(id)}')" class="px-2.5 py-1 rounded-md bg-slate-900 hover:bg-blue-700 text-white text-[11px] font-semibold cursor-pointer">Manage</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openOfficerDrawer(reqId) {
+      const cleanId = String(reqId).replace(/^#/, '').toUpperCase();
+      const r = allRequests.find(x => String(x.request_id || x.id).toUpperCase() === cleanId);
+      if (!r) return;
+      document.getElementById('drawer-id').textContent = `#${cleanId}`;
+      const resolved = r.is_closed || String(r.overall_status || r.status).toUpperCase() === 'RESOLVED';
+      const photoHtml = r.photo ? `<img src="${esc(r.photo)}" alt="Site Proof" class="w-full max-h-44 object-cover rounded-xl border border-slate-200" />` : '';
+
+      document.getElementById('drawer-content').innerHTML = `
+        <div>
+          <h4 class="text-sm font-bold text-slate-900">${esc(r.service_type || r.title)}</h4>
+          <p class="text-slate-600 mt-1">${esc(r.description || r.service_type)}</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div><strong>Citizen:</strong> ${esc(r.citizen_name || 'Citizen')} (${esc(r.citizen_phone || 'N/A')})</div>
+          <div><strong>Department:</strong> ${esc(r.department || r.departments_list || 'PWD')}</div>
+          <div><strong>Location:</strong> ${esc(r.location)}</div>
+          <div><strong>Status:</strong> ${resolved ? 'RESOLVED' : esc(r.overall_status || 'WORKING')}</div>
+        </div>
+        ${photoHtml}
+        ${resolved ? `
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">
+            ✓ This request is resolved and closed.
+          </div>
+        ` : `
+          <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+            <div class="font-bold text-slate-900">Close via Citizen 4-Digit PIN</div>
+            <div class="flex gap-2">
+              <input id="drawer-pin-val" type="password" maxlength="4" placeholder="Enter Citizen PIN" class="flex-1 px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-mono outline-none" />
+              <button onclick="officerVerifyPin('${esc(cleanId)}')" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold cursor-pointer">Verify &amp; Close</button>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-slate-200">
+            <button onclick="officerForceClose('${esc(cleanId)}')" class="w-full py-2 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold cursor-pointer">
+              Administrative Escalation / Close
+            </button>
+          </div>
+        `}
+      `;
+      document.getElementById('officer-drawer-overlay').classList.remove('hidden');
+    }
+
+    function closeOfficerDrawer() {
+      document.getElementById('officer-drawer-overlay').classList.add('hidden');
+    }
+
+    async function officerVerifyPin(reqId) {
+      const pin = document.getElementById('drawer-pin-val').value.trim();
+      if (!pin) return showAdminToast('Enter 4-digit PIN');
+      const resp = await fetch('/api/verify-pin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...authHeaders() },
+        body: JSON.stringify({ id: reqId, pin })
+      });
+      const data = await resp.json();
+      showAdminToast(data.message || 'Updated');
+      if (data.success) {
+        await loadAdminData();
+        openOfficerDrawer(reqId);
+      }
+    }
+
+    async function officerForceClose(reqId) {
+      const resp = await fetch('/api/close', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...authHeaders() },
+        body: JSON.stringify({ request_id: reqId })
+      });
+      const data = await resp.json();
+      showAdminToast(data.message || 'Closed');
+      if (data.success) {
+        await loadAdminData();
+        openOfficerDrawer(reqId);
+      }
+    }
+
+    function renderAnalytics() {
+      const deptCounts = {};
+      allRequests.forEach(r => {
+        const d = (r.department || r.departments_list || 'PWD').split('(')[0].trim();
+        deptCounts[d] = (deptCounts[d] || 0) + 1;
+      });
+      const max = Math.max(1, ...Object.values(deptCounts));
+      document.getElementById('analytics-dept-bars').innerHTML = Object.entries(deptCounts).map(([name, cnt]) => `
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span class="font-medium text-slate-700">${esc(name)}</span><span class="font-mono font-bold">${cnt}</span></div>
+          <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-blue-600 rounded-full" style="width:${Math.round((cnt / max) * 100)}%"></div></div>
+        </div>
+      `).join('');
+
+      const total = Math.max(1, allRequests.length);
+      const resolved = allRequests.filter(r => r.is_closed || String(r.overall_status || r.status).toUpperCase() === 'RESOLVED').length;
+      const active = allRequests.length - resolved;
+      document.getElementById('analytics-status-bars').innerHTML = `
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span class="font-semibold text-emerald-700">Resolved</span><span class="font-mono font-bold">${resolved} (${Math.round((resolved / total) * 100)}%)</span></div>
+          <div class="h-3 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-emerald-500 rounded-full" style="width:${Math.round((resolved / total) * 100)}%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span class="font-semibold text-amber-700">Pending / Working</span><span class="font-mono font-bold">${active} (${Math.round((active / total) * 100)}%)</span></div>
+          <div class="h-3 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-amber-500 rounded-full" style="width:${Math.round((active / total) * 100)}%"></div></div>
+        </div>
+      `;
+    }
+
+    function renderUsersTable() {
+      document.getElementById('users-count-badge').textContent = `${allUsers.length} accounts`;
+      document.getElementById('admin-users-tbody').innerHTML = allUsers.map(u => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 font-semibold text-slate-900">${esc(u.full_name)}</td>
+          <td class="py-3 px-4 font-mono text-slate-600">${esc(u.email)}</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${u.role === 'Government Officer' ? 'bg-blue-50 text-blue-800 border border-blue-200' : 'bg-slate-100 text-slate-700'}">${esc(u.role)}</span>
+          </td>
+          <td class="py-3 px-4 text-slate-600">${esc(u.department || '—')}</td>
+        </tr>
+      `).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const ok = await verifyOfficerSession();
+      if (ok) await loadAdminData();
+    });
+  </script>
+</body>
+</html>

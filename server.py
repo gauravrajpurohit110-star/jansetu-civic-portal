@@ -480,6 +480,8 @@ class JanSetuHandler(http.server.SimpleHTTPRequestHandler):
             self.handle_get_all_requests()
         elif parsed.path == "/api/me":
             self.handle_get_me()
+        elif parsed.path == "/api/users":
+            self.handle_get_users()
         elif parsed.path == "/api/health":
             self.send_json({"status": "healthy", "service": "JanSetu GIGW 3.0 Agentic Engine", "port": PORT})
         else:
@@ -544,6 +546,18 @@ class JanSetuHandler(http.server.SimpleHTTPRequestHandler):
             self.send_json({"authenticated": True, "user": user})
         else:
             self.send_json({"authenticated": False, "user": None})
+
+    def handle_get_users(self):
+        token = self._extract_session_token()
+        user = db.get_session_user(token)
+        if not user or user.get("role") != "Government Officer":
+            self.send_json({"success": False, "message": "Officer/Admin authorization required."}, status=403)
+            return
+        try:
+            users = db.get_all_users()
+            self.send_json({"success": True, "count": len(users), "data": users})
+        except Exception as e:
+            self.send_json({"success": False, "error": str(e)}, status=500)
 
     def handle_login(self, data):
         email = (data.get("email") or "").strip().lower()

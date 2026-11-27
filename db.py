@@ -324,6 +324,12 @@ def delete_session(token):
     conn.commit()
     conn.close()
 
+def get_all_users():
+    conn = get_conn()
+    rows = conn.execute("SELECT email, full_name, role, department FROM users ORDER BY role DESC, full_name ASC").fetchall()
+    conn.close()
+    return [dict(r) for r in rows]
+
 def create_request(request_id, citizen_name, citizen_email, service_type, location, departments, sla_days=5, pin='1234', citizen_phone='', description='', coords='', photo=''):
     conn = get_conn()
     now = datetime.now()

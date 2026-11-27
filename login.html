@@ -289,8 +289,9 @@
         }
         localStorage.setItem('JANSETU_AUTH_USER', JSON.stringify(data.user));
         localStorage.setItem('JANSETU_AUTH_TOKEN', data.token);
-        showAlert(`Welcome, ${data.user.full_name}! Redirecting to portal...`, true);
-        setTimeout(() => { window.location.href = 'index.html'; }, 600);
+        const targetPage = data.user.role === 'Government Officer' ? 'admin.html' : 'index.html';
+        showAlert(`Welcome, ${data.user.full_name}! Redirecting...`, true);
+        setTimeout(() => { window.location.href = targetPage; }, 500);
       } catch (err) {
         showAlert('Network error connecting to authentication server.');
       }
@@ -318,8 +319,9 @@
         }
         localStorage.setItem('JANSETU_AUTH_USER', JSON.stringify(data.user));
         localStorage.setItem('JANSETU_AUTH_TOKEN', data.token);
+        const targetPage = data.user.role === 'Government Officer' ? 'admin.html' : 'index.html';
         showAlert(`Account created for ${data.user.full_name}! Redirecting...`, true);
-        setTimeout(() => { window.location.href = 'index.html'; }, 600);
+        setTimeout(() => { window.location.href = targetPage; }, 500);
       } catch (err) {
         showAlert('Network error connecting to registration server.');
       }
@@ -327,6 +329,8 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       setAuthLang(authLang);
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('tab') === 'officer') switchAuthTab('officer');
       if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
     });
   </script>

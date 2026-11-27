@@ -1978,7 +1978,11 @@
           const roleTag = u.role === 'Government Officer' ? 'Officer' : 'Citizen';
           const nameInput = document.getElementById('form-name');
           if (nameInput && u.full_name) nameInput.value = u.full_name;
+          const adminBtn = u.role === 'Government Officer'
+            ? `<a href="admin.html" class="px-2.5 py-0.5 rounded-full bg-[#0f2942] hover:bg-blue-700 text-white text-[10px] font-bold">Admin Portal ↗</a>`
+            : '';
           slot.innerHTML = `
+            ${adminBtn}
             <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-bold">
               ${esc(u.full_name)} • ${roleTag}
             </span>
