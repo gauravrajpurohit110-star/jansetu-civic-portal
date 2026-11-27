@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: jansetu-civic-portal
+    runtime: python
+    plan: free
+    buildCommand: "python -m py_compile server.py db.py"
+    startCommand: "python server.py"
+    healthCheckPath: "/api/health"
+    envVars:
+      - key: SARVAM_API_KEY
+        sync: false

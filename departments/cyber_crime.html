@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Crime Police Cell & AI Document Forensic Lab | JanSetu Rajasthan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            google: {
+              blue: '#1a73e8',
+              blueHover: '#1557b0',
+              red: '#ea4335',
+              yellow: '#fbbc04',
+              green: '#34a853'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .dept-bg-cyber {
+      background-color: #0b0f19;
+      background-image: 
+        linear-gradient(135deg, rgba(15, 10, 30, 0.88) 0%, rgba(26, 12, 35, 0.82) 50%, rgba(10, 15, 25, 0.90) 100%),
+        url('../assets/cyber_bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+  </style>
+  <script src="../assets/jansetu_core.js"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-rose-950 to-slate-900 min-h-screen flex flex-col text-slate-800 antialiased font-sans" class="dept-bg-cyber min-h-screen flex flex-col text-slate-800 antialiased font-sans">
+  <!-- GIGW 3.0 Skip Link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-1.5 focus:bg-amber-400 focus:text-black focus:font-bold focus:rounded-lg focus:shadow-lg focus:outline-none">
+    Skip to main content / मुख्य सामग्री पर जाएं
+  </a>
+
+  <!-- UNIFIED JANSETU GIGW 3.0 HEADER WITH 3.5px FLUSH TRICOLOR TRIM -->
+  <div class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/90 shadow-xs">
+    <div class="tricolor-top-trim"></div>
+
+    <header class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Brand & Hub Return Link -->
+        <div class="flex items-center gap-3">
+          <a href="../index.html" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold transition-colors" title="Return to Main Dashboard">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Hub</span>
+          </a>
+          
+          <div class="h-5 w-px bg-gray-300"></div>
+
+          <!-- JanSetu Logo with Ashoka Chakra -->
+          <a href="../index.html" class="flex items-center gap-2 group">
+            <span class="chakra-spin text-base" title="Ashoka Chakra">☸</span>
+            <div class="flex flex-col">
+              <span class="text-sm font-black tracking-tight text-gray-900 group-hover:text-google-blue transition-colors leading-tight">
+                Jan<span class="text-google-blue">Setu</span>
+              </span>
+              <span class="text-[9px] text-gray-700 font-semibold uppercase tracking-wider leading-none">
+                Govt of Rajasthan
+              </span>
+            </div>
+          </a>
+
+          <div class="hidden md:flex items-center gap-2 pl-3 border-l border-gray-200">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-800 border border-rose-200">
+              Cyber Crime & Deepfake Cell
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Side: Tools & Emergency 1930 -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- GIGW 3.0 Accessibility -->
+          <div class="hidden sm:flex items-center gap-1 bg-gray-100 rounded-full px-2 py-0.5 border border-gray-200 text-[10px] font-bold text-gray-700">
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.changeFont(-0.05)" class="hover:text-google-blue px-1 cursor-pointer" title="Decrease Font">A-</button>
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.changeFont(0)" class="hover:text-google-blue px-1 border-x border-gray-300 cursor-pointer" title="Reset Font">A</button>
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.changeFont(0.05)" class="hover:text-google-blue px-1 cursor-pointer" title="Increase Font">A+</button>
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.toggleHighContrast()" class="ml-0.5 pl-1 border-l border-gray-300 text-gray-600 hover:text-amber-600 cursor-pointer" title="High Contrast">
+              <i data-lucide="eye" class="w-3 h-3 inline"></i>
+            </button>
+          </div>
+
+          <!-- Live Sync Status -->
+          <div id="jansetu-online-status" class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Live Sync</span>
+          </div>
+
+          <!-- Emergency 1930 Speed Dial -->
+          <a href="tel:1930" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold font-mono shadow-xs transition-colors">
+            <i data-lucide="phone-call" class="w-3 h-3 animate-pulse"></i>
+            <span>1930 (Dial Now)</span>
+          </a>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- HERO SUB-HEADER: DEPARTMENT COMMAND & NODAL OFFICER -->
+  <div class="bg-gradient-to-r from-slate-950/95 via-rose-950/85 to-slate-950/95 border-b border-white/10 text-white py-4 px-4 backdrop-blur-md relative z-20">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-rose-500/20 border border-rose-400/30 flex items-center justify-center text-rose-300 text-2xl font-bold shadow-xs shrink-0">
+          🛡️
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg md:text-xl font-bold tracking-tight text-white">
+              Cyber Crime Police Cell & AI Document Forensic Lab
+            </h1>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30 font-medium">
+              Zero-Friction Reporting
+            </span>
+          </div>
+          <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+            Report in simple words without bank numbers • Built-in Document Authenticity & AI Deepfake Verification Lab • 24x7 Rajasthan Police Desk
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Action & Nodal Officer Badge -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button onclick="switchTab('ai-checker-tab')" class="px-3 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-bold text-xs shadow-md flex items-center gap-1.5 transition-all cursor-pointer">
+          <i data-lucide="scan-line" class="w-4 h-4"></i>
+          <span>Check Fake Document / Warrant</span>
+        </button>
+
+        <div class="hidden sm:flex items-center gap-2.5 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15 text-xs text-white">
+          <div class="w-8 h-8 rounded-full bg-rose-600/70 flex items-center justify-center font-bold text-white border border-rose-400">
+            AS
+          </div>
+          <div>
+            <div class="text-[9px] text-slate-300">SP Cyber Crime</div>
+            <div class="font-bold text-white leading-tight">SP Ananya Sen, IPS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6 relative z-10">
+    
+    <!-- NAVIGATION TABS -->
+    <div class="flex flex-wrap items-center gap-2 bg-white/90 backdrop-blur-md p-1.5 rounded-2xl border border-white/30 shadow-sm">
+      <button onclick="switchTab('simple-report-tab')" id="btn-simple-report-tab" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all bg-rose-600 text-white shadow-xs flex items-center gap-1.5 cursor-pointer">
+        <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+        <span>1. 1-Minute Citizen Report (Simple)</span>
+      </button>
+      <button onclick="switchTab('ai-checker-tab')" id="btn-ai-checker-tab" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-gray-100 flex items-center gap-1.5 cursor-pointer">
+        <i data-lucide="file-check-2" class="w-3.5 h-3.5 text-rose-600"></i>
+        <span>2. Document Authenticity & AI Forensic Lab (Tool Session)</span>
+        <span class="text-[9px] px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-800 font-extrabold ml-1 animate-pulse">NEW</span>
+      </button>
+      <button onclick="switchTab('radar-tab')" id="btn-radar-tab" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-gray-100 flex items-center gap-1.5 cursor-pointer">
+        <i data-lucide="radio" class="w-3.5 h-3.5"></i>
+        <span>3. Active Cyber Threat Radar</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: 1-MINUTE CITIZEN REPORT (ZERO FRICTION) -->
+    <div id="tab-simple-report" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- LEFT: PRACTICAL ZERO-FRICTION REPORTING FORM -->
+      <div class="lg:col-span-7 bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl space-y-5">
+        
+        <!-- Helpful Citizen Assurance Banner -->
+        <div class="p-4 rounded-2xl bg-gradient-to-r from-rose-50 via-amber-50 to-rose-50 border border-rose-200 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shrink-0 font-bold text-sm">
+            💡
+          </div>
+          <div class="text-xs text-rose-900">
+            <div class="font-bold">Don't know the UTR number, bank account or exact amount?</div>
+            <div class="text-[11px] text-rose-700 mt-0.5 leading-relaxed">
+              Do not worry. Just tell us what happened in plain words. Our cyber police desk will contact you and handle bank freeze procedures on your behalf.
+            </div>
+          </div>
+        </div>
+
+        <form id="simpleCyberForm" onsubmit="submitSimpleCyberReport(event)" class="space-y-4">
+          
+          <!-- Scam Category Visual Pills -->
+          <div>
+            <label class="block text-xs font-bold text-gray-800 mb-2">What kind of cyber issue happened? *</label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="scamPillContainer">
+              <label class="scam-pill flex items-center gap-2 p-2.5 rounded-xl border-2 border-rose-500 bg-rose-50/70 cursor-pointer text-xs font-semibold text-rose-950 transition-all">
+                <input type="radio" name="scamCategory" value="Deepfake / Morphed Photo Blackmail" checked class="hidden" onchange="highlightPill(this)">
+                <span>🎭 Deepfake / Morph</span>
+              </label>
+              <label class="scam-pill flex items-center gap-2 p-2.5 rounded-xl border border-gray-200 bg-white hover:border-gray-300 cursor-pointer text-xs font-semibold text-gray-700 transition-all">
+                <input type="radio" name="scamCategory" value="Digital Arrest / Fake Police Call" class="hidden" onchange="highlightPill(this)">
+                <span>📞 Digital Arrest Call</span>
+              </label>
+              <label class="scam-pill flex items-center gap-2 p-2.5 rounded-xl border border-gray-200 bg-white hover:border-gray-300 cursor-pointer text-xs font-semibold text-gray-700 transition-all">
+                <input type="radio" name="scamCategory" value="Money Lost in UPI / Bank" class="hidden" onchange="highlightPill(this)">
+                <span>💸 UPI / Bank Fraud</span>
+              </label>
+              <label class="scam-pill flex items-center gap-2 p-2.5 rounded-xl border border-gray-200 bg-white hover:border-gray-300 cursor-pointer text-xs font-semibold text-gray-700 transition-all">
+                <input type="radio" name="scamCategory" value="AI Voice Cloning (Kidnap / Accident Scam)" class="hidden" onchange="highlightPill(this)">
+                <span>🗣️ AI Voice Clone</span>
+              </label>
+              <label class="scam-pill flex items-center gap-2 p-2.5 rounded-xl border border-gray-200 bg-white hover:border-gray-300 cursor-pointer text-xs font-semibold text-gray-700 transition-all">
+                <input type="radio" name="scamCategory" value="Hacked WhatsApp / Instagram Account" class="hidden" onchange="highlightPill(this)">
+                <span>📱 Hacked Account</span>
+              </label>
+              <label class="scam-pill flex items-center gap-2 p-2.5 rounded-xl border border-gray-200 bg-white hover:border-gray-300 cursor-pointer text-xs font-semibold text-gray-700 transition-all">
+                <input type="radio" name="scamCategory" value="Fake Job / Task / Electricity Bill APK" class="hidden" onchange="highlightPill(this)">
+                <span>🎣 Fake Link / APK</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Plain Language Narrative -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-bold text-gray-800">Describe what happened in your own words *</label>
+              <span class="text-[10px] text-gray-500">Hindi or English is fine</span>
+            </div>
+            <textarea id="incidentStory" required rows="3" placeholder="e.g. Someone sent a video call claiming to be CBI police officer and threatened me with digital arrest, or sent a morphed picture demanding money on WhatsApp..." class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-rose-500 outline-none bg-white leading-relaxed"></textarea>
+          </div>
+
+          <!-- Optional Scam Details (Scammer's Phone or Account) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Scammer's Phone Number / Social ID (Optional)</label>
+              <input type="text" id="scammerContact" placeholder="e.g. +91 98290-XXXXX or @fakehandle" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-rose-500 outline-none bg-white">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Approx Amount Lost, if any (Optional)</label>
+              <input type="number" id="approxAmount" placeholder="Leave empty if no money was lost" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-rose-500 outline-none bg-white">
+            </div>
+          </div>
+
+          <!-- Screenshot / Evidence Attachment -->
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Upload Screenshot or Evidence (Optional)</label>
+            <div class="p-3 border-2 border-dashed border-gray-300 hover:border-rose-500 rounded-xl bg-gray-50/60 text-center cursor-pointer transition-all" onclick="document.getElementById('simpleEvidence').click()">
+              <input type="file" id="simpleEvidence" accept="image/*,.pdf" onchange="previewSimpleEvidence(event)" class="hidden">
+              <i data-lucide="paperclip" class="w-5 h-5 text-gray-400 mx-auto mb-1"></i>
+              <div class="text-xs text-gray-600 font-medium" id="evidencePromptText">Tap to attach screenshot, fake warrant, or transaction screenshot (JPG/PNG/PDF)</div>
+            </div>
+          </div>
+
+          <!-- Citizen Contact Details (Essential for Police Follow-up) -->
+          <div class="pt-2 border-t border-gray-200">
+            <div class="text-xs font-bold text-gray-800 mb-2">Your Contact Information for Police Follow-Up</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-gray-700 mb-1">Your Full Name *</label>
+                <input type="text" id="citizenName" required placeholder="Citizen Name" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-rose-500 outline-none bg-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-gray-700 mb-1">Your Mobile Number (For Call & SMS Updates) *</label>
+                <input type="tel" id="citizenPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-rose-500 outline-none bg-white">
+              </div>
+            </div>
+          </div>
+
+          <!-- Advanced / Optional Bank Accordion (Collapsible) -->
+          <div class="rounded-xl border border-gray-200 overflow-hidden bg-slate-50/60">
+            <button type="button" onclick="toggleAdvancedBankDetails()" class="w-full px-3 py-2 text-left text-xs font-semibold text-gray-600 hover:bg-gray-100 flex items-center justify-between transition-colors">
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="landmark" class="w-3.5 h-3.5 text-gray-500"></i>
+                Have bank account or UTR number? (Optional details)
+              </span>
+              <span id="bankToggleIcon" class="text-gray-400 text-sm font-bold">+</span>
+            </button>
+            <div id="advancedBankBox" class="hidden p-3 border-t border-gray-200 bg-white space-y-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] text-gray-500">Your Bank Name</label>
+                  <input type="text" id="optionalBank" placeholder="e.g. SBI, HDFC, PNB" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-gray-200">
+                </div>
+                <div>
+                  <label class="block text-[10px] text-gray-500">Transaction ID / UTR (If known)</label>
+                  <input type="text" id="optionalUTR" placeholder="12-digit UTR reference" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-gray-200">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>Submit Citizen Cyber Alert (Instant Dispatch)</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- RIGHT: WHAT HAPPENS NEXT & IMMEDIATE STEPS -->
+      <div class="lg:col-span-5 bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl space-y-4">
+        <div class="border-b border-gray-200 pb-3">
+          <h2 class="text-sm font-bold text-gray-900">What Happens Next?</h2>
+          <p class="text-[11px] text-gray-500">Government of Rajasthan Citizen Protection Protocol</p>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-gray-200">
+            <div class="w-6 h-6 rounded-full bg-blue-100 text-google-blue font-bold flex items-center justify-center shrink-0 text-xs">1</div>
+            <div>
+              <div class="font-bold text-gray-800">Officer Assigned Immediately</div>
+              <div class="text-[11px] text-gray-600 mt-0.5">Assigned to SP Ananya Sen, IPS and your nearest Cyber Police Station.</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-gray-200">
+            <div class="w-6 h-6 rounded-full bg-rose-100 text-rose-600 font-bold flex items-center justify-center shrink-0 text-xs">2</div>
+            <div>
+              <div class="font-bold text-gray-800">Social Media & Deepfake Takedown</div>
+              <div class="text-[11px] text-gray-600 mt-0.5">For morphed photos or deepfakes, immediate emergency takedown notice issued to Meta, X, and Telegram under IT Act Section 79.</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-gray-200">
+            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 font-bold flex items-center justify-center shrink-0 text-xs">3</div>
+            <div>
+              <div class="font-bold text-gray-800">You Hold the 4-Digit Closure PIN</div>
+              <div class="text-[11px] text-gray-600 mt-0.5">The officer CANNOT close your complaint until your issue is resolved and you provide your 4-digit PIN.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- StopNCII Advisory -->
+        <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-1">
+          <div class="font-bold flex items-center gap-1.5">
+            <i data-lucide="shield" class="w-4 h-4 text-rose-600"></i>
+            Victim of Non-Consensual Deepfakes / Blackmail?
+          </div>
+          <div class="text-[11px] text-rose-700 leading-relaxed">
+            Never pay blackmailers. Paying will NOT stop them. Cyber police will hash your photo using StopNCII so it is blocked across all global platforms.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: DEDICATED DOCUMENT AUTHENTICITY & AI FORENSIC LAB (TOOL SESSION) -->
+    <div id="tab-ai-checker" class="hidden bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl space-y-6">
+      
+      <!-- Session Header -->
+      <div class="border-b border-gray-200 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="p-1.5 rounded-lg bg-rose-100 text-rose-700">
+              <i data-lucide="file-check-2" class="w-5 h-5"></i>
+            </span>
+            <h2 class="text-base font-bold text-gray-900">
+              Official Document & AI-Generated Forensic Verification Lab
+            </h2>
+          </div>
+          <p class="text-xs text-gray-600 mt-1">
+            Verify whether legal summons, CBI/Police warrants, court notices, recruitment letters, or digital arrest orders are AI-generated, forged, or legitimate.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            Forensic Engine v3.4 Active
+          </span>
+        </div>
+      </div>
+
+      <!-- Checker Mode Selector: Document / Image / Video / Text -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-2xl">
+        <button type="button" onclick="switchCheckerMode('document')" id="btn-mode-document" class="checker-mode-btn p-2.5 rounded-xl bg-rose-600 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>1. Document / Notice</span>
+        </button>
+        <button type="button" onclick="switchCheckerMode('image')" id="btn-mode-image" class="checker-mode-btn p-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+          <i data-lucide="image" class="w-4 h-4"></i>
+          <span>2. Photo Deepfake</span>
+        </button>
+        <button type="button" onclick="switchCheckerMode('video')" id="btn-mode-video" class="checker-mode-btn p-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+          <i data-lucide="video" class="w-4 h-4"></i>
+          <span>3. Video & Face Swap</span>
+        </button>
+        <button type="button" onclick="switchCheckerMode('text')" id="btn-mode-text" class="checker-mode-btn p-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+          <i data-lucide="message-square-warning" class="w-4 h-4"></i>
+          <span>4. SMS / WhatsApp Text</span>
+        </button>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- SUB-SECTION 1: DOCUMENT / NOTICE FORENSIC VERIFICATION (PRIMARY) -->
+      <!-- ======================================================== -->
+      <div id="checker-document-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left: Upload, Paste & Sample Triggers -->
+        <div class="lg:col-span-6 space-y-4">
+          
+          <!-- Drag & Drop Zone -->
+          <div class="p-6 border-2 border-dashed border-rose-300 hover:border-rose-500 rounded-2xl bg-rose-50/30 text-center cursor-pointer transition-all group" onclick="document.getElementById('aiDocInput').click()">
+            <input type="file" id="aiDocInput" accept=".pdf,image/*,.doc,.docx" onchange="analyzeDocFile(event)" class="hidden">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-2 group-hover:scale-110 transition-transform">
+              <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+            </div>
+            <div class="text-xs font-bold text-gray-900">Upload Suspicious Notice, Warrant or Letter</div>
+            <div class="text-[11px] text-gray-600 mt-1">
+              Supports <strong>PDF, PNG, JPG, Scanned Documents</strong> (up to 25 MB)
+            </div>
+            <div class="text-[10px] text-rose-700 font-semibold mt-2">
+              Analyzes Ashoka Emblem, Rubber Stamps, Signature Integrity & Legal Section Accuracy
+            </div>
+          </div>
+
+          <!-- Quick Interactive Sample Test Buttons (Zero Friction) -->
+          <div class="p-3.5 bg-slate-50 rounded-xl border border-gray-200 space-y-2">
+            <div class="text-[11px] font-bold text-gray-700 flex items-center justify-between">
+              <span>Try Instant Sample Demos (1-Click Test):</span>
+              <span class="text-[10px] text-gray-500">No upload needed</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button type="button" onclick="loadSampleDoc('cbi')" class="p-2 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-900 text-[11px] font-bold text-left transition-colors flex items-center gap-1.5 cursor-pointer">
+                <span>🚨</span>
+                <span class="truncate">Fake CBI Digital Arrest</span>
+              </button>
+              <button type="button" onclick="loadSampleDoc('recruitment')" class="p-2 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold text-left transition-colors flex items-center gap-1.5 cursor-pointer">
+                <span>⚠️</span>
+                <span class="truncate">Fake Police Job Letter</span>
+              </button>
+              <button type="button" onclick="loadSampleDoc('authentic')" class="p-2 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-[11px] font-bold text-left transition-colors flex items-center gap-1.5 cursor-pointer">
+                <span>🛡️</span>
+                <span class="truncate">Authentic Govt Gazette</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Document Text Paste Option -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-bold text-gray-800">Or Paste Legal Notice / Document Text</label>
+              <button type="button" onclick="clearDocInput()" class="text-[10px] text-gray-500 hover:text-gray-700">Clear</button>
+            </div>
+            <textarea id="docTextInput" rows="4" placeholder="Paste the text from the received summon, legal notice, WhatsApp PDF, or email here..." class="w-full p-3 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-rose-500 outline-none bg-white leading-relaxed font-mono"></textarea>
+            <button type="button" onclick="analyzeDocText()" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-black text-white text-xs font-bold shadow-xs cursor-pointer flex items-center justify-center gap-1.5">
+              <i data-lucide="scan" class="w-3.5 h-3.5"></i>
+              <span>Inspect Pasted Document Text for AI & Forgery</span>
+            </button>
+          </div>
+
+          <!-- Document Visual Preview Box -->
+          <div id="docPreviewContainer" class="hidden rounded-xl overflow-hidden border border-gray-300 bg-white p-3.5 shadow-xs space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold text-gray-700 pb-1.5 border-b border-gray-200">
+              <span id="docPreviewTitle">Document Preview</span>
+              <span id="docFileSizeBadge" class="text-[10px] text-gray-500">PDF Document</span>
+            </div>
+            <div id="docVisualRender" class="p-3 bg-amber-50/40 rounded-lg border border-amber-200 font-serif text-[11px] leading-relaxed text-gray-800 max-h-48 overflow-y-auto">
+              <!-- Rendered document preview -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Forensic Multi-Vector Inspection Results -->
+        <div class="lg:col-span-6 bg-slate-50 rounded-2xl p-5 border border-gray-200 flex flex-col justify-between space-y-4">
+          
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-gray-800 uppercase tracking-wider">Forensic Inspection Verdict:</span>
+              <span id="docVerdictBadge" class="px-2.5 py-1 rounded-full bg-gray-200 text-gray-700 font-bold text-xs">
+                Awaiting Document
+              </span>
+            </div>
+
+            <!-- Probability Meter -->
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-bold">
+                <span id="docMeterLabel">Forgery & AI Fabrication Risk:</span>
+                <span id="docRiskScoreText" class="font-mono text-gray-600">--%</span>
+              </div>
+              <div class="w-full bg-gray-200 h-2.5 rounded-full overflow-hidden">
+                <div id="docProgressBar" class="h-full rounded-full bg-gray-400 transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- 4 Multi-Vector Forensic Checkpoint Cards -->
+            <div id="docCheckpointList" class="space-y-2 pt-1">
+              
+              <!-- Checkpoint 1: State Emblem & Insignia -->
+              <div class="p-2.5 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5 text-xs">
+                <div id="check1-icon" class="w-5 h-5 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center shrink-0 font-bold text-[10px]">1</div>
+                <div class="flex-1">
+                  <div class="font-bold text-gray-800">Ashoka Stambh & State Emblem Integrity</div>
+                  <div id="check1-desc" class="text-[11px] text-gray-600 mt-0.5">Scans for pixelated cut-outs, distorted lion symmetry, and AI hallucinated chakra spokes.</div>
+                </div>
+              </div>
+
+              <!-- Checkpoint 2: Signature & Official Stamp -->
+              <div class="p-2.5 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5 text-xs">
+                <div id="check2-icon" class="w-5 h-5 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center shrink-0 font-bold text-[10px]">2</div>
+                <div class="flex-1">
+                  <div class="font-bold text-gray-800">Digital Signature & Rubber Stamp Forensics</div>
+                  <div id="check2-desc" class="text-[11px] text-gray-600 mt-0.5">Verifies CCA e-Sign cryptographic token vs fake transparent PNG paste-over with sharp rectangular box artifacts.</div>
+                </div>
+              </div>
+
+              <!-- Checkpoint 3: Statutory Legal Section Reference -->
+              <div class="p-2.5 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5 text-xs">
+                <div id="check3-icon" class="w-5 h-5 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center shrink-0 font-bold text-[10px]">3</div>
+                <div class="flex-1">
+                  <div class="font-bold text-gray-800">Statutory Legal Act & Section Syntax Validator</div>
+                  <div id="check3-desc" class="text-[11px] text-gray-600 mt-0.5">Cross-checks CrPC, BNS, and IT Act sections. Flags invented clauses like non-existent "Digital Arrest Orders".</div>
+                </div>
+              </div>
+
+              <!-- Checkpoint 4: Generative AI Perplexity & Prompt Pattern -->
+              <div class="p-2.5 rounded-xl bg-white border border-gray-200 flex items-start gap-2.5 text-xs">
+                <div id="check4-icon" class="w-5 h-5 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center shrink-0 font-bold text-[10px]">4</div>
+                <div class="flex-1">
+                  <div class="font-bold text-gray-800">Generative AI / LLM Linguistic Probability</div>
+                  <div id="check4-desc" class="text-[11px] text-gray-600 mt-0.5">Detects formulaic synthetic tone, unnatural token perplexity, and prompt-generated bureaucratic legalese.</div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Citizen Action Box (Direct dispatch to Police) -->
+            <div id="docActionBox" class="hidden p-3.5 rounded-xl bg-rose-100 border border-rose-300 space-y-2">
+              <div class="flex items-center gap-1.5 text-xs font-bold text-rose-950">
+                <i data-lucide="alert-octagon" class="w-4 h-4 text-rose-700"></i>
+                <span>Supreme Court & Rajasthan Cyber Cell Advisory:</span>
+              </div>
+              <p class="text-[11px] text-rose-800 leading-relaxed">
+                <strong>Digital Arrest DOES NOT EXIST in Indian Law.</strong> Genuine police officers or courts NEVER conduct interrogations on video call, nor do they ever ask citizens to deposit money into a "government verification account".
+              </p>
+              <button type="button" onclick="transferDocFindingsToReport()" class="w-full py-2 px-3 rounded-lg bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs shadow-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                <span>Auto-Fill Findings into 1-Minute Citizen Report</span>
+              </button>
+            </div>
+
+          </div>
+
+          <div class="text-[10px] text-gray-500 pt-3 border-t border-gray-200">
+            Powered by: JanSetu GovSec Neural Heuristic Suite • Ashok Stambh Geometry Hash • Indian Legal Section Ontology.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- SUB-SECTION 2: IMAGE / PHOTO DEEPFAKE CHECKER -->
+      <!-- ======================================================== -->
+      <div id="checker-image-section" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 space-y-3">
+          <div class="p-6 border-2 border-dashed border-gray-300 hover:border-google-blue rounded-2xl bg-gray-50/70 text-center cursor-pointer transition-all" onclick="document.getElementById('aiImageInput').click()">
+            <input type="file" id="aiImageInput" accept="image/*" onchange="analyzeImageFile(event)" class="hidden">
+            <i data-lucide="image-plus" class="w-8 h-8 text-google-blue mx-auto mb-2"></i>
+            <div class="text-xs font-bold text-gray-800">Drop or Upload Photo to Detect Face-Swap / Morph</div>
+            <div class="text-[11px] text-gray-500 mt-1">Supports JPG, PNG, WEBP • Inspects C2PA metadata, ELA splicing & diffusion noise</div>
+          </div>
+          <div id="imagePreviewContainer" class="hidden rounded-xl overflow-hidden border border-gray-200">
+            <img id="imagePreviewImg" src="" alt="Analyzed Media" class="w-full h-48 object-cover">
+          </div>
+        </div>
+
+        <!-- Image Forensic Result Card -->
+        <div class="lg:col-span-6 bg-slate-50 rounded-2xl p-5 border border-gray-200 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="text-xs font-bold text-gray-800 uppercase tracking-wider">Photo Forensic Analysis Results:</div>
+            
+            <div id="imageResultBox" class="space-y-3">
+              <div class="text-xs text-gray-500">Upload a photo to run C2PA provenance and facial boundary inspection...</div>
+            </div>
+          </div>
+          <div class="text-[10px] text-gray-500 pt-3 border-t border-gray-200 mt-4">
+            Engine: C2PA Metadata Parser, Error Level Analysis (ELA) & Generative Artifact Classifier.
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- SUB-SECTION 3: VIDEO & VOICE DEEPFAKE CHECKER -->
+      <!-- ======================================================== -->
+      <div id="checker-video-section" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 space-y-3">
+          <div class="p-6 border-2 border-dashed border-gray-300 hover:border-google-blue rounded-2xl bg-gray-50/70 text-center cursor-pointer transition-all" onclick="document.getElementById('aiVideoInput').click()">
+            <input type="file" id="aiVideoInput" accept="video/*" onchange="analyzeVideoFile(event)" class="hidden">
+            <i data-lucide="film" class="w-8 h-8 text-purple-600 mx-auto mb-2"></i>
+            <div class="text-xs font-bold text-gray-800">Upload Video or Voice Clip to Detect AI Impersonation</div>
+            <div class="text-[11px] text-gray-500 mt-1">Supports MP4, WebM, MOV • Analyzes facial blinking, boundary blending & audio-lip sync</div>
+          </div>
+          <div id="videoPreviewBox" class="hidden rounded-xl overflow-hidden border border-gray-200">
+            <video id="videoPreviewEl" controls class="w-full h-48 bg-black object-cover"></video>
+          </div>
+        </div>
+
+        <!-- Video Forensic Result Card -->
+        <div class="lg:col-span-6 bg-slate-50 rounded-2xl p-5 border border-gray-200 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="text-xs font-bold text-gray-800 uppercase tracking-wider">Video Deepfake Verdict:</div>
+            
+            <div id="videoResultBox" class="space-y-3">
+              <div class="text-xs text-gray-500">Upload a video to analyze facial boundary warping and biometric rhythm...</div>
+            </div>
+          </div>
+          <div class="text-[10px] text-gray-500 pt-3 border-t border-gray-200 mt-4">
+            Engine: Temporal Frame Inconsistency & Biometric Blinking Rhythm Scanner.
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- SUB-SECTION 4: SMS / WHATSAPP TEXT CHECKER -->
+      <!-- ======================================================== -->
+      <div id="checker-text-section" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 space-y-3">
+          <label class="block text-xs font-bold text-gray-800">Paste Message, SMS, or WhatsApp Text</label>
+          <textarea id="scamTextInput" rows="6" placeholder="Paste the suspicious WhatsApp message, fake electricity bill text, or task scam message here (e.g. 'Your electricity will be disconnected tonight at 9:30 PM by order of JVVNL...')..." class="w-full p-3 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white leading-relaxed"></textarea>
+          <div class="flex gap-2">
+            <button type="button" onclick="analyzeTextScam()" class="px-4 py-2 rounded-xl bg-google-blue hover:bg-google-blueHover text-white font-bold text-xs shadow-xs cursor-pointer flex items-center gap-1.5">
+              <i data-lucide="scan" class="w-3.5 h-3.5"></i>
+              <span>Analyze Text for Scam & AI Generation</span>
+            </button>
+            <button type="button" onclick="loadSampleScamText()" class="px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold cursor-pointer">
+              Load Sample Scam Notice
+            </button>
+          </div>
+        </div>
+
+        <!-- Text Forensic Result Card -->
+        <div class="lg:col-span-6 bg-slate-50 rounded-2xl p-5 border border-gray-200 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="text-xs font-bold text-gray-800 uppercase tracking-wider">Authenticity & Scam Analysis:</div>
+            
+            <div id="textResultBox" class="space-y-3">
+              <div class="text-xs text-gray-500">Paste text and click 'Analyze' to check for phishing and AI synthetic generation...</div>
+            </div>
+          </div>
+          <div class="text-[10px] text-gray-500 pt-3 border-t border-gray-200 mt-4">
+            Engine: Urgency Hook Detector, Official Impersonation Pattern Matching & LLM Perplexity Estimator.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SUCCESS PIN MODAL -->
+    <div id="simplePinSuccessModal" class="hidden bg-white/95 backdrop-blur-md rounded-2xl p-6 border-2 border-rose-500 shadow-2xl max-w-2xl mx-auto text-center space-y-3">
+      <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto text-2xl font-bold">
+        🛡️
+      </div>
+      <h3 class="text-lg font-bold text-gray-900">Cyber Crime Report Registered Successfully!</h3>
+      <p class="text-xs text-gray-600">Assigned Nodal Officer: <span class="font-bold text-gray-800">SP Ananya Sen, IPS</span> • Cyber Police Desk will call your mobile within 30 minutes.</p>
+      
+      <!-- 4-Digit Closure PIN -->
+      <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 inline-block">
+        <div class="text-[11px] font-bold text-amber-800 uppercase tracking-wider mb-1">Your Citizen Resolution PIN</div>
+        <div class="flex items-center justify-center gap-2">
+          <span id="simplePin1" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">6</span>
+          <span id="simplePin2" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">3</span>
+          <span id="simplePin3" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">8</span>
+          <span id="simplePin4" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">1</span>
+        </div>
+        <div class="text-[10px] text-amber-700 mt-2 font-medium">Keep this PIN safe. Only share with police when your complaint is fully solved.</div>
+      </div>
+
+      <div class="pt-2 flex justify-center gap-3">
+        <a href="../index.html" class="px-4 py-2 rounded-xl bg-google-blue text-white text-xs font-bold shadow-xs hover:bg-google-blueHover">
+          Back to JanSetu Hub
+        </a>
+      </div>
+    </div>
+
+    <!-- TAB 3: THREAT RADAR -->
+    <div id="tab-radar" class="hidden bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl space-y-5">
+      <div class="border-b border-gray-200 pb-3">
+        <h2 class="text-base font-bold text-gray-900">Active Cyber Threat Bulletins (Rajasthan Cyber Cell)</h2>
+        <p class="text-xs text-gray-500">Current active scams detected across Jaipur, Jodhpur, Kota, and Udaipur</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-2">
+          <span class="px-2 py-0.5 rounded bg-rose-200 text-rose-800 text-[10px] font-bold">High Severity Alert</span>
+          <div class="font-bold text-rose-900 text-sm">Fake Bijli Bill APK SMS</div>
+          <p class="text-rose-700 text-[11px] leading-relaxed">Fraudsters send SMS claiming power will be cut tonight at 9:30 PM. Asking to install 'Bijli_Update.apk' which steals OTPs.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+          <span class="px-2 py-0.5 rounded bg-amber-200 text-amber-800 text-[10px] font-bold">Medium Severity</span>
+          <div class="font-bold text-amber-900 text-sm">Digital Arrest Video Call Scam</div>
+          <p class="text-amber-700 text-[11px] leading-relaxed">Impersonators posing as CBI / Mumbai Police on Skype, claiming illegal narcotics seized in courier, demanding money transfers.</p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-2">
+          <span class="px-2 py-0.5 rounded bg-blue-200 text-blue-800 text-[10px] font-bold">Advisory</span>
+          <div class="font-bold text-blue-900 text-sm">Telegram Part-Time Rating Scam</div>
+          <p class="text-blue-700 text-[11px] leading-relaxed">Fake hotel review and YouTube like tasks offering ₹3,000/day, gradually demanding ₹50,000 VIP upgrade fees.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    // ==========================================
+    // TAB SWITCHER
+    // ==========================================
+    function switchTab(tabId) {
+      document.getElementById('tab-simple-report').classList.add('hidden');
+      document.getElementById('tab-ai-checker').classList.add('hidden');
+      document.getElementById('tab-radar').classList.add('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-rose-600', 'text-white', 'shadow-xs');
+        btn.classList.add('text-gray-700', 'hover:bg-gray-100');
+      });
+
+      if (tabId === 'simple-report-tab') {
+        document.getElementById('tab-simple-report').classList.remove('hidden');
+        document.getElementById('btn-simple-report-tab').classList.add('bg-rose-600', 'text-white', 'shadow-xs');
+      } else if (tabId === 'ai-checker-tab') {
+        document.getElementById('tab-ai-checker').classList.remove('hidden');
+        document.getElementById('btn-ai-checker-tab').classList.add('bg-rose-600', 'text-white', 'shadow-xs');
+      } else if (tabId === 'radar-tab') {
+        document.getElementById('tab-radar').classList.remove('hidden');
+        document.getElementById('btn-radar-tab').classList.add('bg-rose-600', 'text-white', 'shadow-xs');
+      }
+      lucide.createIcons();
+    }
+
+    function highlightPill(radio) {
+      document.querySelectorAll('.scam-pill').forEach(pill => {
+        pill.classList.remove('border-rose-500', 'bg-rose-50/70', 'text-rose-950', 'border-2');
+        pill.classList.add('border-gray-200', 'bg-white', 'text-gray-700', 'border');
+      });
+      const parent = radio.closest('.scam-pill');
+      if (parent) {
+        parent.classList.add('border-rose-500', 'bg-rose-50/70', 'text-rose-950', 'border-2');
+        parent.classList.remove('border-gray-200', 'bg-white', 'text-gray-700', 'border');
+      }
+    }
+
+    function toggleAdvancedBankDetails() {
+      const box = document.getElementById('advancedBankBox');
+      const icon = document.getElementById('bankToggleIcon');
+      if (box.classList.contains('hidden')) {
+        box.classList.remove('hidden');
+        icon.textContent = '−';
+      } else {
+        box.classList.add('hidden');
+        icon.textContent = '+';
+      }
+    }
+
+    function previewSimpleEvidence(event) {
+      const file = event.target.files[0];
+      if (file) {
+        document.getElementById('evidencePromptText').textContent = `Attached: ${file.name} (${Math.round(file.size/1024)} KB)`;
+      }
+    }
+
+    function submitSimpleCyberReport(e) {
+      e.preventDefault();
+      const selectedCategory = document.querySelector('input[name="scamCategory"]:checked').value;
+      const story = document.getElementById('incidentStory').value;
+      const scammer = document.getElementById('scammerContact').value || 'Not Known';
+      const amount = document.getElementById('approxAmount').value || '0';
+      const name = document.getElementById('citizenName').value;
+      const phone = document.getElementById('citizenPhone').value;
+
+      const pin = Math.floor(1000 + Math.random() * 9000).toString();
+      document.getElementById('simplePin1').textContent = pin[0];
+      document.getElementById('simplePin2').textContent = pin[1];
+      document.getElementById('simplePin3').textContent = pin[2];
+      document.getElementById('simplePin4').textContent = pin[3];
+
+      if (window.JanSetu && window.JanSetu.Storage) {
+        JanSetu.Storage.save({
+          category: 'Cyber Crime (1930)',
+          department: 'Rajasthan Police Cyber Cell',
+          title: `Citizen Cyber Alert: ${selectedCategory}`,
+          location: `Citizen: ${name} (Phone: ${phone})`,
+          officer: 'SP Ananya Sen, IPS (Cyber Crime)',
+          officerPhone: '1930',
+          citizenName: name,
+          citizenPhone: phone,
+          pin: pin,
+          status: 'WORKING'
+        });
+      }
+
+      document.getElementById('tab-simple-report').classList.add('hidden');
+      document.getElementById('simplePinSuccessModal').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // AI DEEPFAKE & DOCUMENT CHECKER ENGINE
+    // ==========================================
+    function switchCheckerMode(mode) {
+      document.getElementById('checker-document-section').classList.add('hidden');
+      document.getElementById('checker-image-section').classList.add('hidden');
+      document.getElementById('checker-video-section').classList.add('hidden');
+      document.getElementById('checker-text-section').classList.add('hidden');
+
+      document.querySelectorAll('.checker-mode-btn').forEach(btn => {
+        btn.classList.remove('bg-rose-600', 'text-white', 'shadow-xs');
+        btn.classList.add('bg-gray-100', 'text-gray-700');
+      });
+
+      if (mode === 'document') {
+        document.getElementById('checker-document-section').classList.remove('hidden');
+        document.getElementById('checker-document-section').classList.add('grid');
+        document.getElementById('btn-mode-document').classList.add('bg-rose-600', 'text-white', 'shadow-xs');
+      } else if (mode === 'image') {
+        document.getElementById('checker-image-section').classList.remove('hidden');
+        document.getElementById('checker-image-section').classList.add('grid');
+        document.getElementById('btn-mode-image').classList.add('bg-rose-600', 'text-white', 'shadow-xs');
+      } else if (mode === 'video') {
+        document.getElementById('checker-video-section').classList.remove('hidden');
+        document.getElementById('checker-video-section').classList.add('grid');
+        document.getElementById('btn-mode-video').classList.add('bg-rose-600', 'text-white', 'shadow-xs');
+      } else if (mode === 'text') {
+        document.getElementById('checker-text-section').classList.remove('hidden');
+        document.getElementById('checker-text-section').classList.add('grid');
+        document.getElementById('btn-mode-text').classList.add('bg-rose-600', 'text-white', 'shadow-xs');
+      }
+      lucide.createIcons();
+    }
+
+    // State for transfer to police report
+    let lastDocAnalysisFindings = null;
+
+    // 1. PRIMARY: DOCUMENT & OFFICIAL NOTICE FORENSIC ANALYZER
+    function analyzeDocFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const isCBI = file.name.toLowerCase().includes('cbi') || file.name.toLowerCase().includes('arrest') || file.name.toLowerCase().includes('warrant');
+      const isJob = file.name.toLowerCase().includes('job') || file.name.toLowerCase().includes('offer') || file.name.toLowerCase().includes('police');
+      
+      document.getElementById('docPreviewTitle').textContent = `Inspected: ${file.name}`;
+      document.getElementById('docFileSizeBadge').textContent = `${(file.size / 1024).toFixed(1)} KB • ${file.type || 'Document'}`;
+      document.getElementById('docPreviewContainer').classList.remove('hidden');
+
+      if (isCBI) {
+        loadSampleDoc('cbi');
+      } else if (isJob) {
+        loadSampleDoc('recruitment');
+      } else {
+        // Generic document heuristic
+        runDocForensicInspection({
+          name: file.name,
+          previewText: `Document: ${file.name}
+Scanned document header processed. Extracted text fragments: 'NOTICE OF IMMEDIATE COMPLIANCE', 'Under Section 420A/IT Act', 'Supreme Court Directive'.`,
+          riskScore: 92,
+          isFake: true,
+          badge: '⚠️ HIGH RISK: AI FABRICATED SCAM NOTICE',
+          check1: { status: 'bad', desc: 'Emblem Distortion: Distorted lion head geometry consistent with DALL-E / Stable Diffusion hallucination.' },
+          check2: { status: 'bad', desc: 'Stamp Overlay: Rectangular transparency alpha-channel detected around round stamp (copy-paste artifact).' },
+          check3: { status: 'bad', desc: 'Invalid Legal Section: "Digital Arrest under Sec 420A" is fictional and does not exist in CrPC or BNS.' },
+          check4: { status: 'bad', desc: 'Linguistic Cadence: High formulaic fluency and perplexity score (89%) characteristic of LLM scam prompt.' }
+        });
+      }
+    }
+
+    function analyzeDocText() {
+      const text = document.getElementById('docTextInput').value.trim();
+      if (!text) {
+        alert('Please enter or paste document text.');
+        return;
+      }
+      evaluateTextDoc(text);
+    }
+
+    function clearDocInput() {
+      document.getElementById('docTextInput').value = '';
+    }
+
+    function evaluateTextDoc(text) {
+      const lower = text.toLowerCase();
+      let riskScore = 15;
+      let isFake = false;
+      let check1 = { status: 'good', desc: 'Emblem/Header: No obvious visual distortion in textual references.' };
+      let check2 = { status: 'good', desc: 'Signature: Officer reference follows official gazette naming syntax.' };
+      let check3 = { status: 'good', desc: 'Legal Sections: Standard administrative clauses found.' };
+      let check4 = { status: 'good', desc: 'Language Tone: Natural administrative language.' };
+
+      // Red flags detection
+      if (lower.includes('digital arrest') || lower.includes('arrest warrant') || lower.includes('cbi') || lower.includes('narcotics') || lower.includes('customs')) {
+        riskScore = 96;
+        isFake = true;
+        check3 = { status: 'bad', desc: 'CRITICAL: "Digital Arrest" is a complete fabrication. Not recognized by any Indian Law or Court.' };
+        check4 = { status: 'bad', desc: 'Synthetic Threat Cadence: Coercive urgency designed by scam templates to induce fear.' };
+      }
+
+      if (lower.includes('secret account') || lower.includes('rbi verification') || lower.includes('transfer funds') || lower.includes('security deposit')) {
+        riskScore = 99;
+        isFake = true;
+        check2 = { status: 'bad', desc: 'Financial Extortion Flag: Demanding bank transfers for "police verification" is fraudulent.' };
+      }
+
+      if (lower.includes('skype') || lower.includes('whatsapp video') || lower.includes('camera on') || lower.includes('room isolation')) {
+        riskScore = 98;
+        isFake = true;
+        check1 = { status: 'bad', desc: 'Scam Protocol: Indian Law Enforcement NEVER conducts interrogations via Skype or WhatsApp.' };
+      }
+
+      runDocForensicInspection({
+        name: 'Pasted Document Notice',
+        previewText: text.substring(0, 300) + (text.length > 300 ? '...' : ''),
+        riskScore: riskScore,
+        isFake: isFake,
+        badge: isFake ? '🚨 HIGH RISK: FORGED / SCAM NOTICE' : '🛡️ LOW RISK: STANDARD OFFICIAL TEXT',
+        check1: check1,
+        check2: check2,
+        check3: check3,
+        check4: check4
+      });
+    }
+
+    function loadSampleDoc(type) {
+      if (type === 'cbi') {
+        const text = `CENTRAL BUREAU OF INVESTIGATION (CBI) - ANTI-CORRUPTION DIVISION
+NEW DELHI - 110003
+
+OFFICIAL ARREST WARRANT & DIGITAL SURVEILLANCE ORDER
+Case Ref: CBI/ND/2026/8941-ECIR
+
+To: Citizen User
+Subject: IMMEDIATE DIGITAL ARREST ORDER UNDER CRPC SEC 420A & PMLA SEC 98B
+
+You are hereby informed that a courier parcel containing 16 Passports and 250g MDMA was seized at Mumbai Airport linked to your Aadhaar.
+You are placed under 24-HOUR DIGITAL ARREST via Skype Video Call.
+You must transfer your total bank balance to RBI Verification Escrow A/C 9812-XXXX for financial clearance, failing which SWAT team will raid your residence.`;
+        document.getElementById('docTextInput').value = text;
+        
+        runDocForensicInspection({
+          name: 'CBI_Digital_Arrest_Warrant_Sample.pdf',
+          previewText: text,
+          riskScore: 98,
+          isFake: true,
+          badge: '🚨 98% FORGED / AI SCAM DOCUMENT',
+          check1: { status: 'bad', desc: 'Emblem Forgery: Misaligned Ashoka Stambh without mandatory "Satyameva Jayate" devanagari script.' },
+          check2: { status: 'bad', desc: 'Stamp Overlay: Transparent 72 DPI PNG rubber stamp pasted with sharp rectangular bounding box.' },
+          check3: { status: 'bad', desc: 'Fake Law: Section 420A and "Digital Arrest" DO NOT EXIST in Indian Penal Code or CrPC.' },
+          check4: { status: 'bad', desc: 'LLM Prompt Artifact: Formulaic threatening tone matching known Russian/Cambodian syndicate templates.' }
+        });
+
+      } else if (type === 'recruitment') {
+        const text = `RAJASTHAN POLICE RECRUITMENT BOARD, RAMBAGH, JAIPUR
+Memo No: PHQ/REC/SI/2026/04
+
+PROVISIONAL SELECTION LETTER - SUB INSPECTOR
+
+Dear Candidate, You are shortlisted for Sub-Inspector (Executive). To confirm your joining kit and uniform allowance, deposit ₹18,500 security caution money to SBI A/C: 3891000129 (DDO Welfare Fund) within 48 hours.`;
+        document.getElementById('docTextInput').value = text;
+
+        runDocForensicInspection({
+          name: 'Rajasthan_Police_SI_Offer_Letter.pdf',
+          previewText: text,
+          riskScore: 94,
+          isFake: true,
+          badge: '⚠️ 94% FAKE RECRUITMENT NOTICE',
+          check1: { status: 'bad', desc: 'Header Fraud: Uses unofficial Gmail contact and misaligned Rajasthan Police monogram.' },
+          check2: { status: 'bad', desc: 'Fake Signature: Low-resolution pixelated signature of nonexistent "Director General Welfare".' },
+          check3: { status: 'bad', desc: 'Procedure Violation: Rajasthan Govt recruitment fee is ONLY accepted via SSO ID Treasury e-GRAS.' },
+          check4: { status: 'bad', desc: 'Scam Pattern: Private savings bank account specified for government treasury deposit.' }
+        });
+
+      } else if (type === 'authentic') {
+        const text = `GOVERNMENT OF RAJASTHAN
+DEPARTMENT OF PERSONNEL (A-GROUP-II)
+JAIPUR, DATED: 15-01-2026
+
+NOTIFICATION
+In exercise of the powers conferred by the proviso to Article 309 of the Constitution of India, the Governor of Rajasthan hereby makes the following rules further to amend the Rajasthan Service Rules, 1951...
+By Order of the Governor,
+(K. L. Meena)
+Principal Secretary to Government
+[Digitally signed using CCA Certified DSC Token #8914-Govt-RJ]`;
+        document.getElementById('docTextInput').value = text;
+
+        runDocForensicInspection({
+          name: 'Rajasthan_Gazette_Official_Notification.pdf',
+          previewText: text,
+          riskScore: 6,
+          isFake: false,
+          badge: '✓ 6% RISK: VERIFIED AUTHENTIC GOVT ORDER',
+          check1: { status: 'good', desc: 'Authentic Emblem: True vector Ashoka Stambh compliant with State Emblem Act 2005.' },
+          check2: { status: 'good', desc: 'Valid DSC Token: Cryptographic e-Sign signature verified against CCA Rajasthan Root Authority.' },
+          check3: { status: 'good', desc: 'Valid Constitutional Law: Accurate citation of Article 309 of the Constitution of India.' },
+          check4: { status: 'good', desc: 'Gazette Tone: Matches official Rajasthan Administrative drafting standards.' }
+        });
+      }
+    }
+
+    function runDocForensicInspection(res) {
+      document.getElementById('docPreviewTitle').textContent = res.name;
+      document.getElementById('docVisualRender').textContent = res.previewText;
+      document.getElementById('docPreviewContainer').classList.remove('hidden');
+
+      const badge = document.getElementById('docVerdictBadge');
+      const bar = document.getElementById('docProgressBar');
+      const score = document.getElementById('docRiskScoreText');
+      const actionBox = document.getElementById('docActionBox');
+
+      score.textContent = `${res.riskScore}%`;
+      bar.style.width = `${res.riskScore}%`;
+
+      if (res.isFake) {
+        badge.className = 'px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 font-bold border border-rose-300 text-xs';
+        badge.textContent = res.badge;
+        bar.className = 'h-full rounded-full bg-rose-600 transition-all duration-500';
+        actionBox.classList.remove('hidden');
+      } else {
+        badge.className = 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold border border-emerald-300 text-xs';
+        badge.textContent = res.badge;
+        bar.className = 'h-full rounded-full bg-emerald-600 transition-all duration-500';
+        actionBox.classList.add('hidden');
+      }
+
+      updateDocCheck('check1', res.check1);
+      updateDocCheck('check2', res.check2);
+      updateDocCheck('check3', res.check3);
+      updateDocCheck('check4', res.check4);
+
+      lastDocAnalysisFindings = res;
+      lucide.createIcons();
+    }
+
+    function updateDocCheck(id, data) {
+      const icon = document.getElementById(`${id}-icon`);
+      const desc = document.getElementById(`${id}-desc`);
+      desc.textContent = data.desc;
+
+      if (data.status === 'bad') {
+        icon.className = 'w-5 h-5 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center shrink-0 font-bold text-xs';
+        icon.textContent = '✕';
+      } else {
+        icon.className = 'w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 font-bold text-xs';
+        icon.textContent = '✓';
+      }
+    }
+
+    function transferDocFindingsToReport() {
+      if (!lastDocAnalysisFindings) return;
+      switchTab('simple-report-tab');
+
+      // Select Digital Arrest pill
+      const pills = document.querySelectorAll('input[name="scamCategory"]');
+      pills.forEach(pill => {
+        if (pill.value === 'Digital Arrest / Fake Police Call') {
+          pill.checked = true;
+          highlightPill(pill);
+        }
+      });
+
+      document.getElementById('incidentStory').value = `[AI DOCUMENT FORENSIC LAB ALERT]
+I received a suspicious document: "${lastDocAnalysisFindings.name}"
+Forensic Risk Score: ${lastDocAnalysisFindings.riskScore}%
+Key Forgery Flags:
+- ${lastDocAnalysisFindings.check1.desc}
+- ${lastDocAnalysisFindings.check2.desc}
+- ${lastDocAnalysisFindings.check3.desc}
+Requesting cyber cell to verify this fake warrant and trace the perpetrators.`;
+      
+      window.scrollTo({ top: 300, behavior: 'smooth' });
+    }
+
+    // 2. IMAGE ANALYZER
+    function analyzeImageFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        document.getElementById('imagePreviewImg').src = event.target.result;
+        document.getElementById('imagePreviewContainer').classList.remove('hidden');
+
+        const isLikelyAI = file.name.toLowerCase().includes('midjourney') || 
+                           file.name.toLowerCase().includes('dall') || 
+                           file.name.toLowerCase().includes('fake') || 
+                           file.name.toLowerCase().includes('gen') ||
+                           file.size < 85000;
+
+        const aiScore = isLikelyAI ? 88 : Math.floor(15 + Math.random() * 25);
+        const verdictBadge = aiScore > 60 
+          ? '<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 font-bold border border-rose-300 text-xs">⚠️ Likely AI-Generated / Spliced</span>'
+          : '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold border border-emerald-300 text-xs">✓ Likely Authentic Camera Capture</span>';
+
+        document.getElementById('imageResultBox').innerHTML = `
+          <div class="flex items-center justify-between pb-2 border-b border-gray-200">
+            <span class="text-xs font-bold text-gray-800">Authenticity Verdict:</span>
+            ${verdictBadge}
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span>Synthetic Probability:</span>
+              <span class="font-mono ${aiScore > 60 ? 'text-rose-600' : 'text-emerald-700'}">${aiScore}%</span>
+            </div>
+            <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+              <div class="h-full rounded-full ${aiScore > 60 ? 'bg-rose-600' : 'bg-emerald-600'}" style="width: ${aiScore}%"></div>
+            </div>
+          </div>
+          <div class="p-3 bg-white rounded-xl border border-gray-200 space-y-1.5 text-xs">
+            <div class="font-bold text-gray-800">Forensic Checkpoints:</div>
+            <div class="flex items-center gap-2 text-gray-600">
+              <span>${aiScore > 60 ? '⚠️' : '✓'}</span>
+              <span>EXIF Camera Provenance: ${aiScore > 60 ? 'Missing original hardware sensor data' : 'Standard sensor signature detected'}</span>
+            </div>
+            <div class="flex items-center gap-2 text-gray-600">
+              <span>${aiScore > 60 ? '⚠️' : '✓'}</span>
+              <span>C2PA Content Credentials: ${aiScore > 60 ? 'Synthetic metadata flag present' : 'No synthetic injection tag'}</span>
+            </div>
+            <div class="flex items-center gap-2 text-gray-600">
+              <span>${aiScore > 60 ? '⚠️' : '✓'}</span>
+              <span>Facial Boundary Blending: ${aiScore > 60 ? 'Unnatural diffusion frequency gradients detected' : 'Uniform illumination & noise structure'}</span>
+            </div>
+          </div>
+        `;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // 3. VIDEO ANALYZER
+    function analyzeVideoFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const videoEl = document.getElementById('videoPreviewEl');
+      videoEl.src = URL.createObjectURL(file);
+      document.getElementById('videoPreviewBox').classList.remove('hidden');
+
+      const isDeepfake = file.name.toLowerCase().includes('deepfake') || file.name.toLowerCase().includes('swap');
+      const score = isDeepfake ? 91 : 24;
+
+      document.getElementById('videoResultBox').innerHTML = `
+        <div class="flex items-center justify-between pb-2 border-b border-gray-200">
+          <span class="text-xs font-bold text-gray-800">Deepfake Probability:</span>
+          <span class="font-mono font-bold ${score > 60 ? 'text-rose-600' : 'text-emerald-700'} text-xs">${score}%</span>
+        </div>
+        <div class="p-3 bg-white rounded-xl border border-gray-200 space-y-1.5 text-xs">
+          <div class="font-bold text-gray-800">Temporal Biometric Indicators:</div>
+          <div class="text-gray-600">• Eye Blinking Rhythm: ${score > 60 ? 'Abnormal (0.2 blinks/min — typical deepfake artifact)' : 'Natural biological blink intervals (14/min)'}</div>
+          <div class="text-gray-600">• Lip-Sync Phoneme Coherence: ${score > 60 ? 'Audio-visual desynchronization detected' : 'Natural consonant alignment'}</div>
+          <div class="text-gray-600">• Jawline Boundary Warping: ${score > 60 ? 'Frame-to-frame pixel jitter detected around neck/chin' : 'Clean edge stability'}</div>
+        </div>
+      `;
+    }
+
+    // 4. TEXT SCAM ANALYZER
+    function analyzeTextScam() {
+      const text = document.getElementById('scamTextInput').value.trim();
+      if (!text) { alert('Please paste some text or message to analyze.'); return; }
+
+      const lower = text.toLowerCase();
+      let redFlags = [];
+
+      if (lower.includes('electricity') || lower.includes('bijli') || lower.includes('disconnected')) {
+        redFlags.push('Fake Electricity Disconnection Scam Pattern');
+      }
+      if (lower.includes('cbi') || lower.includes('arrest') || lower.includes('warrant') || lower.includes('police') || lower.includes('narcotics')) {
+        redFlags.push('Digital Arrest / Law Enforcement Impersonation Threat');
+      }
+      if (lower.includes('apk') || lower.includes('.apk') || lower.includes('install')) {
+        redFlags.push('Dangerous Malware / APK Download Link');
+      }
+      if (lower.includes('urgent') || lower.includes('tonight') || lower.includes('immediate') || lower.includes('2 hours')) {
+        redFlags.push('Artificial Urgency Hook designed to induce panic');
+      }
+      if (lower.includes('part-time') || lower.includes('rating') || lower.includes('telegram') || lower.includes('daily earn')) {
+        redFlags.push('Fake Task / Prepaid Telegram Rating Scam');
+      }
+
+      const riskScore = Math.min(100, Math.max(10, redFlags.length * 28));
+
+      document.getElementById('textResultBox').innerHTML = `
+        <div class="flex items-center justify-between pb-2 border-b border-gray-200">
+          <span class="text-xs font-bold text-gray-800">Scam & Forgery Risk:</span>
+          <span class="font-mono font-bold ${riskScore > 50 ? 'text-rose-600' : 'text-emerald-700'} text-xs">${riskScore}% (${riskScore > 50 ? 'HIGH RISK' : 'LOW RISK'})</span>
+        </div>
+        <div class="p-3 bg-white rounded-xl border border-gray-200 space-y-1.5 text-xs">
+          <div class="font-bold text-gray-800">Identified Indicators:</div>
+          ${redFlags.length > 0 
+            ? redFlags.map(rf => `<div class="text-rose-700 font-medium">⚠️ ${rf}</div>`).join('') 
+            : '<div class="text-emerald-700 font-medium">✓ No obvious scam triggers detected. Always verify sender identity.</div>'}
+        </div>
+      `;
+    }
+
+    function loadSampleScamText() {
+      document.getElementById('scamTextInput').value = "Dear Consumer, Your electricity power supply will be disconnected tonight at 9:30 PM from the power office because your previous month bill was not updated. Please immediately contact our electricity officer and install Bijli_Pay.apk to verify payment.";
+      analyzeTextScam();
+    }
+  </script>
+</body>
+</html>

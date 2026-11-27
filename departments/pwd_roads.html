@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rajasthan PWD Roads & Highways — JanSetu | Pothole Geolocation & SLA Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Leaflet.js OpenStreetMap Interactive Engine -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Google Sans"', 'Roboto', '"Noto Sans Devanagari"', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'Courier New', 'monospace']
+          },
+          colors: {
+            google: {
+              blue: '#1A73E8',
+              blueHover: '#1557B0',
+              blueLight: '#E8F0FE',
+              red: '#EA4335',
+              yellow: '#FBBC04',
+              green: '#34A853',
+              greenLight: '#E6F4EA',
+              grey: '#5F6368',
+              surface: '#F8F9FA'
+            }
+          },
+          boxShadow: {
+            'm3-1': '0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15)',
+            'm3-2': '0 1px 2px 0 rgba(60,64,67,0.3), 0 2px 6px 2px rgba(60,64,67,0.15)',
+            'm3-3': '0 4px 8px 3px rgba(60,64,67,0.15), 0 1px 3px 0 rgba(60,64,67,0.3)'
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    :root {
+      --font-scale: 0.95rem;
+    }
+    html, body {
+      font-size: var(--font-scale);
+      font-family: "Google Sans", "Roboto", "Noto Sans Devanagari", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    .dept-bg-roads {
+      background-color: #0c1527;
+      background-image: 
+        linear-gradient(135deg, rgba(11, 37, 69, 0.85) 0%, rgba(15, 30, 60, 0.78) 50%, rgba(10, 18, 35, 0.88) 100%),
+        url('../assets/roads_bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    #potholeMap {
+      z-index: 10;
+      border-radius: 0.75rem;
+    }
+    
+    /* GIGW 3.0 High Contrast Accessibility Mode */
+    body.high-contrast-mode {
+      background: #000000 !important;
+      color: #FFFF00 !important;
+    }
+    body.high-contrast-mode * {
+      border-color: #FFFF00 !important;
+    }
+    body.high-contrast-mode .bg-white,
+    body.high-contrast-mode [class*="bg-white"],
+    body.high-contrast-mode [class*="bg-gray"] {
+      background-color: #0d0d0d !important;
+      color: #FFFF00 !important;
+    }
+  </style>
+  <script src="../assets/jansetu_core.js"></script>
+</head>
+<body class="min-h-full flex flex-col dept-bg-roads text-gray-900">
+  <!-- GIGW 3.0 Skip Link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-1.5 focus:bg-amber-400 focus:text-black focus:font-bold focus:rounded-lg focus:shadow-lg focus:outline-none">
+    Skip to main content / मुख्य सामग्री पर जाएं
+  </a>
+
+  <!-- TOP APP BAR CONTAINER WITH ARCHITECTURAL INDIAN TRICOLOR TRIM -->
+  <div class="relative shrink-0 w-full z-40">
+    <!-- 3.5px Flush Architectural Tricolor Trim -->
+    <div class="w-full h-[3.5px] flex shadow-xs relative z-50 overflow-hidden">
+      <div class="flex-1 bg-[#FF9933]"></div>
+      <div class="flex-1 bg-[#FFFFFF] relative flex items-center justify-center">
+        <div class="w-3 h-[1px] bg-[#000080]/60"></div>
+      </div>
+      <div class="flex-1 bg-[#138808]"></div>
+    </div>
+
+    <!-- MAIN HEADER NAVBAR -->
+    <header class="h-12 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-xs relative z-40">
+      <div class="h-full max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+        
+        <!-- Brand & Return Link -->
+        <div class="flex items-center gap-3">
+          <a href="../index.html" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 hover:text-google-blue transition-colors group" title="Return to JanSetu Central Operations Hub">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform text-google-blue"></i>
+            <span>JanSetu Hub</span>
+          </a>
+          
+          <div class="h-4 w-px bg-gray-300"></div>
+
+          <!-- Ashoka Chakra Shield Emblem -->
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg shadow-xs flex items-center justify-center overflow-hidden shrink-0 bg-white border border-gray-200">
+              <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#1A73E8" />
+                    <stop offset="100%" stop-color="#0D47A1" />
+                  </linearGradient>
+                </defs>
+                <path d="M50 6 L86 20 C86 54 50 90 50 93 C50 90 14 54 14 20 Z" fill="url(#shieldGrad)" stroke="#FFFFFF" stroke-width="2" />
+                <circle cx="50" cy="46" r="21" fill="#FFFFFF" stroke="#000080" stroke-width="2"/>
+                <circle cx="50" cy="46" r="3.2" fill="#000080"/>
+                <g stroke="#000080" stroke-width="1.1" stroke-linecap="round">
+                  <line x1="50" y1="26" x2="50" y2="66"/>
+                  <line x1="30" y1="46" x2="70" y2="46"/>
+                  <line x1="36" y1="32" x2="64" y2="60"/>
+                  <line x1="36" y1="60" x2="64" y2="32"/>
+                  <line x1="42" y1="27" x2="58" y2="65"/>
+                  <line x1="42" y1="65" x2="58" y2="27"/>
+                  <line x1="27" y1="42" x2="65" y2="58"/>
+                  <line x1="27" y1="58" x2="65" y2="42"/>
+                  <line x1="32" y1="36" x2="60" y2="64"/>
+                  <line x1="32" y1="64" x2="60" y2="36"/>
+                  <line x1="46" y1="26" x2="54" y2="66"/>
+                  <line x1="46" y1="66" x2="54" y2="26"/>
+                </g>
+                <circle cx="50" cy="46" r="19.5" fill="none" stroke="#000080" stroke-width="0.7"/>
+                <path d="M24 66 Q 50 82 76 66" fill="none" stroke="#FFD700" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5 leading-none">
+                <span class="text-sm font-bold tracking-tight text-gray-900">Rajasthan PWD Roads</span>
+                <span class="text-[9px] px-1.5 py-0.2 rounded-full bg-amber-50 text-amber-800 font-semibold border border-amber-200">48h SLA</span>
+              </div>
+              <div class="text-[9px] text-gray-500 font-medium leading-none mt-0.5">Public Works Department • Highway & Pothole Geolocation</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls: A11y, Lang, Live Sync & Contact -->
+        <div class="flex items-center gap-2.5">
+          <!-- GIGW 3.0 Accessibility -->
+          <div class="hidden sm:flex items-center gap-1 bg-gray-100 rounded-full px-2 py-0.5 border border-gray-200 text-[10px] font-bold text-gray-700">
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.changeFont(-0.05)" class="hover:text-google-blue px-1 cursor-pointer" title="Decrease Font">A-</button>
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.changeFont(0)" class="hover:text-google-blue px-1 border-x border-gray-300 cursor-pointer" title="Reset Font">A</button>
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.changeFont(0.05)" class="hover:text-google-blue px-1 cursor-pointer" title="Increase Font">A+</button>
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.toggleHighContrast()" class="ml-0.5 pl-1 border-l border-gray-300 text-gray-600 hover:text-amber-600 cursor-pointer" title="High Contrast">
+              <i data-lucide="eye" class="w-3 h-3 inline"></i>
+            </button>
+          </div>
+
+          <!-- Live Sync Status -->
+          <div id="jansetu-online-status" class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Live Sync</span>
+          </div>
+
+          <!-- Helpline -->
+          <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 text-xs font-bold font-mono">
+            <i data-lucide="phone-call" class="w-3 h-3 text-google-blue"></i>
+            <span>1800-180-6127</span>
+          </div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- HERO SUB-HEADER: DEPARTMENT COMMAND & NODAL OFFICER -->
+  <div class="bg-gradient-to-r from-slate-900/90 via-blue-950/85 to-slate-900/90 border-b border-white/10 text-white py-3.5 px-4 backdrop-blur-md relative z-20">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300 text-xl font-bold shadow-xs">
+          🛣️
+        </div>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+            Potholes, Road Defects & Expressways
+            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-medium">Guaranteed 48h Patch Repair</span>
+          </h1>
+          <p class="text-xs text-slate-300 mt-0.5">Direct field dispatch to PWD Assistant Engineer (AEn) • OpenStreetMap Pin Dropping & Media Verification</p>
+        </div>
+      </div>
+
+      <!-- Nodal Officer Card -->
+      <div class="flex items-center gap-3 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15 text-xs text-white">
+        <div class="w-8 h-8 rounded-full bg-blue-600/50 flex items-center justify-center font-bold text-white border border-blue-400">
+          VR
+        </div>
+        <div>
+          <div class="text-[10px] text-slate-300">Superintending Engineer (SE) Nodal</div>
+          <div class="font-bold text-white leading-tight">Er. Vikramaditya Rathore</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE CONTAINER -->
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6 relative z-10">
+    
+    <!-- NAVIGATION TABS -->
+    <div class="flex flex-wrap items-center gap-2 bg-white/90 backdrop-blur-md p-1.5 rounded-2xl border border-white/30 shadow-sm">
+      <button onclick="switchTab('report-tab')" id="btn-report-tab" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-google-blue text-white shadow-xs flex items-center gap-1.5">
+        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+        <span>1. Pin on Map & Report</span>
+      </button>
+      <button onclick="switchTab('tracker-tab')" id="btn-tracker-tab" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-gray-100 flex items-center gap-1.5">
+        <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+        <span>2. 48h SLA Tracking</span>
+      </button>
+      <button onclick="switchTab('dlp-tab')" id="btn-dlp-tab" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-gray-100 flex items-center gap-1.5">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+        <span>3. Road Warranty (DLP) Registry</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: INTERACTIVE MAP & REPORTING WORKSPACE -->
+    <div id="tab-report" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- LEFT COLUMN: INTERACTIVE OPENSTREETMAP (LEAFLET.JS) -->
+      <div class="lg:col-span-7 bg-white/95 backdrop-blur-md rounded-2xl p-5 border border-white/40 shadow-xl flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-gray-900 flex items-center gap-2">
+              <i data-lucide="navigation" class="w-4 h-4 text-google-blue"></i>
+              Interactive OpenStreetMap Geolocation
+            </h2>
+            <p class="text-[11px] text-gray-500">Click anywhere on the map or click 'Locate Me' to drop the inspection pin</p>
+          </div>
+          <button type="button" onclick="locateMeOnMap()" class="px-3 py-1.5 rounded-lg bg-google-blue text-white text-xs font-bold hover:bg-google-blueHover shadow-xs transition-all flex items-center gap-1 cursor-pointer">
+            <i data-lucide="crosshair" class="w-3.5 h-3.5"></i>
+            <span>Locate Me via GPS</span>
+          </button>
+        </div>
+
+        <!-- Leaflet Map Container -->
+        <div id="potholeMap" class="w-full h-80 bg-slate-100 border border-gray-300 relative overflow-hidden shadow-inner"></div>
+
+        <!-- Coordinates Status Bar -->
+        <div class="mt-3 p-3 rounded-xl bg-slate-50 border border-gray-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-gray-700">Selected Pin:</span>
+            <span id="pinCoordsText" class="font-mono text-google-blue font-bold">26.9124° N, 75.7873° E</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-emerald-700 text-[11px] font-semibold">
+            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+            <span id="pinAccuracyText">Accurate to ±12 meters</span>
+          </div>
+        </div>
+
+        <!-- Map Legend & Pre-Existing Maintenance Sites -->
+        <div class="mt-3 grid grid-cols-3 gap-2 text-[10px] text-gray-600">
+          <div class="flex items-center gap-1.5 p-1.5 rounded bg-amber-50 border border-amber-200">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span>Reported Pothole (In SLA)</span>
+          </div>
+          <div class="flex items-center gap-1.5 p-1.5 rounded bg-emerald-50 border border-emerald-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>Patched / Resolved</span>
+          </div>
+          <div class="flex items-center gap-1.5 p-1.5 rounded bg-blue-50 border border-blue-200">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            <span>DLP Warranty Road</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: GRIEVANCE FILING FORM & PHOTO/VIDEO UPLOAD -->
+      <div class="lg:col-span-5 bg-white/95 backdrop-blur-md rounded-2xl p-5 border border-white/40 shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between border-b border-gray-200 pb-3 mb-4">
+            <div>
+              <h2 class="text-sm font-bold text-gray-900">Incident Details & Evidence</h2>
+              <p class="text-[11px] text-gray-500">Photo/video uploads are automatically geotagged</p>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-bold">Priority SLA</span>
+          </div>
+
+          <form id="roadGrievanceForm" onsubmit="submitRoadReport(event)" class="space-y-3.5">
+            <!-- Road Name & Category -->
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Road Name or Landmark *</label>
+              <input type="text" id="roadName" required placeholder="e.g. Tonk Road near Gopalpura Flyover" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue focus:border-transparent outline-none bg-white">
+            </div>
+
+            <!-- Road Category & Hazard Type -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Road Classification</label>
+                <select id="roadCategory" class="w-full px-2.5 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+                  <option value="State Highway (SH)">State Highway (SH)</option>
+                  <option value="National Highway (NH)">National Highway (NH)</option>
+                  <option value="Major District Road (MDR)">Major District Road (MDR)</option>
+                  <option value="Urban Arterial Road">Urban Arterial Road</option>
+                  <option value="Colony / Sector Road">Colony / Sector Road</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Hazard Severity</label>
+                <select id="hazardSeverity" class="w-full px-2.5 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+                  <option value="Critical (>25cm Deep / Axle Breaker)">Critical (>25cm Deep)</option>
+                  <option value="High (10-25cm Road Cave-in)">High (10-25cm Cave-in)</option>
+                  <option value="Medium (Surface Bitumen Washout)">Medium (Bitumen Washout)</option>
+                  <option value="Open Manhole / Missing Grating">Open Manhole / Grating</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Media Evidence: Photo or Video Upload -->
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Upload Photo or Video Evidence *</label>
+              <div class="p-3 border-2 border-dashed border-gray-300 hover:border-google-blue rounded-xl bg-gray-50/60 transition-all text-center">
+                <input type="file" id="mediaUpload" accept="image/*,video/*" onchange="handleMediaPreview(event)" class="hidden">
+                
+                <div id="uploadPrompt" class="cursor-pointer" onclick="document.getElementById('mediaUpload').click()">
+                  <i data-lucide="camera" class="w-6 h-6 text-google-blue mx-auto mb-1"></i>
+                  <div class="text-xs font-bold text-gray-700">Click to capture Photo or Video</div>
+                  <div class="text-[10px] text-gray-500">Supports JPG, PNG, MP4, WebM (Auto-watermarked with GPS & IST)</div>
+                </div>
+
+                <!-- Live Media Previews -->
+                <div id="photoPreviewContainer" class="hidden relative mt-2">
+                  <img id="photoPreviewImg" src="" alt="Pothole Evidence" class="w-full h-36 object-cover rounded-lg border border-gray-200">
+                  <div id="photoWatermarkTag" class="absolute bottom-1.5 left-1.5 bg-black/75 text-white text-[9px] px-2 py-0.5 rounded font-mono">
+                    VERIFIED EVIDENCE
+                  </div>
+                  <button type="button" onclick="clearMedia()" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs shadow-md">✕</button>
+                </div>
+
+                <div id="videoPreviewContainer" class="hidden relative mt-2">
+                  <video id="videoPreviewEl" controls class="w-full h-36 rounded-lg bg-black object-cover"></video>
+                  <button type="button" onclick="clearMedia()" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs shadow-md">✕</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reporter Contact -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Citizen Name *</label>
+                <input type="text" id="citizenName" required placeholder="e.g. Ramesh Meena" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Mobile (for Closure PIN) *</label>
+                <input type="tel" id="citizenPhone" required pattern="[0-9]{10}" placeholder="10-digit number" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+              </div>
+            </div>
+
+            <!-- Hidden Lat/Lng Inputs linked to map -->
+            <input type="hidden" id="latitude" value="26.9124">
+            <input type="hidden" id="longitude" value="75.7873">
+
+            <!-- Submit Button -->
+            <button type="submit" id="submitBtn" class="w-full py-2.5 rounded-xl bg-google-blue hover:bg-google-blueHover text-white text-xs font-bold shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Dispatch Pothole Repair Crew (Generate 4-Digit PIN)</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS PIN MODAL / CARD -->
+    <div id="pinSuccessModal" class="hidden bg-white/95 backdrop-blur-md rounded-2xl p-6 border-2 border-emerald-400 shadow-2xl max-w-2xl mx-auto">
+      <div class="text-center space-y-3">
+        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl font-bold">
+          ✓
+        </div>
+        <h3 class="text-lg font-bold text-gray-900">Road Repair Work-Order Dispatched!</h3>
+        <p class="text-xs text-gray-600">Your complaint has been assigned to <span class="font-bold text-gray-800">PWD Division SE Er. Vikramaditya Rathore</span> with a strict 48-Hour SLA.</p>
+        
+        <!-- 4-Digit Closure PIN Box -->
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 inline-block">
+          <div class="text-[11px] font-bold text-amber-800 uppercase tracking-wider mb-1">Citizen Resolution Closure PIN</div>
+          <div class="flex items-center justify-center gap-2">
+            <span id="pinDigit1" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">7</span>
+            <span id="pinDigit2" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">4</span>
+            <span id="pinDigit3" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">2</span>
+            <span id="pinDigit4" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">8</span>
+          </div>
+          <div class="text-[10px] text-amber-700 mt-2 font-medium">Do NOT share this PIN until you inspect and verify the physical road patch.</div>
+        </div>
+
+        <div class="pt-2 flex justify-center gap-3">
+          <button onclick="switchTab('tracker-tab')" class="px-4 py-2 rounded-xl bg-google-blue text-white text-xs font-bold shadow-xs hover:bg-google-blueHover">
+            View Live SLA Clock
+          </button>
+          <a href="../index.html" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 text-xs font-bold hover:bg-gray-200">
+            Back to JanSetu Hub
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: 48h SLA TRACKER -->
+    <div id="tab-tracker" class="hidden bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl space-y-6">
+      <div class="flex items-center justify-between border-b border-gray-200 pb-4">
+        <div>
+          <h2 class="text-base font-bold text-gray-900">48-Hour Road Restoration SLA Clock</h2>
+          <p class="text-xs text-gray-500">Government of Rajasthan Public Works Guarantee Scheme</p>
+        </div>
+        <div class="text-right">
+          <div class="text-xs text-gray-500">Complaint Reference</div>
+          <div class="font-mono text-xs font-bold text-google-blue">#RAJ-2026-PWD-4091</div>
+        </div>
+      </div>
+
+      <!-- Live Clock & Status Bar -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 flex flex-col items-center justify-center text-center">
+          <div class="text-[11px] font-bold text-blue-800 uppercase">Guaranteed SLA Target</div>
+          <div class="text-2xl font-bold font-mono text-google-blue mt-1">48 Hours</div>
+          <div class="text-[10px] text-blue-600 mt-0.5">Cold Mix / Hot Mix Asphalt Repair</div>
+        </div>
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-col items-center justify-center text-center">
+          <div class="text-[11px] font-bold text-amber-800 uppercase">Remaining Time Before Escalation</div>
+          <div id="slaRemainingClock" class="text-2xl font-bold font-mono text-amber-700 mt-1">31h : 42m : 18s</div>
+          <div class="text-[10px] text-amber-600 mt-0.5">Escalates to Chief Engineer if breached</div>
+        </div>
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col items-center justify-center text-center">
+          <div class="text-[11px] font-bold text-emerald-800 uppercase">Assigned Field Unit</div>
+          <div class="text-sm font-bold text-emerald-900 mt-1">Jaipur South Mobile Patch Gang #3</div>
+          <div class="text-[10px] text-emerald-700 mt-0.5">Bitumen Tipper #RJ14-GC-8821</div>
+        </div>
+      </div>
+
+      <!-- Interactive Timeline -->
+      <div class="relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-gray-200">
+        <div class="relative flex items-start gap-3">
+          <span class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white shadow-xs"></span>
+          <div>
+            <div class="text-xs font-bold text-gray-900">GPS Pothole Geolocation Received</div>
+            <div class="text-[10px] text-gray-500">Coordinates confirmed at 26.9124° N, 75.7873° E via OpenStreetMap • Photo watermarked</div>
+          </div>
+        </div>
+        <div class="relative flex items-start gap-3">
+          <span class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-blue-500 border-2 border-white shadow-xs"></span>
+          <div>
+            <div class="text-xs font-bold text-gray-900">Work Order Issued to Hot-Mix Plant</div>
+            <div class="text-[10px] text-gray-500">Aggregate & bitumen mix scheduled for batching at Sanganer PWD Yard</div>
+          </div>
+        </div>
+        <div class="relative flex items-start gap-3">
+          <span class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-amber-400 border-2 border-white shadow-xs animate-pulse"></span>
+          <div>
+            <div class="text-xs font-bold text-amber-800">Roller & Road Patch Crew in Transit</div>
+            <div class="text-[10px] text-gray-500">Estimated site arrival today at 14:30 IST • Citizen will receive OTP before closure</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: ROAD WARRANTY (DLP) REGISTRY -->
+    <div id="tab-dlp" class="hidden bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl space-y-5">
+      <div class="flex items-center justify-between border-b border-gray-200 pb-3">
+        <div>
+          <h2 class="text-base font-bold text-gray-900">Defect Liability Period (DLP) Warranty Registry</h2>
+          <p class="text-xs text-gray-500">Under Rajasthan PWD norms, road contractors must fix potholes free of cost during the 3-5 year warranty</p>
+        </div>
+        <span class="text-xs px-2.5 py-1 rounded-full bg-blue-50 text-google-blue border border-blue-200 font-bold">100% Contractor Liability</span>
+      </div>
+
+      <!-- Search Road Registry -->
+      <div class="relative">
+        <input type="text" id="dlpSearch" onkeyup="filterDLPTable()" placeholder="Search road name, highway number, or contractor name..." class="w-full pl-9 pr-4 py-2.5 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-3"></i>
+      </div>
+
+      <!-- DLP Table -->
+      <div class="overflow-x-auto rounded-xl border border-gray-200">
+        <table class="w-full text-left text-xs" id="dlpTable">
+          <thead class="bg-gray-50 text-gray-700 font-bold border-b border-gray-200">
+            <tr>
+              <th class="p-3">Road Stretch</th>
+              <th class="p-3">Category</th>
+              <th class="p-3">Contractor Name</th>
+              <th class="p-3">DLP Expiry Date</th>
+              <th class="p-3">Warranty Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <tr class="hover:bg-blue-50/50">
+              <td class="p-3 font-semibold text-gray-900">Tonk Road (Gopalpura to Sanganer Flyover)</td>
+              <td class="p-3">Urban Arterial</td>
+              <td class="p-3 text-gray-600">M/s Raj Infra Projects Ltd.</td>
+              <td class="p-3 font-mono">14-Dec-2027</td>
+              <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">Active (Free Fix)</span></td>
+            </tr>
+            <tr class="hover:bg-blue-50/50">
+              <td class="p-3 font-semibold text-gray-900">JLN Marg (Rambagh Circle to Airport)</td>
+              <td class="p-3">State Highway (SH)</td>
+              <td class="p-3 text-gray-600">Marwar Buildtech Pvt Ltd.</td>
+              <td class="p-3 font-mono">22-Aug-2026</td>
+              <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">Active (Free Fix)</span></td>
+            </tr>
+            <tr class="hover:bg-blue-50/50">
+              <td class="p-3 font-semibold text-gray-900">MI Road (Ajmeri Gate to Railway Station)</td>
+              <td class="p-3">Urban Commercial</td>
+              <td class="p-3 text-gray-600">Jaipur Municipal Works</td>
+              <td class="p-3 font-mono">Expired (Nov 2024)</td>
+              <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">PWD Departmental Fund</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    lucide.createIcons();
+
+    // Tab Switching
+    function switchTab(tabId) {
+      document.getElementById('tab-report').classList.add('hidden');
+      document.getElementById('tab-tracker').classList.add('hidden');
+      document.getElementById('tab-dlp').classList.add('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-google-blue', 'text-white', 'shadow-xs');
+        btn.classList.add('text-gray-700', 'hover:bg-gray-100');
+      });
+
+      if (tabId === 'report-tab') {
+        document.getElementById('tab-report').classList.remove('hidden');
+        document.getElementById('btn-report-tab').classList.add('bg-google-blue', 'text-white', 'shadow-xs');
+        setTimeout(() => { if (window.potholeMap) window.potholeMap.invalidateSize(); }, 200);
+      } else if (tabId === 'tracker-tab') {
+        document.getElementById('tab-tracker').classList.remove('hidden');
+        document.getElementById('btn-tracker-tab').classList.add('bg-google-blue', 'text-white', 'shadow-xs');
+      } else if (tabId === 'dlp-tab') {
+        document.getElementById('tab-dlp').classList.remove('hidden');
+        document.getElementById('btn-dlp-tab').classList.add('bg-google-blue', 'text-white', 'shadow-xs');
+      }
+    }
+
+    // ==========================================
+    // INTERACTIVE OPENSTREETMAP (LEAFLET.JS)
+    // ==========================================
+    let map, userMarker;
+    const defaultCoords = [26.9124, 75.7873]; // Jaipur Rajasthan Central
+
+    function initMap() {
+      map = L.map('potholeMap').setView(defaultCoords, 13);
+      window.potholeMap = map;
+
+      // OpenStreetMap Tiles
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19
+      }).addTo(map);
+
+      // Primary interactive user marker
+      userMarker = L.marker(defaultCoords, { draggable: true }).addTo(map);
+      userMarker.bindPopup("<b>Reported Pothole Location</b><br>Drag pin or click map to change.").openPopup();
+
+      // On marker drag
+      userMarker.on('dragend', function(e) {
+        const position = userMarker.getLatLng();
+        updateSelectedCoords(position.lat, position.lng);
+      });
+
+      // On map click
+      map.on('click', function(e) {
+        userMarker.setLatLng(e.latlng);
+        updateSelectedCoords(e.latlng.lat, e.latlng.lng);
+      });
+
+      // Add existing known road defect sample markers
+      const sampleSites = [
+        { lat: 26.8851, lng: 75.7925, title: "Tonk Road: Patch Repair Scheduled", color: "amber" },
+        { lat: 26.9200, lng: 75.8200, title: "JLN Marg: Bitumen Leveling (DLP Active)", color: "blue" },
+        { lat: 26.9050, lng: 75.7650, title: "Ajmer Road: Pothole Resolved ✓", color: "green" }
+      ];
+
+      sampleSites.forEach(site => {
+        const circle = L.circleMarker([site.lat, site.lng], {
+          radius: 7,
+          color: site.color === 'amber' ? '#D97706' : (site.color === 'blue' ? '#1A73E8' : '#16A34A'),
+          fillColor: site.color === 'amber' ? '#F59E0B' : (site.color === 'blue' ? '#3B82F6' : '#22C55E'),
+          fillOpacity: 0.8
+        }).addTo(map);
+        circle.bindPopup(`<b>${site.title}</b><br>PWD Unit: Jaipur Division`);
+      });
+    }
+
+    function updateSelectedCoords(lat, lng) {
+      document.getElementById('latitude').value = lat.toFixed(5);
+      document.getElementById('longitude').value = lng.toFixed(5);
+      document.getElementById('pinCoordsText').textContent = `${lat.toFixed(4)}° N, ${lng.toFixed(4)}° E`;
+      document.getElementById('pinAccuracyText').textContent = "Pinned Location Confirmed";
+    }
+
+    function locateMeOnMap() {
+      if (window.JanSetu && window.JanSetu.Geo) {
+        JanSetu.Geo.getLocation((coords) => {
+          map.flyTo([coords.lat, coords.lng], 16, { duration: 1.5 });
+          userMarker.setLatLng([coords.lat, coords.lng]);
+          updateSelectedCoords(coords.lat, coords.lng);
+        }, (err) => {
+          alert('GPS detection failed: ' + err + '. Please click directly on the map to drop the pin.');
+        });
+      } else if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(pos => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          map.flyTo([lat, lng], 16, { duration: 1.5 });
+          userMarker.setLatLng([lat, lng]);
+          updateSelectedCoords(lat, lng);
+        });
+      }
+    }
+
+    // ==========================================
+    // MEDIA EVIDENCE PREVIEW (PHOTO / VIDEO)
+    // ==========================================
+    let capturedWatermarkedPhoto = null;
+
+    function handleMediaPreview(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      document.getElementById('uploadPrompt').classList.add('hidden');
+
+      if (file.type.startsWith('video/')) {
+        // Video Preview
+        document.getElementById('photoPreviewContainer').classList.add('hidden');
+        const videoEl = document.getElementById('videoPreviewEl');
+        videoEl.src = URL.createObjectURL(file);
+        document.getElementById('videoPreviewContainer').classList.remove('hidden');
+      } else {
+        // Photo Preview with automated Canvas watermarking
+        document.getElementById('videoPreviewContainer').classList.add('hidden');
+        const lat = document.getElementById('latitude').value;
+        const lng = document.getElementById('longitude').value;
+        const road = document.getElementById('roadName').value || 'Rajasthan PWD Road';
+
+        if (window.JanSetu && window.JanSetu.Media) {
+          JanSetu.Media.compressAndWatermark(file, {
+            lat: lat,
+            lng: lng,
+            landmark: road
+          }, (dataUrl) => {
+            capturedWatermarkedPhoto = dataUrl;
+            document.getElementById('photoPreviewImg').src = dataUrl;
+            document.getElementById('photoPreviewContainer').classList.remove('hidden');
+          });
+        } else {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            capturedWatermarkedPhoto = e.target.result;
+            document.getElementById('photoPreviewImg').src = e.target.result;
+            document.getElementById('photoPreviewContainer').classList.remove('hidden');
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+    }
+
+    function clearMedia() {
+      document.getElementById('mediaUpload').value = '';
+      document.getElementById('photoPreviewContainer').classList.add('hidden');
+      document.getElementById('videoPreviewContainer').classList.add('hidden');
+      document.getElementById('uploadPrompt').classList.remove('hidden');
+      capturedWatermarkedPhoto = null;
+    }
+
+    // ==========================================
+    // SUBMIT REPORT & GENERATE PIN
+    // ==========================================
+    function submitRoadReport(e) {
+      e.preventDefault();
+      const roadName = document.getElementById('roadName').value;
+      const roadCat = document.getElementById('roadCategory').value;
+      const severity = document.getElementById('hazardSeverity').value;
+      const citizenName = document.getElementById('citizenName').value;
+      const citizenPhone = document.getElementById('citizenPhone').value;
+      const lat = document.getElementById('latitude').value;
+      const lng = document.getElementById('longitude').value;
+
+      // 4-Digit Random Closure PIN
+      const pin = Math.floor(1000 + Math.random() * 9000).toString();
+      document.getElementById('pinDigit1').textContent = pin[0];
+      document.getElementById('pinDigit2').textContent = pin[1];
+      document.getElementById('pinDigit3').textContent = pin[2];
+      document.getElementById('pinDigit4').textContent = pin[3];
+
+      // Save to JanSetu central grievance storage & server
+      if (window.JanSetu && window.JanSetu.Storage) {
+        JanSetu.Storage.save({
+          category: 'Potholes & Roads',
+          department: 'Public Works Department (PWD)',
+          title: `Road Hazard: ${roadName} (${roadCat})`,
+          location: `${roadName} (GPS: ${lat}, ${lng})`,
+          coords: `${lat},${lng}`,
+          officer: 'Er. Vikramaditya Rathore (SE PWD)',
+          officerPhone: '1800-180-6127',
+          citizenName: citizenName,
+          citizenPhone: citizenPhone,
+          pin: pin,
+          status: 'WORKING',
+          photo: capturedWatermarkedPhoto
+        });
+      }
+
+      // Hide form, show success modal
+      document.getElementById('tab-report').classList.add('hidden');
+      document.getElementById('pinSuccessModal').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Filter DLP Registry
+    function filterDLPTable() {
+      const query = document.getElementById('dlpSearch').value.toLowerCase();
+      const rows = document.querySelectorAll('#dlpTable tbody tr');
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(query) ? '' : 'none';
+      });
+    }
+
+    // Initialize Leaflet Map on DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      initMap();
+    });
+  </script>
+</body>
+</html>

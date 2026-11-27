@@ -1,0 +1,247 @@
+{
+  "services": [
+    {
+      "id": "property_tax",
+      "icon": "🏘️",
+      "title": "Property Tax Assessment",
+      "description": "Assess property value and calculate tax liability",
+      "sla_days": 10,
+      "status": "online",
+      "category": "Taxes"
+    },
+    {
+      "id": "birth_cert",
+      "icon": "👶",
+      "title": "Birth Certificate Registration",
+      "description": "Official birth record for newborns and adopted children",
+      "sla_days": 5,
+      "status": "online",
+      "category": "Documents"
+    },
+    {
+      "id": "marriage_cert",
+      "icon": "💍",
+      "title": "Marriage Certificate",
+      "description": "Marriage registration and certificate issuance",
+      "sla_days": 7,
+      "status": "online",
+      "category": "Documents"
+    },
+    {
+      "id": "license_renewal",
+      "icon": "🚗",
+      "title": "Vehicle License Renewal",
+      "description": "Extend driving license validity online",
+      "sla_days": 3,
+      "status": "online",
+      "category": "Licenses"
+    },
+    {
+      "id": "trade_license",
+      "icon": "🏢",
+      "title": "Trade License Registration",
+      "description": "Business registration and commercial licensing",
+      "sla_days": 8,
+      "status": "online",
+      "category": "Permits"
+    },
+    {
+      "id": "school_admission",
+      "icon": "📚",
+      "title": "School Admission",
+      "description": "Online school enrollment and admission process",
+      "sla_days": 6,
+      "status": "online",
+      "category": "Education"
+    }
+  ],
+  "applications": [
+    {
+      "app_id": "APP-2024-00156",
+      "service_id": "property_tax",
+      "service_name": "Property Tax Assessment",
+      "status": "pending",
+      "submitted_date": "2024-10-20",
+      "current_stage": "Document Verification",
+      "sla_total_days": 10,
+      "days_elapsed": 4,
+      "last_updated": "2024-10-23 14:32",
+      "timeline_stages": [
+        {
+          "name": "Application Submitted",
+          "description": "Your application was successfully received",
+          "timestamp": "2024-10-20 10:30 AM",
+          "status": "completed",
+          "sla_hours": 24
+        },
+        {
+          "name": "Document Verification",
+          "description": "We are verifying your submitted documents",
+          "timestamp": "2024-10-22 02:15 PM",
+          "status": "active",
+          "sla_hours": 48
+        },
+        {
+          "name": "Officer Assessment",
+          "description": "Awaiting officer review and assessment",
+          "timestamp": null,
+          "status": "pending",
+          "sla_hours": 72
+        },
+        {
+          "name": "Final Approval",
+          "description": "Decision processing and approval",
+          "timestamp": null,
+          "status": "pending",
+          "sla_hours": 24
+        }
+      ]
+    },
+    {
+      "app_id": "APP-2024-00142",
+      "service_id": "birth_cert",
+      "service_name": "Birth Certificate Registration",
+      "status": "approved",
+      "submitted_date": "2024-10-15",
+      "current_stage": "Certificate Issued",
+      "sla_total_days": 5,
+      "days_elapsed": 5,
+      "last_updated": "2024-10-20 11:45",
+      "timeline_stages": [
+        {
+          "name": "Application Submitted",
+          "description": "Application received and logged",
+          "timestamp": "2024-10-15 09:00 AM",
+          "status": "completed",
+          "sla_hours": 24
+        },
+        {
+          "name": "Document Review",
+          "description": "Documents verified by officer",
+          "timestamp": "2024-10-16 03:30 PM",
+          "status": "completed",
+          "sla_hours": 48
+        },
+        {
+          "name": "Approval & Certification",
+          "description": "Certificate prepared and issued",
+          "timestamp": "2024-10-20 11:45 AM",
+          "status": "completed",
+          "sla_hours": 72
+        }
+      ]
+    },
+    {
+      "app_id": "APP-2024-00089",
+      "service_id": "license_renewal",
+      "service_name": "Vehicle License Renewal",
+      "status": "rejected",
+      "submitted_date": "2024-10-01",
+      "current_stage": "Rejected - Resubmit Required",
+      "sla_total_days": 3,
+      "days_elapsed": 3,
+      "last_updated": "2024-10-04 09:20",
+      "rejection_reason": "Address mismatch with vehicle registration. Please submit updated address proof.",
+      "timeline_stages": [
+        {
+          "name": "Application Submitted",
+          "description": "License renewal request received",
+          "timestamp": "2024-10-01 08:00 AM",
+          "status": "completed",
+          "sla_hours": 24
+        },
+        {
+          "name": "Initial Verification",
+          "description": "Documents checked for completeness",
+          "timestamp": "2024-10-02 05:15 PM",
+          "status": "completed",
+          "sla_hours": 48
+        },
+        {
+          "name": "Rejection Notice",
+          "description": "Application rejected due to discrepancies",
+          "timestamp": "2024-10-04 09:20 AM",
+          "status": "completed",
+          "sla_hours": 24
+        }
+      ]
+    }
+  ],
+  "demo_autofill": {
+    "property_tax": {
+      "full_name": "Rajesh Kumar Sharma",
+      "email": "rajesh.sharma@example.gov.in",
+      "phone": "+91-9876543210",
+      "property_id": "MP-BPL-2024-00156-A",
+      "property_type": "Residential",
+      "assessed_value": "₹45,50,000",
+      "tax_category": "Category A - Residential",
+      "address": "Flat 301, Sunrise Heights, MG Road, Indore, MP 452001"
+    },
+    "birth_cert": {
+      "full_name": "Priya Desai",
+      "email": "priya.d@example.gov.in",
+      "date_of_birth": "15-03-1995",
+      "place_of_birth": "Mumbai, Maharashtra",
+      "father_name": "Vikram Desai",
+      "mother_name": "Anjali Desai",
+      "hospital_name": "Apollo Hospital, Mumbai",
+      "birth_weight": "3.2 kg"
+    },
+    "license_renewal": {
+      "full_name": "Anil Verma",
+      "email": "anil.v@example.gov.in",
+      "license_number": "DL-2018-00234-A",
+      "license_type": "Light Motor Vehicle (LMV)",
+      "issued_date": "12-06-2018",
+      "validity_from": "12-06-2018",
+      "validity_to": "11-06-2024",
+      "blood_group": "O+",
+      "vehicle_class": "MCWG (Motorcycle with Gear)"
+    }
+  },
+  "sla_config": {
+    "property_tax": {
+      "total_days": 10,
+      "stages": [
+        {"name": "Document Submission", "days": 1},
+        {"name": "Document Verification", "days": 3},
+        {"name": "Officer Assessment", "days": 4},
+        {"name": "Final Approval", "days": 2}
+      ]
+    },
+    "birth_cert": {
+      "total_days": 5,
+      "stages": [
+        {"name": "Document Review", "days": 1},
+        {"name": "Verification", "days": 2},
+        {"name": "Certificate Issuance", "days": 2}
+      ]
+    },
+    "license_renewal": {
+      "total_days": 3,
+      "stages": [
+        {"name": "Document Check", "days": 1},
+        {"name": "Fee Processing", "days": 1},
+        {"name": "License Issuance", "days": 1}
+      ]
+    }
+  },
+  "metrics": {
+    "active_services": 24,
+    "new_this_month": 3,
+    "user_applications": 8,
+    "pending_count": 2,
+    "average_sla_days": 3.2,
+    "sla_improvement_pct": -0.8
+  },
+  "portal_info": {
+    "name": "National E-Services Portal",
+    "tagline": "भारत सरकार • Government of India",
+    "compliance": "GIGW 3.0 | UX4G Standards",
+    "ministry": "Ministry of Personnel, Public Grievances & Pensions",
+    "support_email": "support@eservices.gov.in",
+    "helpline": "1800-555-1234",
+    "helpline_hours": "9 AM - 6 PM IST"
+  }
+}

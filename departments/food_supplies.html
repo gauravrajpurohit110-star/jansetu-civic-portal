@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rajasthan Food & Civil Supplies (PDS Ration & NFSA 1967) — JanSetu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Google Sans"', 'Roboto', '"Noto Sans Devanagari"', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'Courier New', 'monospace']
+          },
+          colors: {
+            google: {
+              blue: '#1A73E8',
+              blueHover: '#1557B0',
+              blueLight: '#E8F0FE',
+              red: '#EA4335',
+              yellow: '#FBBC04',
+              green: '#34A853',
+              greenLight: '#E6F4EA',
+              grey: '#5F6368',
+              surface: '#F8F9FA'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    :root {
+      --font-scale: 0.95rem;
+    }
+    html, body {
+      font-size: var(--font-scale);
+      font-family: "Google Sans", "Roboto", "Noto Sans Devanagari", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    .dept-bg-food {
+      background-color: #1a1208;
+      background-image: 
+        linear-gradient(135deg, rgba(26, 18, 8, 0.88) 0%, rgba(45, 28, 12, 0.82) 50%, rgba(18, 12, 6, 0.92) 100%),
+        url('../assets/food_bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    
+    /* GIGW 3.0 High Contrast Accessibility Mode */
+    body.high-contrast-mode {
+      background: #000000 !important;
+      color: #FFFF00 !important;
+    }
+    body.high-contrast-mode * {
+      border-color: #FFFF00 !important;
+    }
+    body.high-contrast-mode .bg-white,
+    body.high-contrast-mode [class*="bg-white"],
+    body.high-contrast-mode [class*="bg-gray"] {
+      background-color: #0d0d0d !important;
+      color: #FFFF00 !important;
+    }
+  </style>
+  <script src="../assets/jansetu_core.js"></script>
+</head>
+<body class="min-h-full flex flex-col dept-bg-food text-gray-900">
+  <!-- GIGW 3.0 Skip Link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-1.5 focus:bg-amber-400 focus:text-black focus:font-bold focus:rounded-lg focus:shadow-lg focus:outline-none">
+    Skip to main content / मुख्य सामग्री पर जाएं
+  </a>
+
+  <!-- TOP APP BAR CONTAINER WITH ARCHITECTURAL INDIAN TRICOLOR TRIM -->
+  <div class="relative shrink-0 w-full z-40">
+    <!-- 3.5px Flush Architectural Tricolor Trim -->
+    <div class="w-full h-[3.5px] flex shadow-xs relative z-50 overflow-hidden">
+      <div class="flex-1 bg-[#FF9933]"></div>
+      <div class="flex-1 bg-[#FFFFFF] relative flex items-center justify-center">
+        <div class="w-3 h-[1px] bg-[#000080]/60"></div>
+      </div>
+      <div class="flex-1 bg-[#138808]"></div>
+    </div>
+
+    <!-- MAIN HEADER NAVBAR -->
+    <header class="h-12 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-xs relative z-40">
+      <div class="h-full max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+        
+        <!-- Brand & Return Link -->
+        <div class="flex items-center gap-3">
+          <a href="../index.html" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 hover:text-google-blue transition-colors group" title="Return to JanSetu Central Operations Hub">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform text-google-blue"></i>
+            <span>JanSetu Hub</span>
+          </a>
+          
+          <div class="h-4 w-px bg-gray-300"></div>
+
+          <!-- Ashoka Chakra Shield Emblem -->
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg shadow-xs flex items-center justify-center overflow-hidden shrink-0 bg-white border border-gray-200">
+              <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#1A73E8" />
+                    <stop offset="100%" stop-color="#0D47A1" />
+                  </linearGradient>
+                </defs>
+                <path d="M50 6 L86 20 C86 54 50 90 50 93 C50 90 14 54 14 20 Z" fill="url(#shieldGrad)" stroke="#FFFFFF" stroke-width="2" />
+                <circle cx="50" cy="46" r="21" fill="#FFFFFF" stroke="#000080" stroke-width="2"/>
+                <circle cx="50" cy="46" r="3.2" fill="#000080"/>
+                <g stroke="#000080" stroke-width="1.1" stroke-linecap="round">
+                  <line x1="50" y1="26" x2="50" y2="66"/>
+                  <line x1="30" y1="46" x2="70" y2="46"/>
+                  <line x1="36" y1="32" x2="64" y2="60"/>
+                  <line x1="36" y1="60" x2="64" y2="32"/>
+                  <line x1="42" y1="27" x2="58" y2="65"/>
+                  <line x1="42" y1="65" x2="58" y2="27"/>
+                  <line x1="27" y1="42" x2="65" y2="58"/>
+                  <line x1="27" y1="58" x2="65" y2="42"/>
+                  <line x1="32" y1="36" x2="60" y2="64"/>
+                  <line x1="32" y1="64" x2="60" y2="36"/>
+                  <line x1="46" y1="26" x2="54" y2="66"/>
+                  <line x1="46" y1="66" x2="54" y2="26"/>
+                </g>
+                <circle cx="50" cy="46" r="19.5" fill="none" stroke="#000080" stroke-width="0.7"/>
+                <path d="M24 66 Q 50 82 76 66" fill="none" stroke="#FFD700" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5 leading-none">
+                <span class="text-sm font-bold tracking-tight text-gray-900">Food & Civil Supplies (PDS)</span>
+                <span class="text-[9px] px-1.5 py-0.2 rounded-full bg-amber-50 text-amber-800 font-semibold border border-amber-200">NFSA 1967</span>
+              </div>
+              <div class="text-[9px] text-gray-500 font-medium leading-none mt-0.5">Khadya Vibhag • Fair Price Shop & Biometric Redressal</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls: A11y, Lang, Live Sync & Contact -->
+        <div class="flex items-center gap-2.5">
+          <!-- GIGW 3.0 Accessibility -->
+          <div class="hidden sm:flex items-center gap-1 bg-gray-100 rounded-full px-2 py-0.5 border border-gray-200 text-[10px] font-bold text-gray-700">
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.changeFont(-0.05)" class="hover:text-google-blue px-1 cursor-pointer" title="Decrease Font">A-</button>
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.changeFont(0)" class="hover:text-google-blue px-1 border-x border-gray-300 cursor-pointer" title="Reset Font">A</button>
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.changeFont(0.05)" class="hover:text-google-blue px-1 cursor-pointer" title="Increase Font">A+</button>
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.toggleHighContrast()" class="ml-0.5 pl-1 border-l border-gray-300 text-gray-600 hover:text-amber-600 cursor-pointer" title="High Contrast">
+              <i data-lucide="eye" class="w-3 h-3 inline"></i>
+            </button>
+          </div>
+
+          <!-- Live Sync Status -->
+          <div id="jansetu-online-status" class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Live Sync</span>
+          </div>
+
+          <!-- PDS Helpline -->
+          <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold font-mono">
+            <i data-lucide="phone-call" class="w-3 h-3 text-amber-600"></i>
+            <span>1967 (PDS Toll Free)</span>
+          </div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- HERO SUB-HEADER: DEPARTMENT COMMAND & NODAL OFFICER -->
+  <div class="bg-gradient-to-r from-slate-950/95 via-amber-950/85 to-slate-950/95 border-b border-white/10 text-white py-3.5 px-4 backdrop-blur-md relative z-20">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300 text-xl font-bold shadow-xs">
+          🌾
+        </div>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+            Ration Card, Fair Price Shops & NFSA Food Security
+            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-medium">100% Free Food Grain (PMGKAY)</span>
+          </h1>
+          <p class="text-xs text-slate-300 mt-0.5">Family Quota Calculator • Fair Price Shop (FPS) e-PoS Monitor • Biometric Failure Redressal</p>
+        </div>
+      </div>
+
+      <!-- Nodal Officer Card -->
+      <div class="flex items-center gap-3 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15 text-xs text-white">
+        <div class="w-8 h-8 rounded-full bg-amber-600/50 flex items-center justify-center font-bold text-white border border-amber-400">
+          KS
+        </div>
+        <div>
+          <div class="text-[10px] text-slate-300">Additional Commissioner (PDS & Civil Supplies)</div>
+          <div class="font-bold text-white leading-tight">Smt. Kavita Sharma</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6 relative z-10">
+    
+    <!-- NAVIGATION TABS -->
+    <div class="flex flex-wrap items-center gap-2 bg-white/90 backdrop-blur-md p-1.5 rounded-2xl border border-white/30 shadow-sm">
+      <button onclick="switchTab('quota-tab')" id="btn-quota-tab" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-google-blue text-white shadow-xs flex items-center gap-1.5">
+        <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+        <span>1. NFSA Monthly Ration Quota Calculator</span>
+      </button>
+      <button onclick="switchTab('fps-tab')" id="btn-fps-tab" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-gray-100 flex items-center gap-1.5">
+        <i data-lucide="store" class="w-3.5 h-3.5"></i>
+        <span>2. Fair Price Shop (FPS) Dealer Status</span>
+      </button>
+      <button onclick="switchTab('report-tab')" id="btn-report-tab" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-gray-100 flex items-center gap-1.5">
+        <i data-lucide="fingerprint" class="w-3.5 h-3.5"></i>
+        <span>3. Biometric Failure / Denial Redressal</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: RATION QUOTA CALCULATOR -->
+    <div id="tab-quota" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- LEFT: FAMILY UNITS CALCULATOR -->
+      <div class="lg:col-span-7 bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl space-y-5">
+        <div class="border-b border-gray-200 pb-3">
+          <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
+            <i data-lucide="shopping-bag" class="w-4 h-4 text-google-blue"></i>
+            Monthly Entitlement Calculator (Jan Aadhaar / Ration Card)
+          </h2>
+          <p class="text-xs text-gray-500 mt-0.5">Under PMGKAY & Rajasthan NFSA norms, food grains are provided 100% free to all eligible units</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Ration Card Category</label>
+            <select id="rationCat" onchange="calculateQuota()" class="w-full px-2.5 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+              <option value="NFSA Priority Household (BPL / State BPL)">NFSA Priority Household (BPL)</option>
+              <option value="Antyodaya Anna Yojana (AAY - Poorest)">Antyodaya Anna Yojana (AAY)</option>
+              <option value="Non-NFSA General (APL)">Non-NFSA (Sugar / Oil Only)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Number of Family Members (Units)</label>
+            <input type="number" id="familyUnits" value="4" min="1" max="15" onchange="calculateQuota()" class="w-full px-3 py-2 text-xs font-bold rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+          </div>
+        </div>
+
+        <!-- Calculated Quota Card -->
+        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
+          <div class="text-xs font-bold text-amber-900 uppercase tracking-wider">Your Legally Guaranteed Monthly Ration:</div>
+          <div class="grid grid-cols-3 gap-3 text-center text-xs">
+            <div class="p-3 rounded-xl bg-white border border-amber-200">
+              <div class="text-[10px] text-gray-500">Wheat (Free)</div>
+              <div id="wheatQuotaText" class="text-base font-bold text-amber-800 mt-0.5">20.0 Kg</div>
+              <div class="text-[9px] text-emerald-600 font-bold">₹ 0 (Free)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-amber-200">
+              <div class="text-[10px] text-gray-500">Sugar (Subsidized)</div>
+              <div class="text-base font-bold text-amber-800 mt-0.5">1.0 Kg</div>
+              <div class="text-[9px] text-gray-600">₹ 13.50/Kg</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-amber-200">
+              <div class="text-[10px] text-gray-500">Fortified Salt</div>
+              <div class="text-base font-bold text-amber-800 mt-0.5">1 Packet</div>
+              <div class="text-[9px] text-emerald-600 font-bold">₹ 0 (Free)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: FAIR PRICE SHOP DEALER LOOKUP -->
+      <div class="lg:col-span-5 bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl space-y-4">
+        <div class="border-b border-gray-200 pb-3 flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-gray-900">Your Assigned Fair Price Shop (FPS)</h2>
+            <p class="text-[11px] text-gray-500">Live e-PoS electronic machine connection status</p>
+          </div>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">e-PoS Online</span>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-gray-200 space-y-2 text-xs">
+          <div class="font-bold text-gray-900">FPS Dealer #14-2201 (Mansarovar Ward 42)</div>
+          <div class="text-gray-600 text-[11px]">Dealer: Shri Ramavtar Agarwal • Mob: 94140-55912</div>
+          <div class="pt-1 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="text-emerald-700 font-semibold text-[10px]">Monthly Stock Batch: 42.5 Quintals Received</span>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 flex items-center gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-google-blue shrink-0"></i>
+          <span>Under One Nation One Ration Card (ONORC), you can collect your quota from ANY dealer in Rajasthan.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: FPS DEALER STATUS -->
+    <div id="tab-fps" class="hidden bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl max-w-3xl mx-auto space-y-4">
+      <div class="border-b border-gray-200 pb-3">
+        <h2 class="text-base font-bold text-gray-900">Ward Fair Price Shop Directory</h2>
+        <p class="text-xs text-gray-500">Verify dealer opening timings and electronic weighing scale calibration status</p>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-gray-200">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-gray-50 text-gray-700 font-bold border-b border-gray-200">
+            <tr>
+              <th class="p-3">FPS Shop Code</th>
+              <th class="p-3">Dealer Name</th>
+              <th class="p-3">Locality</th>
+              <th class="p-3">Weighing Scale</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <tr class="hover:bg-blue-50/50">
+              <td class="p-3 font-mono font-bold text-google-blue">FPS-142201</td>
+              <td class="p-3 font-semibold text-gray-900">Ramavtar Agarwal</td>
+              <td class="p-3 text-gray-600">Mansarovar Sector 3</td>
+              <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">Calibrated (e-PoS Linked)</span></td>
+            </tr>
+            <tr class="hover:bg-blue-50/50">
+              <td class="p-3 font-mono font-bold text-google-blue">FPS-142202</td>
+              <td class="p-3 font-semibold text-gray-900">Sunil Kumawat</td>
+              <td class="p-3 text-gray-600">Kiran Path Crossing</td>
+              <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">Calibrated (e-PoS Linked)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: BIOMETRIC FAILURE / UNDER-WEIGHING REDRESSAL -->
+    <div id="tab-report" class="hidden bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl max-w-3xl mx-auto space-y-5">
+      <div class="border-b border-gray-200 pb-3">
+        <h2 class="text-base font-bold text-gray-900">Lodge Ration Denial / Biometric Failure Complaint</h2>
+        <p class="text-xs text-gray-500">Mandatory District Supply Officer (DSO) inspection within 24 hours</p>
+      </div>
+
+      <form onsubmit="submitFoodReport(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Grievance Category *</label>
+            <select id="foodGrievanceCat" class="w-full px-2.5 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+              <option value="Fingerprint Biometric Failure (Elderly Citizen)">Biometric Fingerprint Failure</option>
+              <option value="Dealer Demanding Illegal Money for Free Wheat">Dealer Demanding Money for Free Wheat</option>
+              <option value="Under-Weighing / Cut in Quantity">Under-Weighing / Short Quantity</option>
+              <option value="Poor Quality / Infested Grain">Poor Quality / Rotten Grain</option>
+              <option value="Shop Remains Closed During Working Hours">Shop Closed During Official Hours</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Ration Card / Jan Aadhaar Number *</label>
+            <input type="text" id="rationNumber" required placeholder="e.g. 0814-9921-4401" class="w-full px-3 py-2 text-xs font-mono font-bold rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Citizen Name *</label>
+            <input type="text" id="foodCitizenName" required placeholder="Your Name" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Mobile (for DSO Closure PIN) *</label>
+            <input type="tel" id="foodCitizenPhone" required pattern="[0-9]{10}" placeholder="10-digit number" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Dispatch Food Inspector (Generate 4-Digit PIN)</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- SUCCESS PIN MODAL -->
+    <div id="foodPinSuccessModal" class="hidden bg-white/95 backdrop-blur-md rounded-2xl p-6 border-2 border-amber-400 shadow-2xl max-w-2xl mx-auto text-center space-y-3">
+      <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto text-2xl font-bold">
+        🌾
+      </div>
+      <h3 class="text-lg font-bold text-gray-900">Food Inspector Work Order Dispatched!</h3>
+      <p class="text-xs text-gray-600">Assigned Nodal Officer: <span class="font-bold text-gray-800">Smt. Kavita Sharma (Addl. Commissioner PDS)</span> • DSO Flying Squad inspection ordered.</p>
+      
+      <!-- 4-Digit Closure PIN -->
+      <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 inline-block">
+        <div class="text-[11px] font-bold text-amber-800 uppercase tracking-wider mb-1">Citizen Case Resolution PIN</div>
+        <div class="flex items-center justify-center gap-2">
+          <span id="foodPin1" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">8</span>
+          <span id="foodPin2" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">2</span>
+          <span id="foodPin3" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">5</span>
+          <span id="foodPin4" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">0</span>
+        </div>
+        <div class="text-[10px] text-amber-700 mt-2 font-medium">Do NOT share this PIN until you receive your complete allocated food grain quota.</div>
+      </div>
+
+      <div class="pt-2 flex justify-center gap-3">
+        <a href="../index.html" class="px-4 py-2 rounded-xl bg-google-blue text-white text-xs font-bold shadow-xs hover:bg-google-blueHover">
+          Back to JanSetu Hub
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function switchTab(tabId) {
+      document.getElementById('tab-quota').classList.add('hidden');
+      document.getElementById('tab-fps').classList.add('hidden');
+      document.getElementById('tab-report').classList.add('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-google-blue', 'text-white', 'shadow-xs');
+        btn.classList.add('text-gray-700', 'hover:bg-gray-100');
+      });
+
+      if (tabId === 'quota-tab') {
+        document.getElementById('tab-quota').classList.remove('hidden');
+        document.getElementById('btn-quota-tab').classList.add('bg-google-blue', 'text-white', 'shadow-xs');
+      } else if (tabId === 'fps-tab') {
+        document.getElementById('tab-fps').classList.remove('hidden');
+        document.getElementById('btn-fps-tab').classList.add('bg-google-blue', 'text-white', 'shadow-xs');
+      } else if (tabId === 'report-tab') {
+        document.getElementById('tab-report').classList.remove('hidden');
+        document.getElementById('btn-report-tab').classList.add('bg-google-blue', 'text-white', 'shadow-xs');
+      }
+    }
+
+    function calculateQuota() {
+      const units = parseInt(document.getElementById('familyUnits').value) || 1;
+      const cat = document.getElementById('rationCat').value;
+      let wheatKg = 0;
+      if (cat.includes('AAY')) {
+        wheatKg = 35; // Antyodaya fixed 35kg per family
+      } else if (cat.includes('BPL') || cat.includes('Priority')) {
+        wheatKg = units * 5; // 5kg per unit
+      } else {
+        wheatKg = 0;
+      }
+      document.getElementById('wheatQuotaText').textContent = wheatKg.toFixed(1) + ' Kg';
+    }
+
+    function submitFoodReport(e) {
+      e.preventDefault();
+      const cat = document.getElementById('foodGrievanceCat').value;
+      const ration = document.getElementById('rationNumber').value;
+      const name = document.getElementById('foodCitizenName').value;
+      const phone = document.getElementById('foodCitizenPhone').value;
+
+      const pin = Math.floor(1000 + Math.random() * 9000).toString();
+      document.getElementById('foodPin1').textContent = pin[0];
+      document.getElementById('foodPin2').textContent = pin[1];
+      document.getElementById('foodPin3').textContent = pin[2];
+      document.getElementById('foodPin4').textContent = pin[3];
+
+      if (window.JanSetu && window.JanSetu.Storage) {
+        JanSetu.Storage.save({
+          category: 'Ration & Food Supplies',
+          department: 'Food & Civil Supplies Department (PDS)',
+          title: `Ration Grievance: ${cat} (Card: ${ration})`,
+          location: 'Assigned FPS Shop 14-2201',
+          officer: 'Smt. Kavita Sharma (Addl. Commissioner PDS)',
+          officerPhone: '1967',
+          citizenName: name,
+          citizenPhone: phone,
+          pin: pin,
+          status: 'WORKING'
+        });
+      }
+
+      document.getElementById('tab-report').classList.add('hidden');
+      document.getElementById('foodPinSuccessModal').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

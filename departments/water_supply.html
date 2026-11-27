@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rajasthan Public Health Engineering Department (PHED Water) — JanSetu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Google Sans"', 'Roboto', '"Noto Sans Devanagari"', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'Courier New', 'monospace']
+          },
+          colors: {
+            google: {
+              blue: '#1A73E8',
+              blueHover: '#1557B0',
+              blueLight: '#E8F0FE',
+              red: '#EA4335',
+              yellow: '#FBBC04',
+              green: '#34A853',
+              greenLight: '#E6F4EA',
+              grey: '#5F6368',
+              surface: '#F8F9FA'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    :root {
+      --font-scale: 0.95rem;
+    }
+    html, body {
+      font-size: var(--font-scale);
+      font-family: "Google Sans", "Roboto", "Noto Sans Devanagari", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    .dept-bg-water {
+      background-color: #05162a;
+      background-image: 
+        linear-gradient(135deg, rgba(5, 24, 46, 0.88) 0%, rgba(10, 42, 80, 0.82) 50%, rgba(4, 18, 36, 0.92) 100%),
+        url('../assets/water_bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    
+    /* GIGW 3.0 High Contrast Accessibility Mode */
+    body.high-contrast-mode {
+      background: #000000 !important;
+      color: #FFFF00 !important;
+    }
+    body.high-contrast-mode * {
+      border-color: #FFFF00 !important;
+    }
+    body.high-contrast-mode .bg-white,
+    body.high-contrast-mode [class*="bg-white"],
+    body.high-contrast-mode [class*="bg-gray"] {
+      background-color: #0d0d0d !important;
+      color: #FFFF00 !important;
+    }
+  </style>
+  <script src="../assets/jansetu_core.js"></script>
+</head>
+<body class="min-h-full flex flex-col dept-bg-water text-gray-900">
+  <!-- GIGW 3.0 Skip Link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-1.5 focus:bg-amber-400 focus:text-black focus:font-bold focus:rounded-lg focus:shadow-lg focus:outline-none">
+    Skip to main content / मुख्य सामग्री पर जाएं
+  </a>
+
+  <!-- TOP APP BAR CONTAINER WITH ARCHITECTURAL INDIAN TRICOLOR TRIM -->
+  <div class="relative shrink-0 w-full z-40">
+    <!-- 3.5px Flush Architectural Tricolor Trim -->
+    <div class="w-full h-[3.5px] flex shadow-xs relative z-50 overflow-hidden">
+      <div class="flex-1 bg-[#FF9933]"></div>
+      <div class="flex-1 bg-[#FFFFFF] relative flex items-center justify-center">
+        <div class="w-3 h-[1px] bg-[#000080]/60"></div>
+      </div>
+      <div class="flex-1 bg-[#138808]"></div>
+    </div>
+
+    <!-- MAIN HEADER NAVBAR -->
+    <header class="h-12 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-xs relative z-40">
+      <div class="h-full max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+        
+        <!-- Brand & Return Link -->
+        <div class="flex items-center gap-3">
+          <a href="../index.html" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 hover:text-google-blue transition-colors group" title="Return to JanSetu Central Operations Hub">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform text-google-blue"></i>
+            <span>JanSetu Hub</span>
+          </a>
+          
+          <div class="h-4 w-px bg-gray-300"></div>
+
+          <!-- Ashoka Chakra Shield Emblem -->
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg shadow-xs flex items-center justify-center overflow-hidden shrink-0 bg-white border border-gray-200">
+              <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#1A73E8" />
+                    <stop offset="100%" stop-color="#0D47A1" />
+                  </linearGradient>
+                </defs>
+                <path d="M50 6 L86 20 C86 54 50 90 50 93 C50 90 14 54 14 20 Z" fill="url(#shieldGrad)" stroke="#FFFFFF" stroke-width="2" />
+                <circle cx="50" cy="46" r="21" fill="#FFFFFF" stroke="#000080" stroke-width="2"/>
+                <circle cx="50" cy="46" r="3.2" fill="#000080"/>
+                <g stroke="#000080" stroke-width="1.1" stroke-linecap="round">
+                  <line x1="50" y1="26" x2="50" y2="66"/>
+                  <line x1="30" y1="46" x2="70" y2="46"/>
+                  <line x1="36" y1="32" x2="64" y2="60"/>
+                  <line x1="36" y1="60" x2="64" y2="32"/>
+                  <line x1="42" y1="27" x2="58" y2="65"/>
+                  <line x1="42" y1="65" x2="58" y2="27"/>
+                  <line x1="27" y1="42" x2="65" y2="58"/>
+                  <line x1="27" y1="58" x2="65" y2="42"/>
+                  <line x1="32" y1="36" x2="60" y2="64"/>
+                  <line x1="32" y1="64" x2="60" y2="36"/>
+                  <line x1="46" y1="26" x2="54" y2="66"/>
+                  <line x1="46" y1="66" x2="54" y2="26"/>
+                </g>
+                <circle cx="50" cy="46" r="19.5" fill="none" stroke="#000080" stroke-width="0.7"/>
+                <path d="M24 66 Q 50 82 76 66" fill="none" stroke="#FFD700" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5 leading-none">
+                <span class="text-sm font-bold tracking-tight text-gray-900">Rajasthan Water Supply & PHED</span>
+                <span class="text-[9px] px-1.5 py-0.2 rounded-full bg-cyan-50 text-cyan-800 font-semibold border border-cyan-200">Jalday Vibhag</span>
+              </div>
+              <div class="text-[9px] text-gray-500 font-medium leading-none mt-0.5">Public Health Engineering Department • Pipeline Pressure & Tanker Dispatch</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls: A11y, Lang, Live Sync & Contact -->
+        <div class="flex items-center gap-2.5">
+          <!-- GIGW 3.0 Accessibility -->
+          <div class="hidden sm:flex items-center gap-1 bg-gray-100 rounded-full px-2 py-0.5 border border-gray-200 text-[10px] font-bold text-gray-700">
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.changeFont(-0.05)" class="hover:text-google-blue px-1 cursor-pointer" title="Decrease Font">A-</button>
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.changeFont(0)" class="hover:text-google-blue px-1 border-x border-gray-300 cursor-pointer" title="Reset Font">A</button>
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.changeFont(0.05)" class="hover:text-google-blue px-1 cursor-pointer" title="Increase Font">A+</button>
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.toggleHighContrast()" class="ml-0.5 pl-1 border-l border-gray-300 text-gray-600 hover:text-amber-600 cursor-pointer" title="High Contrast">
+              <i data-lucide="eye" class="w-3 h-3 inline"></i>
+            </button>
+          </div>
+
+          <!-- Live Sync Status -->
+          <div id="jansetu-online-status" class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Live Sync</span>
+          </div>
+
+          <!-- PHED Helpline -->
+          <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-900 text-xs font-bold font-mono">
+            <i data-lucide="droplet" class="w-3 h-3 text-cyan-600"></i>
+            <span>181 (Toll Free)</span>
+          </div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- HERO SUB-HEADER: DEPARTMENT COMMAND & NODAL OFFICER -->
+  <div class="bg-gradient-to-r from-slate-950/95 via-cyan-950/85 to-slate-950/95 border-b border-white/10 text-white py-3.5 px-4 backdrop-blur-md relative z-20">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-300 text-xl font-bold shadow-xs">
+          💧
+        </div>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+            Drinking Water Supply, Pipeline Burst & Tanker Redressal
+            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-medium">Bisalpur Dam Water Supply Stable</span>
+          </h1>
+          <p class="text-xs text-slate-300 mt-0.5">Emergency Water Tanker Fleet • Pipeline Leakage & Contamination Geotagging • 4-Digit Delivery PIN</p>
+        </div>
+      </div>
+
+      <!-- Nodal Officer Card -->
+      <div class="flex items-center gap-3 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15 text-xs text-white">
+        <div class="w-8 h-8 rounded-full bg-cyan-600/50 flex items-center justify-center font-bold text-white border border-cyan-400">
+          SC
+        </div>
+        <div>
+          <div class="text-[10px] text-slate-300">Chief Engineer (Urban Water Operations)</div>
+          <div class="font-bold text-white leading-tight">Er. Sunita Choudhary</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6 relative z-10">
+    
+    <!-- NAVIGATION TABS -->
+    <div class="flex flex-wrap items-center gap-2 bg-white/90 backdrop-blur-md p-1.5 rounded-2xl border border-white/30 shadow-sm">
+      <button onclick="switchTab('tanker-tab')" id="btn-tanker-tab" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-google-blue text-white shadow-xs flex items-center gap-1.5">
+        <i data-lucide="truck" class="w-3.5 h-3.5"></i>
+        <span>1. Emergency Water Tanker Dispatch</span>
+      </button>
+      <button onclick="switchTab('leak-tab')" id="btn-leak-tab" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-gray-100 flex items-center gap-1.5">
+        <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+        <span>2. Pipeline Leak / Dirty Water Geotag</span>
+      </button>
+      <button onclick="switchTab('harvest-tab')" id="btn-harvest-tab" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-gray-100 flex items-center gap-1.5">
+        <i data-lucide="cloud-rain" class="w-3.5 h-3.5"></i>
+        <span>3. Rainwater Harvesting Subsidy</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: EMERGENCY WATER TANKER DISPATCH -->
+    <div id="tab-tanker" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- LEFT: TANKER BOOKING FORM -->
+      <div class="lg:col-span-7 bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl space-y-5">
+        <div class="border-b border-gray-200 pb-3">
+          <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
+            <i data-lucide="droplet" class="w-4 h-4 text-google-blue"></i>
+            Government Subsidized Emergency Water Tanker Request
+          </h2>
+          <p class="text-xs text-gray-500 mt-0.5">Dispatched within 3 hours during pipeline maintenance shutdowns or acute shortages</p>
+        </div>
+
+        <form id="tankerForm" onsubmit="submitTankerRequest(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Tanker Capacity Needed *</label>
+              <select id="tankerCap" class="w-full px-2.5 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+                <option value="5,000 Litres (Standard Domestic)">5,000 Litres (Standard Domestic)</option>
+                <option value="10,000 Litres (Community / Colony)">10,000 Litres (Community / Colony)</option>
+                <option value="3,000 Litres (Narrow Street Mini-Tanker)">3,000 Litres (Narrow Lane Mini)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Reason for Tanker *</label>
+              <select id="tankerReason" class="w-full px-2.5 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+                <option value="Pipeline Breakdown / Zero Supply">Pipeline Breakdown / Zero Supply</option>
+                <option value="Low Pressure / Tail-End House">Low Pressure / Tail-End House</option>
+                <option value="Social Function / Community Gathering">Social Function / Gathering</option>
+                <option value="Contaminated / Muddy Pipe Supply">Contaminated / Muddy Pipe Supply</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Delivery Address & Landmark *</label>
+            <input type="text" id="tankerAddress" required placeholder="e.g. Plot 42, Girdhar Marg, Malviya Nagar, Jaipur" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Citizen Name *</label>
+              <input type="text" id="tankerCitizenName" required placeholder="Your Name" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Mobile (for Delivery OTP) *</label>
+              <input type="tel" id="tankerCitizenPhone" required pattern="[0-9]{10}" placeholder="10-digit number" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-google-blue hover:bg-google-blueHover text-white text-xs font-bold shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Confirm Tanker Booking (Generate Delivery OTP & PIN)</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- RIGHT: LIVE FLEET QUEUE & RESERVOIR TELEMETRY -->
+      <div class="lg:col-span-5 bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-gray-200 pb-3">
+          <div>
+            <h2 class="text-sm font-bold text-gray-900">Bisalpur Dam & Water Reservoirs</h2>
+            <p class="text-[11px] text-gray-500">Live storage levels supplying Jaipur, Ajmer & Tonk</p>
+          </div>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">Stable Supply</span>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-cyan-50 border border-cyan-200 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-cyan-900">Bisalpur Dam Reservoir Level:</span>
+            <span class="font-mono text-cyan-800 font-bold">315.50 RL (Metres)</span>
+          </div>
+          <div class="w-full bg-cyan-200 h-2.5 rounded-full overflow-hidden">
+            <div class="bg-cyan-600 h-full rounded-full" style="width: 88%"></div>
+          </div>
+          <div class="text-[10px] text-cyan-700 flex justify-between">
+            <span>Current Capacity: 88.4%</span>
+            <span>Safe for next 14 months</span>
+          </div>
+        </div>
+
+        <!-- Active Tanker Dispatch Queue -->
+        <div class="space-y-2 text-xs">
+          <div class="font-bold text-gray-800 text-[11px] uppercase tracking-wider">Active Municipal Tanker Queue</div>
+          <div class="p-2.5 rounded-xl bg-white border border-gray-200 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-gray-800">Tanker #RJ14-UB-2204 (5,000L)</div>
+              <div class="text-[10px] text-gray-500">Driver: Kalu Ram • Mansarovar Sector 5</div>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">En Route (15m)</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white border border-gray-200 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-gray-800">Tanker #RJ14-UB-8819 (10,000L)</div>
+              <div class="text-[10px] text-gray-500">Driver: Mukesh • Sanganer Ward 44</div>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-blue-50 text-google-blue font-bold">Filling at Pump</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS PIN MODAL -->
+    <div id="tankerPinSuccessModal" class="hidden bg-white/95 backdrop-blur-md rounded-2xl p-6 border-2 border-cyan-400 shadow-2xl max-w-2xl mx-auto text-center space-y-3">
+      <div class="w-12 h-12 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center mx-auto text-2xl font-bold">
+        💧
+      </div>
+      <h3 class="text-lg font-bold text-gray-900">Water Tanker Dispatched to Your Address!</h3>
+      <p class="text-xs text-gray-600">Assigned Driver: <span class="font-bold text-gray-800">Shri Kalu Ram (Vehicle #RJ14-UB-2204)</span> • Expected delivery within 2 hours.</p>
+      
+      <!-- 4-Digit Delivery Closure PIN -->
+      <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 inline-block">
+        <div class="text-[11px] font-bold text-amber-800 uppercase tracking-wider mb-1">Citizen Delivery Verification PIN</div>
+        <div class="flex items-center justify-center gap-2">
+          <span id="tankerPin1" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">3</span>
+          <span id="tankerPin2" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">8</span>
+          <span id="tankerPin3" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">1</span>
+          <span id="tankerPin4" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">9</span>
+        </div>
+        <div class="text-[10px] text-amber-700 mt-2 font-medium">Provide this PIN to the tanker driver ONLY after the water has been unloaded into your sump/tank.</div>
+      </div>
+
+      <div class="pt-2 flex justify-center gap-3">
+        <a href="../index.html" class="px-4 py-2 rounded-xl bg-google-blue text-white text-xs font-bold shadow-xs hover:bg-google-blueHover">
+          Back to JanSetu Hub
+        </a>
+      </div>
+    </div>
+
+    <!-- TAB 2: PIPELINE LEAK / CONTAMINATION GEOTAG -->
+    <div id="tab-leak" class="hidden bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl max-w-3xl mx-auto space-y-5">
+      <div class="border-b border-gray-200 pb-3">
+        <h2 class="text-base font-bold text-gray-900">Report Mainline Water Pipe Burst or Muddy Supply</h2>
+        <p class="text-xs text-gray-500">Fast repair team dispatched to isolate the valve and replace damaged pipe couplings</p>
+      </div>
+
+      <form onsubmit="submitLeakReport(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Defect Category *</label>
+            <select class="w-full px-2.5 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+              <option value="Road Pipeline Burst / Gushing Clean Water">Mainline Burst / Gushing Water</option>
+              <option value="Contaminated / Muddy / Foul Smelling Tap Water">Muddy / Foul Smelling Water</option>
+              <option value="Sewer Water Infiltration in Tap">Sewer Infiltration in Drinking Line</option>
+              <option value="Zero Pressure / Dry Tail End">Zero Pressure in Tap</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Water Appearance *</label>
+            <select class="w-full px-2.5 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+              <option value="Clear (High Loss on Road)">Clear (Drinking Water Wasted)</option>
+              <option value="Rusty Yellowish">Rusty Yellowish</option>
+              <option value="Dark Brown Muddy">Dark Brown Muddy</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Rupture Location / Landmark *</label>
+          <input type="text" id="leakAddress" required placeholder="e.g. Opposite Central Park Gate 3, Jaipur" class="w-full px-3 py-2 text-xs rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+          <i data-lucide="wrench" class="w-4 h-4"></i>
+          <span>Dispatch PHED Emergency Plumber Squad</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- TAB 3: RAINWATER HARVESTING SUBSIDY -->
+    <div id="tab-harvest" class="hidden bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl max-w-3xl mx-auto space-y-4">
+      <div class="border-b border-gray-200 pb-3">
+        <h2 class="text-base font-bold text-gray-900">Rooftop Rainwater Harvesting Inspection & Subsidies</h2>
+        <p class="text-xs text-gray-500">Government of Rajasthan mandatory incentive scheme for plots above 300 sq. yards</p>
+      </div>
+
+      <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs space-y-2">
+        <div class="font-bold text-blue-900">Government Grant: Up to ₹ 25,000 Subsidy</div>
+        <p class="text-blue-800 text-[11px] leading-relaxed">
+          Install a recharge pit or filtration filter in your residential building to receive a direct 50% rebate on PHED connection security deposits and certification.
+        </p>
+      </div>
+
+      <button type="button" onclick="alert('Rainwater Harvesting Inspection Slot Requested. AEn will visit within 5 business days.')" class="px-5 py-2.5 rounded-xl bg-google-blue hover:bg-google-blueHover text-white text-xs font-bold shadow-xs">
+        Apply for PHED Inspection Certificate
+      </button>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function switchTab(tabId) {
+      document.getElementById('tab-tanker').classList.add('hidden');
+      document.getElementById('tab-leak').classList.add('hidden');
+      document.getElementById('tab-harvest').classList.add('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-google-blue', 'text-white', 'shadow-xs');
+        btn.classList.add('text-gray-700', 'hover:bg-gray-100');
+      });
+
+      if (tabId === 'tanker-tab') {
+        document.getElementById('tab-tanker').classList.remove('hidden');
+        document.getElementById('btn-tanker-tab').classList.add('bg-google-blue', 'text-white', 'shadow-xs');
+      } else if (tabId === 'leak-tab') {
+        document.getElementById('tab-leak').classList.remove('hidden');
+        document.getElementById('btn-leak-tab').classList.add('bg-google-blue', 'text-white', 'shadow-xs');
+      } else if (tabId === 'harvest-tab') {
+        document.getElementById('tab-harvest').classList.remove('hidden');
+        document.getElementById('btn-harvest-tab').classList.add('bg-google-blue', 'text-white', 'shadow-xs');
+      }
+    }
+
+    function submitTankerRequest(e) {
+      e.preventDefault();
+      const cap = document.getElementById('tankerCap').value;
+      const addr = document.getElementById('tankerAddress').value;
+      const name = document.getElementById('tankerCitizenName').value;
+      const phone = document.getElementById('tankerCitizenPhone').value;
+
+      const pin = Math.floor(1000 + Math.random() * 9000).toString();
+      document.getElementById('tankerPin1').textContent = pin[0];
+      document.getElementById('tankerPin2').textContent = pin[1];
+      document.getElementById('tankerPin3').textContent = pin[2];
+      document.getElementById('tankerPin4').textContent = pin[3];
+
+      if (window.JanSetu && window.JanSetu.Storage) {
+        JanSetu.Storage.save({
+          category: 'Water Supply & PHED',
+          department: 'Public Health Engineering Department (PHED)',
+          title: `Emergency Water Tanker: ${cap}`,
+          location: addr,
+          officer: 'Er. Sunita Choudhary (Chief Engineer Urban)',
+          officerPhone: '181',
+          citizenName: name,
+          citizenPhone: phone,
+          pin: pin,
+          status: 'WORKING'
+        });
+      }
+
+      document.getElementById('tab-tanker').classList.add('hidden');
+      document.getElementById('tankerPinSuccessModal').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function submitLeakReport(e) {
+      e.preventDefault();
+      alert('PHED Line Valve Repair Work Order Generated. Crew dispatched to ' + document.getElementById('leakAddress').value);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Secrets & Local Env
+.env
+*.env
+
+# Python Virtual Environments & Cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Local SQLite Runtime Files
+*.db
+*.db-wal
+*.db-shm

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rajasthan Hospitals & Healthcare (MNDY, RGHS, 108) — JanSetu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Google Sans"', 'Roboto', '"Noto Sans Devanagari"', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'Courier New', 'monospace']
+          },
+          colors: {
+            google: {
+              blue: '#1A73E8',
+              blueHover: '#1557B0',
+              blueLight: '#E8F0FE',
+              red: '#EA4335',
+              yellow: '#FBBC04',
+              green: '#34A853',
+              greenLight: '#E6F4EA',
+              grey: '#5F6368',
+              surface: '#F8F9FA'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    :root {
+      --font-scale: 0.95rem;
+    }
+    html, body {
+      font-size: var(--font-scale);
+      font-family: "Google Sans", "Roboto", "Noto Sans Devanagari", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    .dept-bg-health {
+      background-color: #0b1a24;
+      background-image: 
+        linear-gradient(135deg, rgba(11, 26, 36, 0.88) 0%, rgba(16, 44, 60, 0.82) 50%, rgba(8, 20, 28, 0.92) 100%),
+        url('../assets/health_bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    
+    /* GIGW 3.0 High Contrast Accessibility Mode */
+    body.high-contrast-mode {
+      background: #000000 !important;
+      color: #FFFF00 !important;
+    }
+    body.high-contrast-mode * {
+      border-color: #FFFF00 !important;
+    }
+    body.high-contrast-mode .bg-white,
+    body.high-contrast-mode [class*="bg-white"],
+    body.high-contrast-mode [class*="bg-gray"] {
+      background-color: #0d0d0d !important;
+      color: #FFFF00 !important;
+    }
+  </style>
+  <script src="../assets/jansetu_core.js"></script>
+</head>
+<body class="min-h-full flex flex-col dept-bg-health text-gray-900">
+  <!-- GIGW 3.0 Skip Link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-1.5 focus:bg-amber-400 focus:text-black focus:font-bold focus:rounded-lg focus:shadow-lg focus:outline-none">
+    Skip to main content / मुख्य सामग्री पर जाएं
+  </a>
+
+  <!-- TOP APP BAR CONTAINER WITH ARCHITECTURAL INDIAN TRICOLOR TRIM -->
+  <div class="relative shrink-0 w-full z-40">
+    <!-- 3.5px Flush Architectural Tricolor Trim -->
+    <div class="w-full h-[3.5px] flex shadow-xs relative z-50 overflow-hidden">
+      <div class="flex-1 bg-[#FF9933]"></div>
+      <div class="flex-1 bg-[#FFFFFF] relative flex items-center justify-center">
+        <div class="w-3 h-[1px] bg-[#000080]/60"></div>
+      </div>
+      <div class="flex-1 bg-[#138808]"></div>
+    </div>
+
+    <!-- MAIN HEADER NAVBAR -->
+    <header class="h-12 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-xs relative z-40">
+      <div class="h-full max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+        
+        <!-- Brand & Return Link -->
+        <div class="flex items-center gap-3">
+          <a href="../index.html" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 hover:text-google-blue transition-colors group" title="Return to JanSetu Central Operations Hub">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform text-google-blue"></i>
+            <span>JanSetu Hub</span>
+          </a>
+          
+          <div class="h-4 w-px bg-gray-300"></div>
+
+          <!-- Ashoka Chakra Shield Emblem -->
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg shadow-xs flex items-center justify-center overflow-hidden shrink-0 bg-white border border-gray-200">
+              <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#1A73E8" />
+                    <stop offset="100%" stop-color="#0D47A1" />
+                  </linearGradient>
+                </defs>
+                <path d="M50 6 L86 20 C86 54 50 90 50 93 C50 90 14 54 14 20 Z" fill="url(#shieldGrad)" stroke="#FFFFFF" stroke-width="2" />
+                <circle cx="50" cy="46" r="21" fill="#FFFFFF" stroke="#000080" stroke-width="2"/>
+                <circle cx="50" cy="46" r="3.2" fill="#000080"/>
+                <g stroke="#000080" stroke-width="1.1" stroke-linecap="round">
+                  <line x1="50" y1="26" x2="50" y2="66"/>
+                  <line x1="30" y1="46" x2="70" y2="46"/>
+                  <line x1="36" y1="32" x2="64" y2="60"/>
+                  <line x1="36" y1="60" x2="64" y2="32"/>
+                  <line x1="42" y1="27" x2="58" y2="65"/>
+                  <line x1="42" y1="65" x2="58" y2="27"/>
+                  <line x1="27" y1="42" x2="65" y2="58"/>
+                  <line x1="27" y1="58" x2="65" y2="42"/>
+                  <line x1="32" y1="36" x2="60" y2="64"/>
+                  <line x1="32" y1="64" x2="60" y2="36"/>
+                  <line x1="46" y1="26" x2="54" y2="66"/>
+                  <line x1="46" y1="66" x2="54" y2="26"/>
+                </g>
+                <circle cx="50" cy="46" r="19.5" fill="none" stroke="#000080" stroke-width="0.7"/>
+                <path d="M24 66 Q 50 82 76 66" fill="none" stroke="#FFD700" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5 leading-none">
+                <span class="text-sm font-bold tracking-tight text-gray-900">Rajasthan Hospitals & Health</span>
+                <span class="text-[9px] px-1.5 py-0.2 rounded-full bg-rose-50 text-rose-800 font-semibold border border-rose-200">MNDY • RGHS</span>
+              </div>
+              <div class="text-[9px] text-gray-500 font-medium leading-none mt-0.5">Medical, Health & Family Welfare • 1,800+ Free Drugs & Emergency SOS</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls: A11y, Lang, Live Sync & Contact -->
+        <div class="flex items-center gap-2.5">
+          <!-- GIGW 3.0 Accessibility -->
+          <div class="hidden sm:flex items-center gap-1 bg-gray-100 rounded-full px-2 py-0.5 border border-gray-200 text-[10px] font-bold text-gray-700">
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.changeFont(-0.05)" class="hover:text-google-blue px-1 cursor-pointer" title="Decrease Font">A-</button>
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.changeFont(0)" class="hover:text-google-blue px-1 border-x border-gray-300 cursor-pointer" title="Reset Font">A</button>
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.changeFont(0.05)" class="hover:text-google-blue px-1 cursor-pointer" title="Increase Font">A+</button>
+            <button onclick="if(window.JanSetu) JanSetu.Accessibility.toggleHighContrast()" class="ml-0.5 pl-1 border-l border-gray-300 text-gray-600 hover:text-amber-600 cursor-pointer" title="High Contrast">
+              <i data-lucide="eye" class="w-3 h-3 inline"></i>
+            </button>
+          </div>
+
+          <!-- Live Sync Status -->
+          <div id="jansetu-online-status" class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Live Sync</span>
+          </div>
+
+          <!-- 108 Ambulance SOS -->
+          <a href="tel:108" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold font-mono shadow-xs transition-colors">
+            <i data-lucide="ambulance" class="w-3 h-3 animate-pulse"></i>
+            <span>108 / 104 SOS</span>
+          </a>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- HERO SUB-HEADER: DEPARTMENT COMMAND & NODAL OFFICER -->
+  <div class="bg-gradient-to-r from-slate-950/95 via-teal-950/85 to-slate-950/95 border-b border-white/10 text-white py-3.5 px-4 backdrop-blur-md relative z-20">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-teal-300 text-xl font-bold shadow-xs">
+          🏥
+        </div>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+            Hospitals, Free Medicine Stock & Emergency Healthcare
+            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-medium">100% Free Diagnostics & IPD/OPD</span>
+          </h1>
+          <p class="text-xs text-slate-300 mt-0.5">MNDY Drug Inventory Search • 108 ALS Ambulance GPS Dispatch • Dengue Platelet & Fogging Redressal</p>
+        </div>
+      </div>
+
+      <!-- Nodal Officer Card -->
+      <div class="flex items-center gap-3 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15 text-xs text-white">
+        <div class="w-8 h-8 rounded-full bg-teal-600/50 flex items-center justify-center font-bold text-white border border-teal-400">
+          AS
+        </div>
+        <div>
+          <div class="text-[10px] text-slate-300">Director (Medical & Health Services)</div>
+          <div class="font-bold text-white leading-tight">Dr. Arvind Singhal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6 relative z-10">
+    
+    <!-- NAVIGATION TABS -->
+    <div class="flex flex-wrap items-center gap-2 bg-white/90 backdrop-blur-md p-1.5 rounded-2xl border border-white/30 shadow-sm">
+      <button onclick="switchTab('drug-tab')" id="btn-drug-tab" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-google-blue text-white shadow-xs flex items-center gap-1.5">
+        <i data-lucide="pill" class="w-3.5 h-3.5"></i>
+        <span>1. Free Medicine Stock Finder (MNDY)</span>
+      </button>
+      <button onclick="switchTab('ambulance-tab')" id="btn-ambulance-tab" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-gray-100 flex items-center gap-1.5">
+        <i data-lucide="ambulance" class="w-3.5 h-3.5"></i>
+        <span>2. 108 Ambulance SOS Dispatch</span>
+      </button>
+      <button onclick="switchTab('dengue-tab')" id="btn-dengue-tab" class="tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-gray-100 flex items-center gap-1.5">
+        <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+        <span>3. Dengue Fogging & Platelet Tracker</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: FREE MEDICINE STOCK FINDER (MNDY) -->
+    <div id="tab-drug" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- LEFT: MEDICINE SEARCH ENGINE -->
+      <div class="lg:col-span-7 bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl space-y-5">
+        <div class="border-b border-gray-200 pb-3">
+          <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
+            <i data-lucide="search" class="w-4 h-4 text-google-blue"></i>
+            Mukhyamantri Nishulk Dava Yojana (MNDY) Stock Search
+          </h2>
+          <p class="text-xs text-gray-500 mt-0.5">Search 1,800+ essential medicines provided 100% free across government hospitals, CHCs and PHCs</p>
+        </div>
+
+        <div class="relative">
+          <input type="text" id="drugSearchInput" onkeyup="filterDrugStock()" value="Paracetamol" placeholder="Search medicine name (e.g. Paracetamol, Insulin, Metformin, Rabies)..." class="w-full pl-9 pr-4 py-2.5 text-xs font-semibold rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+          <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-3"></i>
+        </div>
+
+        <!-- Drug Results Table -->
+        <div class="overflow-x-auto rounded-xl border border-gray-200">
+          <table class="w-full text-left text-xs" id="drugTable">
+            <thead class="bg-gray-50 text-gray-700 font-bold border-b border-gray-200">
+              <tr>
+                <th class="p-3">Medicine & Strength</th>
+                <th class="p-3">Category</th>
+                <th class="p-3">Hospital Counter</th>
+                <th class="p-3">Stock State</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+              <tr class="hover:bg-blue-50/50">
+                <td class="p-3 font-semibold text-gray-900">Paracetamol 500mg Tab</td>
+                <td class="p-3">Analgesic / Antipyretic</td>
+                <td class="p-3 text-gray-600">SMS Hospital Counter #4</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">In Stock (14,200 Tabs)</span></td>
+              </tr>
+              <tr class="hover:bg-blue-50/50">
+                <td class="p-3 font-semibold text-gray-900">Human Regular Insulin 40IU/ml</td>
+                <td class="p-3">Diabetes Endocrine</td>
+                <td class="p-3 text-gray-600">JK Lon Pediatric Counter</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">In Stock (840 Vials)</span></td>
+              </tr>
+              <tr class="hover:bg-blue-50/50">
+                <td class="p-3 font-semibold text-gray-900">Anti-Rabies Vaccine (ARV) 0.5ml</td>
+                <td class="p-3">Emergency Immunization</td>
+                <td class="p-3 text-gray-600">Kavandiya Dispensary</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold">In Stock (320 Doses)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RIGHT: COMPLAINT IF MEDICINE IS DENIED -->
+      <div class="lg:col-span-5 bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl space-y-4">
+        <div class="border-b border-gray-200 pb-3">
+          <h2 class="text-sm font-bold text-gray-900">Medicine Denied at Free Counter?</h2>
+          <p class="text-[11px] text-gray-500">Immediate redressal against private pharmacy referral</p>
+        </div>
+
+        <form onsubmit="submitHealthReport(event)" class="space-y-3.5 text-xs">
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Government Hospital Name *</label>
+            <input type="text" id="hospName" required placeholder="e.g. SMS Hospital Jaipur" class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Medicine Name Written on OPD Slip *</label>
+            <input type="text" id="deniedDrug" required placeholder="e.g. Amoxicillin Syrup" class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-gray-700 mb-1">Citizen Name *</label>
+              <input type="text" id="patientName" required placeholder="Your Name" class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+            </div>
+            <div>
+              <label class="block font-semibold text-gray-700 mb-1">Mobile (for PIN) *</label>
+              <input type="tel" id="patientPhone" required pattern="[0-9]{10}" placeholder="10-digit number" class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:ring-2 focus:ring-google-blue outline-none bg-white">
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-google-blue hover:bg-google-blueHover text-white font-bold text-xs shadow-md cursor-pointer">
+            File Free Medicine Denial Grievance (Generate PIN)
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- SUCCESS PIN MODAL -->
+    <div id="healthPinSuccessModal" class="hidden bg-white/95 backdrop-blur-md rounded-2xl p-6 border-2 border-emerald-400 shadow-2xl max-w-2xl mx-auto text-center space-y-3">
+      <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl font-bold">
+        🏥
+      </div>
+      <h3 class="text-lg font-bold text-gray-900">Healthcare Inspection Work Order Generated!</h3>
+      <p class="text-xs text-gray-600">Assigned Nodal Officer: <span class="font-bold text-gray-800">Dr. Arvind Singhal (Director Health)</span> • Hospital Pharmacy Superintendent notified.</p>
+      
+      <!-- 4-Digit Closure PIN -->
+      <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 inline-block">
+        <div class="text-[11px] font-bold text-amber-800 uppercase tracking-wider mb-1">Citizen Medicine Delivery PIN</div>
+        <div class="flex items-center justify-center gap-2">
+          <span id="healthPin1" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">9</span>
+          <span id="healthPin2" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">1</span>
+          <span id="healthPin3" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">0</span>
+          <span id="healthPin4" class="w-9 h-11 rounded-lg bg-white border-2 border-amber-400 text-amber-900 font-mono text-xl font-bold flex items-center justify-center shadow-xs">2</span>
+        </div>
+        <div class="text-[10px] text-amber-700 mt-2 font-medium">Do NOT share this PIN until you receive the medicine prescribed.</div>
+      </div>
+
+      <div class="pt-2 flex justify-center gap-3">
+        <a href="../index.html" class="px-4 py-2 rounded-xl bg-google-blue text-white text-xs font-bold shadow-xs hover:bg-google-blueHover">
+          Back to JanSetu Hub
+        </a>
+      </div>
+    </div>
+
+    <!-- TAB 2: 108 AMBULANCE SOS DISPATCH -->
+    <div id="tab-ambulance" class="hidden bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl max-w-2xl mx-auto space-y-5 text-center">
+      <div class="w-16 h-16 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto text-3xl font-bold animate-pulse">
+        🚑
+      </div>
+      <h2 class="text-xl font-bold text-gray-900">108 Emergency Ambulance Auto-Dispatch</h2>
+      <p class="text-xs text-gray-600">Transmits your live GPS coordinates to the nearest available Advanced Life Support (ALS) emergency vehicle.</p>
+      
+      <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-1">
+        <div class="font-bold">Average Urban Response Time: 11.4 Minutes</div>
+        <div>Equipped with Defibrillator, Oxygen Cylinder, Ventilator & EMT Paramedic.</div>
+      </div>
+
+      <div class="flex justify-center gap-3">
+        <button type="button" onclick="alert('GPS SOS SIGNAL SENT: 108 Ambulance Unit #ALS-14 assigned. En route to your GPS location (ETA: 9 mins).')" class="px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-lg cursor-pointer">
+          Confirm 108 Ambulance SOS
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 3: DENGUE FOGGING & BLOOD BANK -->
+    <div id="tab-dengue" class="hidden bg-white/95 backdrop-blur-md rounded-2xl p-6 border border-white/40 shadow-xl max-w-3xl mx-auto space-y-4">
+      <div class="border-b border-gray-200 pb-3">
+        <h2 class="text-base font-bold text-gray-900">Seasonal Vector Control (Dengue Fogging & Platelets)</h2>
+        <p class="text-xs text-gray-500">Request municipal chemical fogging in fever cluster localities</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 text-xs">
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+          <div class="font-bold text-amber-900">Request Malathion Fogging Spray</div>
+          <p class="text-amber-800 text-[11px]">Dispatches vehicle-mounted thermal fogging in lanes with multiple reported Dengue / Malaria cases.</p>
+          <button type="button" onclick="alert('Thermal Fogging Squad Booked for your locality.')" class="w-full py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-xs">
+            Book Ward Fogging
+          </button>
+        </div>
+
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
+          <div class="font-bold text-emerald-900">SMS Hospital Blood Bank Platelet Stock</div>
+          <p class="text-emerald-800 text-[11px]">Single Donor Platelet (SDP) and Random Donor Platelet (RDP) stock verified live.</p>
+          <div class="font-mono text-emerald-800 font-bold">Available Units: 148 Bags (O+, B+, A+, AB+)</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function switchTab(tabId) {
+      document.getElementById('tab-drug').classList.add('hidden');
+      document.getElementById('tab-ambulance').classList.add('hidden');
+      document.getElementById('tab-dengue').classList.add('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-google-blue', 'text-white', 'shadow-xs');
+        btn.classList.add('text-gray-700', 'hover:bg-gray-100');
+      });
+
+      if (tabId === 'drug-tab') {
+        document.getElementById('tab-drug').classList.remove('hidden');
+        document.getElementById('btn-drug-tab').classList.add('bg-google-blue', 'text-white', 'shadow-xs');
+      } else if (tabId === 'ambulance-tab') {
+        document.getElementById('tab-ambulance').classList.remove('hidden');
+        document.getElementById('btn-ambulance-tab').classList.add('bg-google-blue', 'text-white', 'shadow-xs');
+      } else if (tabId === 'dengue-tab') {
+        document.getElementById('tab-dengue').classList.remove('hidden');
+        document.getElementById('btn-dengue-tab').classList.add('bg-google-blue', 'text-white', 'shadow-xs');
+      }
+    }
+
+    function filterDrugStock() {
+      const q = document.getElementById('drugSearchInput').value.toLowerCase();
+      const rows = document.querySelectorAll('#drugTable tbody tr');
+      rows.forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+
+    function submitHealthReport(e) {
+      e.preventDefault();
+      const hosp = document.getElementById('hospName').value;
+      const drug = document.getElementById('deniedDrug').value;
+      const name = document.getElementById('patientName').value;
+      const phone = document.getElementById('patientPhone').value;
+
+      const pin = Math.floor(1000 + Math.random() * 9000).toString();
+      document.getElementById('healthPin1').textContent = pin[0];
+      document.getElementById('healthPin2').textContent = pin[1];
+      document.getElementById('healthPin3').textContent = pin[2];
+      document.getElementById('healthPin4').textContent = pin[3];
+
+      if (window.JanSetu && window.JanSetu.Storage) {
+        JanSetu.Storage.save({
+          category: 'Hospitals & Health',
+          department: 'Medical, Health & Family Welfare',
+          title: `MNDY Medicine Denial: ${drug} at ${hosp}`,
+          location: hosp,
+          officer: 'Dr. Arvind Singhal (Director Health)',
+          officerPhone: '108',
+          citizenName: name,
+          citizenPhone: phone,
+          pin: pin,
+          status: 'WORKING'
+        });
+      }
+
+      document.getElementById('tab-drug').classList.add('hidden');
+      document.getElementById('healthPinSuccessModal').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
