@@ -124,14 +124,9 @@ def seed_if_empty():
     conn = get_conn()
     cur = conn.cursor()
 
-    user_count = cur.execute("SELECT COUNT(*) FROM users").fetchone()[0]
-    if user_count > 0:
-        conn.close()
-        return
-
     now = datetime.now()
 
-    # --- Users ---
+    # Always ensure default officers & citizens exist (idempotent)
     officers = [
         ("admin@gmail.com", hash_password("admin"), "System Administrator", "Government Officer", "System Admin (All)"),
         ("admin@gov.in", hash_password("admin"), "Dr. Suresh Kumar", "Government Officer", "System Admin (All)"),
@@ -145,7 +140,13 @@ def seed_if_empty():
         ("gaurav@gov.in", hash_password("citizen"), "Gaurav Patel", "Citizen", None),
         ("demo@citizen.in", hash_password("demo"), "Ramesh Kumar", "Citizen", None),
     ]
-    cur.executemany("INSERT INTO users VALUES (?,?,?,?,?)", officers + citizens)
+    cur.executemany("INSERT OR IGNORE INTO users VALUES (?,?,?,?,?)", officers + citizens)
+
+    req_count = cur.execute("SELECT COUNT(*) FROM service_requests").fetchone()[0]
+    if req_count > 0:
+        conn.commit()
+        conn.close()
+        return
 
     # --- Service Requests ---
     requests = [
