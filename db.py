@@ -106,6 +106,15 @@ def init_db():
         except Exception:
             pass # Already exists
 
+    # Ensure default admin@gmail.com officer account exists even on existing DBs
+    try:
+        cur.execute(
+            "INSERT OR IGNORE INTO users VALUES (?,?,?,?,?)",
+            ("admin@gmail.com", hash_password("admin"), "System Administrator", "Government Officer", "System Admin (All)")
+        )
+    except Exception:
+        pass
+
     conn.commit()
     conn.close()
 
@@ -124,6 +133,7 @@ def seed_if_empty():
 
     # --- Users ---
     officers = [
+        ("admin@gmail.com", hash_password("admin"), "System Administrator", "Government Officer", "System Admin (All)"),
         ("admin@gov.in", hash_password("admin"), "Dr. Suresh Kumar", "Government Officer", "System Admin (All)"),
         ("zoning@gov.in", hash_password("zoning123"), "Rajesh Sharma", "Government Officer", "Municipal & Zoning"),
         ("fire@gov.in", hash_password("fire123"), "Capt. Vikram Singh", "Government Officer", "Fire & Safety"),
