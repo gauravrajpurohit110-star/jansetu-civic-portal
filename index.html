@@ -1121,15 +1121,31 @@
 
     function trackSpecific(id) {
       if (!id) return;
-      const cleanId = id.toUpperCase().trim();
-      const match = liveComplaints.find(c => {
-        const curId = (c.id || c.request_id || '').toUpperCase();
-        return curId.includes(cleanId) || cleanId.includes(curId);
-      }) || liveComplaints[0];
+      const cleanQuery = String(id).replace(/^#/, '').toUpperCase().trim();
+      const digitsOnly = String(id).replace(/\D/g, '');
+      const phoneQuery = digitsOnly.length >= 10 ? digitsOnly.slice(-10) : '';
 
-      if (!match) {
-        showToast('No complaint matches that ID.');
+      const matches = liveComplaints.filter(c => {
+        const curId = String(c.id || c.request_id || '').replace(/^#/, '').toUpperCase();
+        const curPhone = String(c.citizen_phone || c.citizenPhone || '').replace(/\D/g, '').slice(-10);
+        const idMatch = cleanQuery && (curId === cleanQuery || curId.includes(cleanQuery));
+        const phoneMatch = phoneQuery && curPhone && curPhone === phoneQuery;
+        return idMatch || phoneMatch;
+      });
+
+      if (matches.length === 0) {
+        document.getElementById('track-result-panel').classList.add('hidden');
+        showToast(currentLang === 'hi'
+          ? `"${id}" से मेल खाने वाली कोई शिकायत नहीं मिली।`
+          : `No complaint found matching "${id}".`);
         return;
+      }
+
+      const match = matches[0];
+      if (matches.length > 1) {
+        showToast(currentLang === 'hi'
+          ? `इस मोबाइल नंबर से ${matches.length} शिकायतें मिलीं — नवीनतम दिखाई जा रही है।`
+          : `Found ${matches.length} complaints for this mobile — showing latest.`);
       }
 
       const panel = document.getElementById('track-result-panel');
@@ -1665,7 +1681,9 @@
         });
         const data = await res.json();
         if (data.success) {
-          showToast(`Grievance #${data.id} lodged in SQLite! Closure PIN: ${data.pin}`);
+          const searchInput = document.getElementById('track-search-input');
+          if (searchInput) searchInput.value = data.id;
+          showToast(`Grievance #${data.id} lodged! Closure PIN: ${data.pin}`);
           await loadLiveComplaints();
           trackSpecific(data.id);
         }
