@@ -949,6 +949,63 @@
     </div>
   </div>
 
+  <!-- AUTH GATE SIGN-IN MODAL (OPENS WHEN UNLOGGED USER FILES OR QUERIES) -->
+  <div id="authGateModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-sm w-full overflow-hidden animate-scaleIn">
+      <div class="px-5 py-3.5 bg-[#0f2942] text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-amber-300"></i>
+          <div>
+            <h3 class="text-xs font-bold">Sign In Required to Proceed</h3>
+            <p class="text-[10px] text-slate-300">Official Citizen / Officer Authentication</p>
+          </div>
+        </div>
+        <button onclick="closeAuthGateModal()" class="text-slate-300 hover:text-white p-1 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-lg">
+          <button id="gate-tab-login" onclick="switchGateTab('login')" class="py-1.5 rounded-md font-bold bg-white text-[#0f2942] shadow-2xs cursor-pointer">Sign In</button>
+          <button id="gate-tab-register" onclick="switchGateTab('register')" class="py-1.5 rounded-md font-semibold text-slate-600 cursor-pointer">New User</button>
+        </div>
+        <div id="gate-alert" class="hidden p-2.5 rounded-lg text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200"></div>
+
+        <form id="gate-form-login" onsubmit="submitGateLogin(event)" class="space-y-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Email *</label>
+            <input id="gate-login-email" type="email" required placeholder="demo@citizen.in" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-blue-600" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Password *</label>
+            <input id="gate-login-pass" type="password" required placeholder="••••" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-blue-600" />
+          </div>
+          <button type="submit" class="w-full py-2.5 bg-[#0f2942] hover:bg-blue-700 text-white rounded-xl font-bold cursor-pointer">Sign In &amp; Continue</button>
+          <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+            <button type="button" onclick="fillGateDemo()" class="text-blue-700 font-bold hover:underline cursor-pointer">Auto-fill Demo Citizen</button>
+            <a href="login.html?tab=officer" class="text-slate-600 font-semibold hover:underline">Admin / Officer SSO →</a>
+          </div>
+        </form>
+
+        <form id="gate-form-register" onsubmit="submitGateRegister(event)" class="hidden space-y-2.5">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Full Name *</label>
+            <input id="gate-reg-name" type="text" required placeholder="e.g. Ramesh Kumar" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-blue-600" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Email *</label>
+            <input id="gate-reg-email" type="email" required placeholder="name@example.com" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-blue-600" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Password (min 4 chars) *</label>
+            <input id="gate-reg-pass" type="password" minlength="4" required placeholder="Create password" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-blue-600" />
+          </div>
+          <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold cursor-pointer">Register &amp; Continue</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="fixed bottom-4 right-4 z-50 bg-gray-900 text-white px-3.5 py-2.5 rounded-xl shadow-lg border border-gray-700 text-xs font-medium flex items-center gap-2 hidden animate-fadeIn">
     <i data-lucide="info" class="w-3.5 h-3.5 text-google-blue"></i>
@@ -1056,7 +1113,7 @@
         showToast('Please enter a Complaint ID (e.g. RAJ-2026-1024) or phone');
         return;
       }
-      trackSpecific(query);
+      requireAuthThen(() => trackSpecific(query));
     }
 
     let currentPhotoBase64 = null;
@@ -1199,6 +1256,11 @@
       const input = document.getElementById('chat-input');
       const text = input.value.trim();
       if (!text) return;
+
+      if (!window.currentAuthUser) {
+        requireAuthThen(() => handleChatSubmit(new Event('submit')));
+        return;
+      }
 
       appendChatMessage(text, 'user');
       input.value = '';
@@ -1628,11 +1690,13 @@
     
     // Manual Modal Interactions
     function openComplaintModal(category, agency, officer, helpline) {
-      document.getElementById('modal-dept-title').textContent = 'File ' + category + ' Grievance';
-      document.getElementById('modal-dept-agency').textContent = agency + ' • ' + helpline;
-      document.getElementById('modal-officer-assigned').textContent = officer;
-      document.getElementById('complaintModal').classList.remove('hidden');
-      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      requireAuthThen(() => {
+        document.getElementById('modal-dept-title').textContent = 'File ' + category + ' Grievance';
+        document.getElementById('modal-dept-agency').textContent = agency + ' • ' + helpline;
+        document.getElementById('modal-officer-assigned').textContent = officer;
+        document.getElementById('complaintModal').classList.remove('hidden');
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      });
     }
 
     function closeComplaintModal() {
@@ -1983,6 +2047,103 @@
       }, 3500);
     }
 
+    window.currentAuthUser = null;
+    window.pendingAuthAction = null;
+
+    function requireAuthThen(actionFn) {
+      if (window.currentAuthUser) {
+        actionFn();
+        return;
+      }
+      window.pendingAuthAction = actionFn;
+      document.getElementById('gate-alert').classList.add('hidden');
+      document.getElementById('authGateModal').classList.remove('hidden');
+      showToast(currentLang === 'hi' ? 'आगे बढ़ने के लिए कृपया साइन इन करें।' : 'Please sign in to proceed with your request.');
+    }
+
+    function closeAuthGateModal() {
+      document.getElementById('authGateModal').classList.add('hidden');
+      window.pendingAuthAction = null;
+    }
+
+    function switchGateTab(tab) {
+      document.getElementById('gate-alert').classList.add('hidden');
+      document.getElementById('gate-form-login').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('gate-form-register').classList.toggle('hidden', tab !== 'register');
+      document.getElementById('gate-tab-login').className = tab === 'login' ? 'py-1.5 rounded-md font-bold bg-white text-[#0f2942] shadow-2xs cursor-pointer' : 'py-1.5 rounded-md font-semibold text-slate-600 cursor-pointer';
+      document.getElementById('gate-tab-register').className = tab === 'register' ? 'py-1.5 rounded-md font-bold bg-white text-[#0f2942] shadow-2xs cursor-pointer' : 'py-1.5 rounded-md font-semibold text-slate-600 cursor-pointer';
+    }
+
+    function fillGateDemo() {
+      document.getElementById('gate-login-email').value = 'demo@citizen.in';
+      document.getElementById('gate-login-pass').value = 'demo';
+    }
+
+    async function completeGateAuth(data) {
+      localStorage.setItem('JANSETU_AUTH_USER', JSON.stringify(data.user));
+      localStorage.setItem('JANSETU_AUTH_TOKEN', data.token);
+      window.currentAuthUser = data.user;
+      document.getElementById('authGateModal').classList.add('hidden');
+      await syncAuthSession();
+      showToast(`Signed in as ${data.user.full_name}`);
+      if (typeof window.pendingAuthAction === 'function') {
+        const fn = window.pendingAuthAction;
+        window.pendingAuthAction = null;
+        fn();
+      }
+    }
+
+    async function submitGateLogin(e) {
+      e.preventDefault();
+      const alertBox = document.getElementById('gate-alert');
+      alertBox.classList.add('hidden');
+      const email = document.getElementById('gate-login-email').value.trim();
+      const password = document.getElementById('gate-login-pass').value;
+      try {
+        const resp = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.success) {
+          alertBox.textContent = data.message || 'Invalid credentials.';
+          alertBox.classList.remove('hidden');
+          return;
+        }
+        await completeGateAuth(data);
+      } catch (err) {
+        alertBox.textContent = 'Connection error.';
+        alertBox.classList.remove('hidden');
+      }
+    }
+
+    async function submitGateRegister(e) {
+      e.preventDefault();
+      const alertBox = document.getElementById('gate-alert');
+      alertBox.classList.add('hidden');
+      const full_name = document.getElementById('gate-reg-name').value.trim();
+      const email = document.getElementById('gate-reg-email').value.trim();
+      const password = document.getElementById('gate-reg-pass').value;
+      try {
+        const resp = await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ full_name, email, password, role: 'Citizen' })
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.success) {
+          alertBox.textContent = data.message || 'Registration failed.';
+          alertBox.classList.remove('hidden');
+          return;
+        }
+        await completeGateAuth(data);
+      } catch (err) {
+        alertBox.textContent = 'Connection error.';
+        alertBox.classList.remove('hidden');
+      }
+    }
+
     async function syncAuthSession() {
       const slot = document.getElementById('auth-header-slot');
       if (!slot) return;
@@ -1993,6 +2154,7 @@
         const data = await resp.json();
         if (data.authenticated && data.user) {
           const u = data.user;
+          window.currentAuthUser = u;
           const roleTag = u.role === 'Government Officer' ? 'Officer' : 'Citizen';
           const nameInput = document.getElementById('form-name');
           if (nameInput && u.full_name) nameInput.value = u.full_name;
@@ -2011,6 +2173,7 @@
           return;
         }
       } catch (e) { /* fallback to Sign In */ }
+      window.currentAuthUser = null;
       slot.innerHTML = `
         <a href="login.html" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-blue-700 text-white text-[10px] font-bold transition-colors flex items-center gap-1">
           <span>Sign In / Officer SSO</span>
@@ -2028,6 +2191,7 @@
       } catch (e) {}
       localStorage.removeItem('JANSETU_AUTH_USER');
       localStorage.removeItem('JANSETU_AUTH_TOKEN');
+      window.currentAuthUser = null;
       showToast('Signed out successfully');
       syncAuthSession();
     }
