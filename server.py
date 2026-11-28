@@ -668,10 +668,11 @@ class JanSetuHandler(http.server.SimpleHTTPRequestHandler):
     def handle_get_me(self):
         token = self._extract_session_token()
         user = db.get_session_user(token)
+        no_cache = [("Cache-Control", "no-store, no-cache, must-revalidate")]
         if user:
-            self.send_json({"authenticated": True, "user": user})
+            self.send_json({"authenticated": True, "user": user}, extra_headers=no_cache)
         else:
-            self.send_json({"authenticated": False, "user": None})
+            self.send_json({"authenticated": False, "user": None}, extra_headers=no_cache)
 
     def handle_get_users(self):
         token = self._extract_session_token()

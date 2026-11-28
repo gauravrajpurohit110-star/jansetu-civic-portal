@@ -197,7 +197,7 @@
 
     async function verifyOfficerSession() {
       try {
-        const resp = await fetch('/api/me', { headers: authHeaders() });
+        const resp = await fetch('/api/me', { headers: authHeaders(), cache: 'no-store' });
         const data = await resp.json();
         if (!data.authenticated || !data.user || data.user.role !== 'Government Officer') {
           window.location.href = 'login.html?tab=officer';

@@ -2145,35 +2145,46 @@
       }
     }
 
+    function esc(str) {
+      if (window.JanSetu && window.JanSetu.Security && typeof window.JanSetu.Security.escapeHTML === 'function') {
+        return window.JanSetu.Security.escapeHTML(str);
+      }
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
     async function syncAuthSession() {
       const slot = document.getElementById('auth-header-slot');
       if (!slot) return;
+      let data = null;
       try {
         const token = localStorage.getItem('JANSETU_AUTH_TOKEN');
         const headers = token ? { 'Authorization': `Bearer ${token}` } : {};
-        const resp = await fetch('/api/me', { headers });
-        const data = await resp.json();
-        if (data.authenticated && data.user) {
-          const u = data.user;
-          window.currentAuthUser = u;
-          const roleTag = u.role === 'Government Officer' ? 'Officer' : 'Citizen';
-          const nameInput = document.getElementById('form-name');
-          if (nameInput && u.full_name) nameInput.value = u.full_name;
-          const adminBtn = u.role === 'Government Officer'
-            ? `<a href="admin.html" class="px-2.5 py-0.5 rounded-full bg-[#0f2942] hover:bg-blue-700 text-white text-[10px] font-bold">Admin Portal ↗</a>`
-            : '';
-          slot.innerHTML = `
-            ${adminBtn}
-            <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-bold">
-              ${esc(u.full_name)} • ${roleTag}
-            </span>
-            <button onclick="logoutUser()" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 border border-slate-200 text-[10px] font-bold cursor-pointer">
-              Sign Out
-            </button>
-          `;
-          return;
-        }
-      } catch (e) { /* fallback to Sign In */ }
+        const resp = await fetch('/api/me', { headers, cache: 'no-store' });
+        data = await resp.json();
+      } catch (e) { data = null; }
+
+      if (data && data.authenticated && data.user) {
+        const u = data.user;
+        window.currentAuthUser = u;
+        const roleTag = u.role === 'Government Officer' ? 'Officer' : 'Citizen';
+        const nameInput = document.getElementById('form-name');
+        if (nameInput && u.full_name) nameInput.value = u.full_name;
+        const adminBtn = u.role === 'Government Officer'
+          ? `<a href="admin.html" class="px-2.5 py-0.5 rounded-full bg-[#0f2942] hover:bg-blue-700 text-white text-[10px] font-bold">Admin Portal ↗</a>`
+          : '';
+        slot.innerHTML = `
+          ${adminBtn}
+          <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-bold">
+            ${esc(u.full_name)} • ${roleTag}
+          </span>
+          <button onclick="logoutUser()" class="px-2 py-0.5 rounded-full bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 border border-slate-200 text-[10px] font-bold cursor-pointer">
+            Sign Out
+          </button>
+        `;
+        return;
+      }
+
       window.currentAuthUser = null;
       if (sessionStorage.getItem('JANSETU_GUEST_DEFERRED') !== '1') {
         window.location.replace('login.html');
